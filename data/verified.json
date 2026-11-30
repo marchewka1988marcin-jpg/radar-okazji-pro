@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T06:38:01.015730+00:00",
+  "updated_at": "2026-11-30T12:26:00.169354+00:00",
   "offers": [
     {
       "title": "Częstochowa — grunt z budynkiem handlowo-usługowym, II e-licytacja",
@@ -66,6 +66,14 @@
       "source": "Komornik"
     },
     {
+      "title": "Bezpośrednio przy ALEI BRZOZOWEJ | Nowy projekt w Częstochowie | 3 pok",
+      "url": "https://www.otodom.pl/pl/oferta/bezposrednio-przy-alei-brzozowej-nowy-projekt-w-czestochowie-3-pok-ID4wvYw",
+      "description": "Otodom · oferta sprzedaży · W tej inwestycji znajdziesz ogłoszenia, spełniające Twoje kryteria W budowie 1/14 Nowa Częstochowa Mościckiego ul. Mościckiego, Parkitka, Częstochówka-Parkitka, Częstochowa, śląskie od 7790 zł/m² Szacowana realizacja inwestycji 3 kwartał 2027 Liczba pokoi 2-4 pokoje Cena za metr kwadratowy 40.8-121.",
+      "query": "Otodom — ogłoszenie sprzedaży",
+      "verified_at": null,
+      "discovered_at": "2026-11-30T12:26:07.212291+00:00"
+    },
+    {
       "title": "Mieszkanie Stan Deweloperski Stradom",
       "url": "https://www.olx.pl/d/oferta/mieszkanie-stan-deweloperski-stradom-CID3-ID1dwfAZ.html",
       "description": "Sprzedaż · 450 000 zł · Częstochowa, Wyczerpy - Aniołów - 29 listopada 2026",
@@ -73,7 +81,8 @@
       "source": "OLX",
       "category": "mieszkania",
       "verified_at": null,
-      "discovered_at": "2026-11-30T06:38:33.086256+00:00"
+      "discovered_at": "2026-11-30T06:38:33.086256+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Działka pod dom/ usługi/ inwestycje z potencjałem w spokojnej części Stradomia | Częstochowa",
@@ -84,7 +93,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-30T00:04:27.570347+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Mieszkanie (kawalerka ) na sprzedaż bezpośrednio od właściciela",
@@ -95,7 +104,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-29T12:06:17.395166+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Udział 1/8 w prawie własności do lokalu mieszkalnego oznaczonego nr. 56, mieszczącego się w budynku nr. 5 przy ul. Kwiatkowskiego w Częstochowie",
@@ -106,18 +115,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-28T00:06:04.385976+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Magazyny i hale na sprzedaż, 1279 m², Częstochowa Wyczerpy-Aniołów",
-      "url": "https://gratka.pl/nieruchomosci/hale-magazyny-czestochowa-wyczerpy-aniolow/oi/49834143",
-      "description": "Sprzedaż · 4 000 000 zł · Wyczerpy-Aniołów, Częstochowa, śląskie",
-      "query": "Gratka — ogłoszenie sprzedaży",
-      "source": "Gratka",
-      "category": "",
-      "verified_at": null,
-      "discovered_at": "2026-11-27T18:08:39.023348+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Udział 1/10 w prawie własności działki ewidencyjnej nr 137, zabudowanej budynkiem mieszkalnym jednorodzinnym w Częstochowie",
@@ -128,7 +126,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-27T18:07:47.473093+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Kawalerka 36m2 Parter",
@@ -137,7 +135,7 @@
       "query": "Pośrednik — ogłoszenie sprzedaży",
       "verified_at": null,
       "discovered_at": "2026-11-27T12:16:43.581179+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00",
       "source": "Pośrednik"
     },
     {
@@ -149,7 +147,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-27T00:13:43.974287+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Mieszkanie z balkonem | Centrum | Gotowe do zamieszkania",
@@ -160,7 +158,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-27T00:13:41.973899+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Na sprzedaż: Przestronne 3 pokoje 75 m2 Parkitka",
@@ -171,7 +169,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-27T00:13:08.184159+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Narożny apartament 72 m² z prywatnym ogrodem | parter | Lubliniec, ul. Brzozowa | gotowy do odbioru | bez prowizji | od 527 000 zł",
@@ -182,7 +180,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-26T18:09:16.593403+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Narożny apartament 121 m² | piętro + poddasze do adaptacji | ogródek | Lubliniec, ul. Brzozowa | gotowy do odbioru | bez prowizji | od 587 000 zł",
@@ -193,7 +191,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-26T18:09:16.592919+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "DZIAŁKA rolno-rekreacyjna 53 ary, Brzostek gm Szczekociny, Tel. 660782505",
@@ -202,7 +200,7 @@
       "query": "Pośrednik — ogłoszenie sprzedaży",
       "verified_at": null,
       "discovered_at": "2026-11-25T18:02:28.576388+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00",
       "source": "Pośrednik"
     },
     {
@@ -212,7 +210,7 @@
       "query": "Pośrednik — ogłoszenie sprzedaży",
       "verified_at": null,
       "discovered_at": "2026-11-25T18:02:28.576171+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00",
       "source": "Pośrednik"
     },
     {
@@ -222,7 +220,7 @@
       "query": "Pośrednik — ogłoszenie sprzedaży",
       "verified_at": null,
       "discovered_at": "2026-11-25T18:02:28.575955+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00",
       "source": "Pośrednik"
     },
     {
@@ -232,7 +230,7 @@
       "query": "Pośrednik — ogłoszenie sprzedaży",
       "verified_at": null,
       "discovered_at": "2026-11-25T18:02:28.575688+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00",
       "source": "Pośrednik"
     },
     {
@@ -244,7 +242,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-25T12:21:32.800696+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "przytulna kawalerka w centrum Częstochowy ulica Staszica.",
@@ -253,7 +251,7 @@
       "query": "Pośrednik — ogłoszenie sprzedaży",
       "verified_at": null,
       "discovered_at": "2026-11-25T00:02:18.574999+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00",
       "source": "Pośrednik"
     },
     {
@@ -263,7 +261,7 @@
       "query": "Pośrednik — ogłoszenie sprzedaży",
       "verified_at": null,
       "discovered_at": "2026-11-24T18:07:59.642345+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00",
       "source": "Pośrednik"
     },
     {
@@ -275,7 +273,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-24T00:06:16.814014+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Działka budowlana w Lublińcu (przetarg)",
@@ -286,7 +284,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-23T12:17:45.098115+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Działka budowlana w Lublińcu (przetarg)",
@@ -297,7 +295,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-23T12:17:45.097992+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Działka budowlana w Lublińcu (przetarg)",
@@ -308,7 +306,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-23T12:17:45.097840+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Działka Kaspra del Bufalo",
@@ -319,7 +317,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-22T17:57:56.842177+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Działka ROD 504 m² – domek z półbala 60 m², duży basen, taras, monitoring i pełne wyposażenie!",
@@ -330,7 +328,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-20T18:14:47.070477+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Nowoczesne mieszkanie po remoncie",
@@ -339,7 +337,7 @@
       "query": "Pośrednik — ogłoszenie sprzedaży",
       "verified_at": null,
       "discovered_at": "2026-11-20T12:12:57.372970+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00",
       "source": "Pośrednik"
     },
     {
@@ -351,7 +349,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-20T06:22:02.868121+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Zarządzenie nr OSF.0050.244.2026 Burmistrza Blachowni z dnia 19 listopada 2026 roku, w sprawie ogłoszenia drugiego przetargu ustnego nieograniczonego i zatwierdzenia regulaminu prz",
@@ -361,7 +359,7 @@
       "source": "BIP Blachownia",
       "verified_at": null,
       "discovered_at": "2026-11-19T12:16:57.323202+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Nowe Domy w otoczeniu lasu Osiedle \" Leśne Zacisze\" ul. Malicka Blachownia",
@@ -372,7 +370,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-18T18:08:19.612122+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Myszków Dom z potencjałem I Maja sprzedaż zamiana",
@@ -383,7 +381,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:45.594367+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Komfortowy po remoncie, zagospodarowany ogród, na działce pomieszczenia gospodarcze",
@@ -394,7 +392,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:45.593968+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Dom Jednorodzinny w Myszkowie, nowy, stan deweloperski",
@@ -405,7 +403,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:45.593234+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Działka inwestycyjna z budynkami Lubliniec",
@@ -416,7 +414,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.691694+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Lubliniec działka budowlana przy Kochcickiej",
@@ -427,7 +425,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.691526+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Działka Lubliniec",
@@ -438,7 +436,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.691348+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "działka budowlana w Lublińcu ( przetarg)",
@@ -449,7 +447,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.690612+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Działka budowlana w Lublińcu (przetarg)",
@@ -460,7 +458,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.690448+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Działka budowlana w Lublińcu (przetarg)",
@@ -471,7 +469,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.690284+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Działka budowlana w Lublińcu (przetarg)",
@@ -482,7 +480,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.690112+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Działka budowlana w Lublińcu (przetarg)",
@@ -493,7 +491,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.689934+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Działka budowlana w Lublińcu (przetarg)",
@@ -504,7 +502,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.689763+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Działka budowlana w Lublińcu (przetarg)",
@@ -515,7 +513,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.689594+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Działka budowlana w Lublińcu (przetarg)",
@@ -526,7 +524,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.689400+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Komfortowe 2-pokojowe mieszkanie po generalnym remoncie | 36,9 m² | Lubliniec, ul. Wojska Polskiego 5",
@@ -537,7 +535,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:35.063194+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Mieszkanie M3 z balkonem Centrum - blisko Kaufland. Gotowe do zamieszkania",
@@ -548,7 +546,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:35.062129+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Dom jednorodzinny - stan surowy - Konopiska - Jamki",
@@ -559,7 +557,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:30.733759+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Mirów ul. Turystyczna, świetna lokalizacja, wydane WZ, blisko centrum 710 m2 dojazd z dwóch stron działki",
@@ -570,7 +568,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:17.789969+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Działka budowlana Częstochowa, Wyczerpy, ul. Parkowa boczna od Sąsiedzkiej",
@@ -581,7 +579,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:17.789510+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Nowoczesne 3-pokojowe mieszkanie z narożnym balkonem – Częstochowa, Parkitka",
@@ -592,7 +590,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:14:53.153900+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Na sprzedaż 3-pokojowe, w pełni umeblowane mieszkanie, 2 piętro",
@@ -603,7 +601,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:14:53.153734+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Budowlana. Wszystkie media. W otoczeniu  nowe domy.  Dobra komunikacja.",
@@ -614,7 +612,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-08T06:52:46.079528+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "DOM, 176 m2, działka 400 m2, ul. Papierowa Zawodzie Cz-wa, 5 pokoi, kuchnia, 2 łazienki, garaż, kostka brukowa, do remontu, możliwa zamiana na mniejszy",
@@ -623,7 +621,7 @@
       "query": "Pośrednik — ogłoszenie sprzedaży",
       "verified_at": null,
       "discovered_at": "2026-11-07T22:04:01.952137+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00",
       "source": "Pośrednik"
     },
     {
@@ -635,7 +633,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:14:53.152034+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Mieszkanie 3P | 56 m² | Garaż podziemny | Okulickiego | Parkitka | Bezpośrednio",
@@ -646,7 +644,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:14:53.153173+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Mieszkanie 2P | 47,5m² | Brylantowe Osiedle | Garaż podziemny | Parkitka | Bezpośrednio",
@@ -657,7 +655,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:14:53.153339+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "sprzedam działki",
@@ -668,7 +666,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:12.125197+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Dom 400m2 z działką 3000m2 działka inwestycyjna 1 linia zabudowy",
@@ -679,7 +677,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:12.125546+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Działka budowlana 1 linia zabudowy budowlana Konwaliowa",
@@ -690,7 +688,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:12.125715+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Sprzedam działkę budowlana",
@@ -701,7 +699,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:12.126641+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Działka budowlana w Konopiskach",
@@ -712,7 +710,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:12.127524+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Nowe Trzypokojowe mieszkanie w stanie deweloperskim przy Poleskiej",
@@ -723,7 +721,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-19T23:59:10.592888+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Nowoczesny dom 150 m² z garażem, działka 900 m² – Konopiska, ul. Stawowa",
@@ -734,7 +732,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-20T12:13:05.353366+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "Działka budowlana Konopiska, ul. Stawowa",
@@ -745,7 +743,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-20T12:13:07.663250+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
     },
     {
       "title": "OSTATNIA z 3 niezabudowana działka . W całości budowlana , uzbrojona w przyłącze wody i prądu w Myszkowie ul. Żarecka 10 M z MPZT .",
@@ -756,6 +754,732 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:47.766487+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Atrakcyjne Działki na sprzedaż Myszków -budowlano-rolne",
+      "url": "https://www.olx.pl/d/oferta/atrakcyjne-dzialki-na-sprzedaz-myszkow-budowlano-rolne-CID3-ID15EnTD.html",
+      "description": "Sprzedaż · 230 000 zł do negocjacji · Myszków - 31 października 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "dzialki",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:47.765690+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Działka budowalna Myszków- Będusz",
+      "url": "https://www.olx.pl/d/oferta/dzialka-budowalna-myszkow-bedusz-CID3-ID1bfKle.html",
+      "description": "Sprzedaż · 170 000 zł · Myszków - 05 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "dzialki",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:47.765518+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Działka Budowlana uzbrojona lasy i nieużytki",
+      "url": "https://www.olx.pl/d/oferta/dzialka-budowlana-uzbrojona-lasy-i-nieuzytki-CID3-ID1cCzot.html",
+      "description": "Sprzedaż · 125 000 zł do negocjacji · Myszków - 04 października 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "dzialki",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:47.765344+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Sprzedam działkę budowlaną",
+      "url": "https://www.olx.pl/d/oferta/sprzedam-dzialke-budowlana-CID3-ID1dhEHW.html",
+      "description": "Sprzedaż · 110 000 zł · Myszków - Odświeżono dzisiaj o 07:05",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "dzialki",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:47.765165+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Dzialka budowlana ,ul. Dworska , Myszków ,1200m2",
+      "url": "https://www.olx.pl/d/oferta/dzialka-budowlana-ul-dworska-myszkow-1200m2-CID3-ID1cXRcj.html",
+      "description": "Sprzedaż · 144 000 zł · Myszków - 23 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "dzialki",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:47.764903+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Działka budowlana",
+      "url": "https://www.olx.pl/d/oferta/dzialka-budowlana-CID3-ID1dogx7.html",
+      "description": "Sprzedaż · 220 000 zł do negocjacji · Kłobuck - 22 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "dzialki",
+      "verified_at": null,
+      "discovered_at": "2026-11-22T11:58:59.477603+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Wilkowiecko 5km Kłobuck - Działka P,U 300000m2 pod Warsztat Halę Bazę - 5 działek po 250 000 zł.",
+      "url": "https://www.olx.pl/d/oferta/wilkowiecko-5km-klobuck-dzialka-p-u-300000m2-pod-warsztat-hale-baze-5-dzialek-po-250-000-zl-CID3-ID1bD8wq.html",
+      "description": "Sprzedaż · 1 250 000 zł do negocjacji · Kłobuck - 05 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "dzialki",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:26.014515+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Działka budowlana",
+      "url": "https://www.olx.pl/d/oferta/dzialka-budowlana-CID3-ID1dhxF8.html",
+      "description": "Sprzedaż · 95 000 zł · Kłobuck - 15 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "dzialki",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:26.014215+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Nowoczesny apartament 54 m² z dużym balkonem – wejdź i zamieszkaj na ulicy Poleskiej w Częstochowie",
+      "url": "https://www.olx.pl/d/oferta/nowoczesny-apartament-54-m-z-duzym-balkonem-wejdz-i-zamieszkaj-na-ulicy-poleskiej-w-czestochowie-CID3-ID1doMKn.html",
+      "description": "Sprzedaż · 640 000 zł · Częstochowa, Parkitka - Odświeżono dnia 28 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-22T23:57:49.704807+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "53m2 Parkitka ul. Łódzka , M3- 3 piętro",
+      "url": "https://www.olx.pl/d/oferta/53m2-parkitka-ul-lodzka-m3-3-pietro-CID3-ID1dpdYA.html",
+      "description": "Sprzedaż · 369 000 zł do negocjacji · Częstochowa, Grabówka - 23 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-23T12:16:56.989103+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Dom Klobuck z działką",
+      "url": "https://www.olx.pl/d/oferta/dom-klobuck-z-dzialka-CID3-ID1dirl3.html",
+      "description": "Sprzedaż · 230 000 zł · Kłobuck - Odświeżono dnia 28 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "domy",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T23:58:10.479176+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Dom Jednorodzinny spokojna okolica otoczona Lasem 95 M2",
+      "url": "https://www.olx.pl/d/oferta/dom-jednorodzinny-spokojna-okolica-otoczona-lasem-95-m2-CID3-ID16aAje.html",
+      "description": "Sprzedaż · 395 000 zł · Kłobuck - 03 października 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "domy",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:23.338663+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Myszków ul. Sikorskiego 4 pokoje, widna kuchnia, gotowe do zamieszkania",
+      "url": "https://www.olx.pl/d/oferta/myszkow-ul-sikorskiego-4-pokoje-widna-kuchnia-gotowe-do-zamieszkania-CID3-ID1drMWF.html",
+      "description": "Sprzedaż · 389 000 zł do negocjacji · Myszków - 26 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-26T12:19:40.144738+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Mieszkanie na sprzedaż - 2 pokoje z balkonem, Myszków, ul. 11 Listopada",
+      "url": "https://www.olx.pl/d/oferta/mieszkanie-na-sprzedaz-2-pokoje-z-balkonem-myszkow-ul-11-listopada-CID3-ID1dmPdP.html",
+      "description": "Sprzedaż · 285 000 zł do negocjacji · Myszków - 25 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-25T18:03:46.249977+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Zakochaj się od pierwszego wejścia! Myszków - ul. Leśna",
+      "url": "https://www.olx.pl/d/oferta/zakochaj-sie-od-pierwszego-wejscia-myszkow-ul-lesna-CID3-ID1dmWJ8.html",
+      "description": "Sprzedaż · 240 000 zł · Myszków - 20 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-20T18:15:11.280875+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "2 pokoje 49 m² | balkon | osobna kuchnia | Myszków",
+      "url": "https://www.olx.pl/d/oferta/2-pokoje-49-m-balkon-osobna-kuchnia-myszkow-CID3-ID1dkI3K.html",
+      "description": "Sprzedaż · 320 000 zł do negocjacji · Myszków - 19 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-19T18:10:11.713992+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Mieszkania 60m2 - 3 pokoje",
+      "url": "https://www.olx.pl/d/oferta/mieszkania-60m2-3-pokoje-CID3-ID1djeIH.html",
+      "description": "Sprzedaż · 369 000 zł · Myszków - 17 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-17T18:13:58.536226+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Mieszkanie myszków 65m",
+      "url": "https://www.olx.pl/d/oferta/mieszkanie-myszkow-65m-CID3-ID1de20R.html",
+      "description": "Sprzedaż · 405 000 zł · Myszków - 11 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:42.638173+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Mieszkanie 46 mkw",
+      "url": "https://www.olx.pl/d/oferta/mieszkanie-46-mkw-CID3-ID1daxjS.html",
+      "description": "Sprzedaż · 220 000 zł do negocjacji · Myszków - 14 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:42.638003+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Przestronne 3-pokojowe mieszkanie 54 m² z balkonem i piwnicą – spokojna okolica, do własnej aranżacji",
+      "url": "https://www.olx.pl/d/oferta/przestronne-3-pokojowe-mieszkanie-54-m-z-balkonem-i-piwnica-spokojna-okolica-do-wlasnej-aranzacji-CID3-ID1bhL0Y.html",
+      "description": "Sprzedaż · 300 000 zł · Myszków - 02 października 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:42.637830+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Mieszkanie centrum Myszkowa przy 11 Listopada",
+      "url": "https://www.olx.pl/d/oferta/mieszkanie-centrum-myszkowa-przy-11-listopada-CID3-ID1akl6Z.html",
+      "description": "Sprzedaż · 215 000 zł do negocjacji · Myszków - 07 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:42.637494+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Kawalerka 38 m2 na sprzedaż",
+      "url": "https://www.olx.pl/d/oferta/kawalerka-38-m2-na-sprzedaz-CID3-ID1d9PH7.html",
+      "description": "Sprzedaż · 220 000 zł · Myszków - 07 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:42.637325+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Mieszkanie na sprzedaż - Myszków Leśna - 48m w pełni wyposażone mieszkanie z dużą kuchnią",
+      "url": "https://www.olx.pl/d/oferta/mieszkanie-na-sprzedaz-myszkow-lesna-48m-w-pelni-wyposazone-mieszkanie-z-duza-kuchnia-CID3-ID1dhf5y.html",
+      "description": "Sprzedaż · 365 000 zł · Myszków - 15 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:42.637154+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Sprzedam mieszkanie M3, 50,50 m², Myszków, ul. Sikorskiego, I piętro, bez pośredników",
+      "url": "https://www.olx.pl/d/oferta/sprzedam-mieszkanie-m3-50-50-m-myszkow-ul-sikorskiego-i-pietro-bez-posrednikow-CID3-ID1dbaHC.html",
+      "description": "Sprzedaż · 299 000 zł · Myszków - Odświeżono dnia 23 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:42.635782+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Dom Wyszyńskiego/św. Anny",
+      "url": "https://www.olx.pl/d/oferta/dom-wyszynskiego-sw-anny-CID3-ID1aT0qj.html",
+      "description": "Sprzedaż · 759 000 zł do negocjacji · Lubliniec - 09 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "domy",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:37.155120+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Dom wolnostojący na sprzedaż",
+      "url": "https://www.olx.pl/d/oferta/dom-wolnostojacy-na-sprzedaz-CID3-ID1bPQR9.html",
+      "description": "Sprzedaż · 350 000 zł · Lubliniec - 29 października 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "domy",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:37.154483+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "70,4 m² | 3 pokoje | po remoncie | garaż + miejsce | bezpośrednio",
+      "url": "https://www.olx.pl/d/oferta/70-4-m-3-pokoje-po-remoncie-garaz-miejsce-bezposrednio-CID3-ID1d8oQJ.html",
+      "description": "Sprzedaż · 460 000 zł do negocjacji · Częstochowa, Trzech Wieszczów - Odświeżono dzisiaj o 09:04",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:13.860878+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Działka budowlana Błeszno/Brzeziny",
+      "url": "https://www.olx.pl/d/oferta/dzialka-budowlana-bleszno-brzeziny-CID3-ID1aKl3w.html",
+      "description": "Sprzedaż · 140 000 zł do negocjacji · Częstochowa, Błeszno - 06 października 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "dzialki",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:17.789346+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Mieszkanie M4 3 pokojowe tysiaclecie",
+      "url": "https://www.olx.pl/d/oferta/mieszkanie-m4-3-pokojowe-tysiaclecie-CID3-ID1cMjrC.html",
+      "description": "Sprzedaż · 430 000 zł do negocjacji · Częstochowa, Tysiąclecie - 14 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:13.859107+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Częstochowa Północ 2 pokoje z balkonem, swietna lokalizacja, zielono, bez prowizji",
+      "url": "https://www.olx.pl/d/oferta/czestochowa-polnoc-2-pokoje-z-balkonem-swietna-lokalizacja-zielono-bez-prowizji-CID3-ID1aaMpJ.html",
+      "description": "Sprzedaż · 249 000 zł · Częstochowa, Północ - 01 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:13.858305+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Sprzedam mieszkanie",
+      "url": "https://www.olx.pl/d/oferta/sprzedam-mieszkanie-CID3-ID18OHcX.html",
+      "description": "Sprzedaż · 250 000 zł do negocjacji · Lubliniec - Odświeżono dnia 17 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:35.062593+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Sprzedam działkę budowlaną w pełni uzbrojoną !",
+      "url": "https://www.olx.pl/d/oferta/sprzedam-dzialke-budowlana-w-pelni-uzbrojona-CID3-IDQXz1u.html",
+      "description": "Sprzedaż · 500 000 zł do negocjacji · Lubliniec - 28 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "dzialki",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:39.691181+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Piękna działka budowlana WARUNKI ZABUDOWY w atrakcyjnym położeniu Częstochowy przy ul. Ikara , wszystkie media, komunikacja ,sklepy szkola",
+      "url": "https://www.olx.pl/d/oferta/piekna-dzialka-budowlana-warunki-zabudowy-w-atrakcyjnym-polozeniu-czestochowy-przy-ul-ikara-wszystkie-media-komunikacja-sklepy-szkola-CID3-ID1bamEq.html",
+      "description": "Sprzedaż · 285 000 zł · Częstochowa, Parkitka - 16 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "dzialki",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:17.788467+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Centrum 3 pokoje Kopernika 1 Piętro",
+      "url": "https://www.olx.pl/d/oferta/centrum-3-pokoje-kopernika-1-pietro-CID3-ID1cCjRX.html",
+      "description": "Sprzedaż · 399 000 zł do negocjacji · Częstochowa, Śródmieście - 07 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:13.856544+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Działka rekreacyjna w Częstochowie ROD Rząsawa - ul. Ugody",
+      "url": "https://www.olx.pl/d/oferta/dzialka-rekreacyjna-w-czestochowie-rod-rzasawa-ul-ugody-CID3-ID1aHUXT.html",
+      "description": "Sprzedaż · 34 500 zł do negocjacji · Częstochowa, Wyczerpy - Aniołów - 20 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "dzialki",
+      "verified_at": null,
+      "discovered_at": "2026-11-20T18:14:47.068663+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Mieszkanie parter Lubliniec",
+      "url": "https://www.olx.pl/d/oferta/mieszkanie-parter-lubliniec-CID3-ID1dpkzU.html",
+      "description": "Sprzedaż · 395 000 zł · Lubliniec - 23 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-23T18:14:16.789716+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Mieszkanie na sprzedaż",
+      "url": "https://www.olx.pl/d/oferta/mieszkanie-na-sprzedaz-CID3-ID1dnKDu.html",
+      "description": "Sprzedaż · 405 000 zł do negocjacji · Lubliniec - 22 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-22T11:59:24.718519+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Duża pięknie położona działka w okolicach parku Lisiniec przy ulicy Wyszyńskiego",
+      "url": "https://www.olx.pl/d/oferta/duza-pieknie-polozona-dzialka-w-okolicach-parku-lisiniec-przy-ulicy-wyszynskiego-CID3-ID1djNVW.html",
+      "description": "Sprzedaż · 380 000 zł · Częstochowa, Lisiniec - 17 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "dzialki",
+      "verified_at": null,
+      "discovered_at": "2026-11-18T00:04:47.371551+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "sprzedam mieszkanie",
+      "url": "https://www.olx.pl/d/oferta/sprzedam-mieszkanie-CID3-ID1dmG4P.html",
+      "description": "Sprzedaż · 325 000 zł do negocjacji · Lubliniec - 20 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-20T12:13:29.117092+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "M3 Centrum Sobieskiego",
+      "url": "https://www.olx.pl/d/oferta/m3-centrum-sobieskiego-CID3-ID1c8l0G.html",
+      "description": "Sprzedaż · 209 000 zł · Częstochowa, Śródmieście - 05 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-22T11:58:26.519831+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Działka inwestycyjna",
+      "url": "https://www.olx.pl/d/oferta/dzialka-inwestycyjna-CID3-ID1bVO8z.html",
+      "description": "Sprzedaż · 4 000 000 zł · Częstochowa, Raków - Odświeżono dnia 28 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "dzialki",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:17.787840+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Mieszkanie sprzedam",
+      "url": "https://www.olx.pl/d/oferta/mieszkanie-sprzedam-CID3-ID1dcHJA.html",
+      "description": "Sprzedaż · 159 000 zł do negocjacji · Lubliniec - 10 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:35.064174+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "M-2 36m² | PEŁNE UMEBLOWANIE | po remoncie | Bez Pośredników",
+      "url": "https://www.olx.pl/d/oferta/m-2-36m-pelne-umeblowanie-po-remoncie-bez-posrednikow-CID3-ID1d92Eb.html",
+      "description": "Sprzedaż · 205 000 zł · Częstochowa, Wrzosowiak - Odświeżono dnia 19 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-27T18:07:43.472084+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Myszków Wyszyńskiego | 51,5 m² | Po generalnym remoncie | 2 pokoje | Balkon",
+      "url": "https://www.olx.pl/d/oferta/myszkow-wyszynskiego-51-5-m-po-generalnym-remoncie-2-pokoje-balkon-CID3-ID1dgt2X.html",
+      "description": "Sprzedaż · 330 000 zł · Myszków - Odświeżono dnia 28 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:42.635977+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Działki budowlane - Częstochowa Korkowa/Bakaliowa",
+      "url": "https://www.olx.pl/d/oferta/dzialki-budowlane-czestochowa-korkowa-bakaliowa-CID3-ID1cBIx1.html",
+      "description": "Sprzedaż · 160 000 zł · Częstochowa, Błeszno - Odświeżono dnia 28 października 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "dzialki",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:17.790871+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Ogródek, 2 łazienki, pompa ciepła - Parkitka",
+      "url": "https://www.otodom.pl/pl/oferta/ogrodek-2-lazienki-pompa-ciepla-parkitka-ID4v1Xk",
+      "description": "Otodom · oferta sprzedaży · W tej inwestycji znajdziesz ogłoszenia, spełniające Twoje kryteria W budowie HELLO! Westerplatte ul. Obrońców Westerplatte, Parkitka, Częstochówka-Parkitka, Częstochowa, śląskie od 7500 zł/m² Szacowana realizacja inwestycji 4 kwartał 2026 Liczba pokoi 3-4 pokoje Cena za metr kwadratowy 52.7-88.6 m² ",
+      "query": "Otodom — ogłoszenie sprzedaży",
+      "verified_at": null,
+      "discovered_at": "2026-11-08T17:51:55.296465+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00",
+      "source": "Otodom"
+    },
+    {
+      "title": "Mieszkanie dwupokojowe w centrum, ul. Dąbrowskiego",
+      "url": "https://www.olx.pl/d/oferta/mieszkanie-dwupokojowe-w-centrum-ul-dabrowskiego-CID3-ID1dwa6S.html",
+      "description": "Sprzedaż · 319 000 zł · Częstochowa, Trzech Wieszczów - 29 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-29T18:02:30.737297+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Działka rekreacyjna ul. Strzelecka",
+      "url": "https://www.olx.pl/d/oferta/dzialka-rekreacyjna-ul-strzelecka-CID3-ID1cgt0r.html",
+      "description": "Sprzedaż · 32 000 zł · Lubliniec - 29 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "dzialki",
+      "verified_at": null,
+      "discovered_at": "2026-11-29T18:03:06.043882+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Dom z 2 lokalami usługowymi/centrum Myszkowa/Garaże/Piwnica/196m2",
+      "url": "https://www.olx.pl/d/oferta/dom-z-2-lokalami-uslugowymi-centrum-myszkowa-garaze-piwnica-196m2-CID3-ID1bvHr9.html",
+      "description": "Sprzedaż · 700 000 zł do negocjacji · Myszków - Odświeżono dnia 29 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "domy",
+      "verified_at": null,
+      "discovered_at": "2026-11-29T18:03:10.795873+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Mieszkanie Nowe stan deweloperski z miejscem parkingowym 33.82 m",
+      "url": "https://www.olx.pl/d/oferta/mieszkanie-nowe-stan-deweloperski-z-miejscem-parkingowym-33-82-m-CID3-ID1dixzm.html",
+      "description": "Sprzedaż · 277 300 zł · Kłobuck - 16 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T23:58:08.210474+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Mieszkanie na sprzedaż",
+      "url": "https://www.olx.pl/d/oferta/mieszkanie-na-sprzedaz-CID3-ID1c9pCa.html",
+      "description": "Sprzedaż · 240 000 zł · Kłobuck - 04 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:20.925362+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "M3 Kłobuck 0% PCC , ul. Rommla , 34,07m2 Pierwsze piętro",
+      "url": "https://www.olx.pl/d/oferta/m3-klobuck-0-pcc-ul-rommla-34-07m2-pierwsze-pietro-CID3-ID1bHgf6.html",
+      "description": "Sprzedaż · 285 000 zł do negocjacji · Kłobuck - Odświeżono dnia 21 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:20.925193+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Mieszkanie na sprzedaż w Kłobucku",
+      "url": "https://www.olx.pl/d/oferta/mieszkanie-na-sprzedaz-w-klobucku-CID3-ID1cmRew.html",
+      "description": "Sprzedaż · 330 000 zł · Kłobuck - 16 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:20.924817+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "część ułamkowa w postaci 1/6 udziału w nieruchomości",
+      "url": "https://licytacje.komornik.pl/licytacje/94975/czesc-ulamkowa-w-postaci-1-6-udzialu-w-nieruchomosci",
+      "description": "Komornik Częstochowa · część ułamkowa w postaci 1/6 udziału w nieruchomości Nieruchomość I licytacja Termin: 12.01.2027, 11:00 Cena wywołania: 13 750,00 zł Trwa Zobacz obwieszczenie",
+      "query": "Licytacja — kancelaria komornicza Częstochowa",
+      "verified_at": null,
+      "discovered_at": "2026-11-26T12:19:02.204817+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00",
+      "source": "Komornik"
+    },
+    {
+      "title": "Nieruchomość — licytacja komornicza",
+      "url": "https://licytacje.komornik.pl/licytacje/91245/nieruchomosc-gruntowa",
+      "description": "Komornik Częstochowa · Nieruchomość I licytacja Termin: 10.12.2026, 13:00 Cena wywołania: 290 880,00 zł Trwa Zobacz obwieszczenie",
+      "query": "Licytacja — kancelaria komornicza Częstochowa",
+      "verified_at": null,
+      "discovered_at": "2026-11-07T22:04:00.345385+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00",
+      "source": "Komornik"
+    },
+    {
+      "title": "lokal mieszkalny o nr KW CZ1C/00145017/2",
+      "url": "https://licytacje.komornik.pl/licytacje/87271/lokal-mieszkalny-o-nr-kw-cz1c-00145017-2",
+      "description": "Komornik Częstochowa · lokal mieszkalny o nr KW CZ1C/00145017/2 Nieruchomość I licytacja Termin: 08.12.2026, 10:00 Cena wywołania: 243 600,00 zł Trwa Zobacz obwieszczenie",
+      "query": "Licytacja — kancelaria komornicza Częstochowa",
+      "verified_at": null,
+      "discovered_at": "2026-11-07T22:04:00.345486+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00",
+      "source": "Komornik"
+    },
+    {
+      "title": "Dom wraz działkami 25 627 m2",
+      "url": "https://licytacje.komornik.pl/licytacje/87286/dom-wraz-dzialkami-25-627-m2",
+      "description": "Komornik Częstochowa · Dom wraz działkami 25 627 m2 Nieruchomość II licytacja Termin: 08.12.2026, 10:30 Cena wywołania: 1 384 866,67 zł Trwa Zobacz obwieszczenie",
+      "query": "Licytacja — kancelaria komornicza Częstochowa",
+      "verified_at": null,
+      "discovered_at": "2026-11-07T22:04:00.345565+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00",
+      "source": "Komornik"
+    },
+    {
+      "title": "nieruchomość gruntowa KW CZ1C/00067472/8 (na zasadzie wspólności ustawowej majątkowej małżeńskiej)",
+      "url": "https://licytacje.komornik.pl/licytacje/90457/nieruchomosc-gruntowa-kw-cz1c-00067472-8-na-zasadzie-wspolnosci-ustawowej-majatkowej-malzenskiej",
+      "description": "Komornik Częstochowa · nieruchomość gruntowa KW CZ1C/00067472/8 (na zasadzie wspólności ustawowej majątkowej małżeńskiej) Nieruchomość I licytacja Termin: 03.12.2026, 12:30 Cena wywołania: 196 500,00 zł Trwa Zobacz obwieszczenie",
+      "query": "Licytacja — kancelaria komornicza Częstochowa",
+      "verified_at": null,
+      "discovered_at": "2026-11-07T22:04:00.345641+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00",
+      "source": "Komornik"
+    },
+    {
+      "title": "lokal użytkowy CZ1C/00107419/2",
+      "url": "https://licytacje.komornik.pl/licytacje/90446/lokal-uzytkowy-cz1c-00107419-2",
+      "description": "Komornik Częstochowa · lokal użytkowy CZ1C/00107419/2 Nieruchomość II licytacja Termin: 03.12.2026, 12:00 Cena wywołania: 294 340,00 zł Trwa Zobacz obwieszczenie",
+      "query": "Licytacja — kancelaria komornicza Częstochowa",
+      "verified_at": null,
+      "discovered_at": "2026-11-07T22:04:00.345715+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00",
+      "source": "Komornik"
+    },
+    {
+      "title": "Działka ROD Blachownia",
+      "url": "https://www.olx.pl/d/oferta/dzialka-rod-blachownia-CID3-ID1dnlas.html",
+      "description": "Sprzedaż · 54 000 zł do negocjacji · Blachownia - 21 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "dzialki",
+      "verified_at": null,
+      "discovered_at": "2026-11-21T12:00:18.469047+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Sprzedam działki i dom w ścisłym centrum Lublińca - 1167 m²",
+      "url": "https://www.olx.pl/d/oferta/sprzedam-dzialki-i-dom-w-scislym-centrum-lublinca-1167-m-CID3-ID1aTGwC.html",
+      "description": "Sprzedaż · 1 400 000 zł · Lubliniec - Dzisiaj o 01:18",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "dzialki",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:39.690991+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Nie blok! Domek 80 m2, ogródek, 3 pokoje – Częstochowa Parkitka",
+      "url": "https://www.otodom.pl/pl/oferta/nie-blok-domek-80-m2-ogrodek-3-pokoje-czestochowa-parkitka-ID4xHlj",
+      "description": "Otodom · oferta sprzedaży · W tej inwestycji znajdziesz ogłoszenia, spełniające Twoje kryteria W budowie HELLO! Westerplatte ul. Obrońców Westerplatte, Parkitka, Częstochówka-Parkitka, Częstochowa, śląskie od 7500 zł/m² Szacowana realizacja inwestycji 4 kwartał 2026 Liczba pokoi 3-4 pokoje Cena za metr kwadratowy 52.7-88.6 m² ",
+      "query": "Otodom — ogłoszenie sprzedaży",
+      "verified_at": null,
+      "discovered_at": "2026-11-10T18:00:16.200723+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00",
+      "source": "Otodom"
+    },
+    {
+      "title": "Dom jednorodzinny w zabudowie bliźniaczej - Częstochowa/Bugaj",
+      "url": "https://www.olx.pl/d/oferta/dom-jednorodzinny-w-zabudowie-blizniaczej-czestochowa-bugaj-CID3-ID1blfwx.html",
+      "description": "Sprzedaż · 352 000 zł do negocjacji · Częstochowa, Błeszno - Odświeżono dnia 24 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "domy",
+      "verified_at": null,
+      "discovered_at": "2026-11-17T18:13:28.342792+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "Nowa Częstochowa Mościckiego | 3-pok. | M9",
+      "url": "https://www.otodom.pl/pl/oferta/nowa-czestochowa-moscickiego-3-pok-m9-ID4wvYd",
+      "description": "Otodom · oferta sprzedaży · W tej inwestycji znajdziesz ogłoszenia, spełniające Twoje kryteria W budowie 1/14 Nowa Częstochowa Mościckiego ul. Mościckiego, Parkitka, Częstochówka-Parkitka, Częstochowa, śląskie od 7790 zł/m² Szacowana realizacja inwestycji 3 kwartał 2027 Liczba pokoi 2-4 pokoje Cena za metr kwadratowy 40.8-121.",
+      "query": "Otodom — ogłoszenie sprzedaży",
+      "verified_at": null,
+      "discovered_at": "2026-11-28T12:04:21.131982+00:00",
+      "source": "Otodom",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00"
+    },
+    {
+      "title": "HELLO! Westerplatte | ogródek 35 m² | mieszkanie 3-pok. | parter",
+      "url": "https://www.otodom.pl/pl/oferta/hello-westerplatte-ogrodek-35-m-mieszkanie-3-pok-parter-ID4z4pg",
+      "description": "Otodom · oferta sprzedaży · W tej inwestycji znajdziesz ogłoszenia, spełniające Twoje kryteria W budowie HELLO! Westerplatte ul. Obrońców Westerplatte, Parkitka, Częstochówka-Parkitka, Częstochowa, śląskie od 7500 zł/m² Szacowana realizacja inwestycji 4 kwartał 2026 Liczba pokoi 3-4 pokoje Cena za metr kwadratowy 52.7-88.6 m² ",
+      "query": "Otodom — ogłoszenie sprzedaży",
+      "verified_at": null,
+      "discovered_at": "2026-11-09T12:13:32.865035+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00",
+      "source": "Otodom"
+    },
+    {
+      "title": "NAROŻNY DOMEK 88,61 M2, DUŻY OGRÓD 84,38 M2, 4 POKOJE, POMPA CIEPŁA",
+      "url": "https://www.otodom.pl/pl/oferta/narozny-domek-88-61-m2-duzy-ogrod-84-38-m2-4-pokoje-pompa-ciepla-ID4DgIb",
+      "description": "Otodom · oferta sprzedaży · W tej inwestycji znajdziesz ogłoszenia, spełniające Twoje kryteria W budowie HELLO! Westerplatte ul. Obrońców Westerplatte, Parkitka, Częstochówka-Parkitka, Częstochowa, śląskie od 7500 zł/m² Szacowana realizacja inwestycji 4 kwartał 2026 Liczba pokoi 3-4 pokoje Cena za metr kwadratowy 52.7-88.6 m² ",
+      "query": "Otodom — ogłoszenie sprzedaży",
+      "verified_at": null,
+      "discovered_at": "2026-11-09T12:13:32.865124+00:00",
+      "last_seen_at": "2026-11-30T12:26:00.169354+00:00",
+      "source": "Otodom"
+    },
+    {
+      "title": "Magazyny i hale na sprzedaż, 1279 m², Częstochowa Wyczerpy-Aniołów",
+      "url": "https://gratka.pl/nieruchomosci/hale-magazyny-czestochowa-wyczerpy-aniolow/oi/49834143",
+      "description": "Sprzedaż · 4 000 000 zł · Wyczerpy-Aniołów, Częstochowa, śląskie",
+      "query": "Gratka — ogłoszenie sprzedaży",
+      "source": "Gratka",
+      "category": "",
+      "verified_at": null,
+      "discovered_at": "2026-11-27T18:08:39.023348+00:00",
       "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
     },
     {
@@ -770,160 +1494,6 @@
       "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
     },
     {
-      "title": "Atrakcyjne Działki na sprzedaż Myszków -budowlano-rolne",
-      "url": "https://www.olx.pl/d/oferta/atrakcyjne-dzialki-na-sprzedaz-myszkow-budowlano-rolne-CID3-ID15EnTD.html",
-      "description": "Sprzedaż · 230 000 zł do negocjacji · Myszków - 31 października 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "dzialki",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:47.765690+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Działka budowalna Myszków- Będusz",
-      "url": "https://www.olx.pl/d/oferta/dzialka-budowalna-myszkow-bedusz-CID3-ID1bfKle.html",
-      "description": "Sprzedaż · 170 000 zł · Myszków - 05 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "dzialki",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:47.765518+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Działka Budowlana uzbrojona lasy i nieużytki",
-      "url": "https://www.olx.pl/d/oferta/dzialka-budowlana-uzbrojona-lasy-i-nieuzytki-CID3-ID1cCzot.html",
-      "description": "Sprzedaż · 125 000 zł do negocjacji · Myszków - 04 października 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "dzialki",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:47.765344+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Sprzedam działkę budowlaną",
-      "url": "https://www.olx.pl/d/oferta/sprzedam-dzialke-budowlana-CID3-ID1dhEHW.html",
-      "description": "Sprzedaż · 110 000 zł · Myszków - Odświeżono dnia 23 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "dzialki",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:47.765165+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Dzialka budowlana ,ul. Dworska , Myszków ,1200m2",
-      "url": "https://www.olx.pl/d/oferta/dzialka-budowlana-ul-dworska-myszkow-1200m2-CID3-ID1cXRcj.html",
-      "description": "Sprzedaż · 144 000 zł · Myszków - 23 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "dzialki",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:47.764903+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Działka budowlana",
-      "url": "https://www.olx.pl/d/oferta/dzialka-budowlana-CID3-ID1dogx7.html",
-      "description": "Sprzedaż · 220 000 zł do negocjacji · Kłobuck - 22 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "dzialki",
-      "verified_at": null,
-      "discovered_at": "2026-11-22T11:58:59.477603+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Wilkowiecko 5km Kłobuck - Działka P,U 300000m2 pod Warsztat Halę Bazę - 5 działek po 250 000 zł.",
-      "url": "https://www.olx.pl/d/oferta/wilkowiecko-5km-klobuck-dzialka-p-u-300000m2-pod-warsztat-hale-baze-5-dzialek-po-250-000-zl-CID3-ID1bD8wq.html",
-      "description": "Sprzedaż · 1 250 000 zł do negocjacji · Kłobuck - 05 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "dzialki",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:26.014515+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Działka budowlana",
-      "url": "https://www.olx.pl/d/oferta/dzialka-budowlana-CID3-ID1dhxF8.html",
-      "description": "Sprzedaż · 95 000 zł · Kłobuck - 15 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "dzialki",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:26.014215+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Nowoczesny apartament 54 m² z dużym balkonem – wejdź i zamieszkaj na ulicy Poleskiej w Częstochowie",
-      "url": "https://www.olx.pl/d/oferta/nowoczesny-apartament-54-m-z-duzym-balkonem-wejdz-i-zamieszkaj-na-ulicy-poleskiej-w-czestochowie-CID3-ID1doMKn.html",
-      "description": "Sprzedaż · 640 000 zł · Częstochowa, Parkitka - Odświeżono dnia 28 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-22T23:57:49.704807+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "53m2 Parkitka ul. Łódzka , M3- 3 piętro",
-      "url": "https://www.olx.pl/d/oferta/53m2-parkitka-ul-lodzka-m3-3-pietro-CID3-ID1dpdYA.html",
-      "description": "Sprzedaż · 369 000 zł do negocjacji · Częstochowa, Grabówka - 23 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-23T12:16:56.989103+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Dom Klobuck z działką",
-      "url": "https://www.olx.pl/d/oferta/dom-klobuck-z-dzialka-CID3-ID1dirl3.html",
-      "description": "Sprzedaż · 230 000 zł · Kłobuck - Odświeżono dnia 28 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "domy",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T23:58:10.479176+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Dom Jednorodzinny spokojna okolica otoczona Lasem 95 M2",
-      "url": "https://www.olx.pl/d/oferta/dom-jednorodzinny-spokojna-okolica-otoczona-lasem-95-m2-CID3-ID16aAje.html",
-      "description": "Sprzedaż · 395 000 zł · Kłobuck - 03 października 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "domy",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:23.338663+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Myszków ul. Sikorskiego 4 pokoje, widna kuchnia, gotowe do zamieszkania",
-      "url": "https://www.olx.pl/d/oferta/myszkow-ul-sikorskiego-4-pokoje-widna-kuchnia-gotowe-do-zamieszkania-CID3-ID1drMWF.html",
-      "description": "Sprzedaż · 389 000 zł do negocjacji · Myszków - 26 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-26T12:19:40.144738+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Mieszkanie na sprzedaż - 2 pokoje z balkonem, Myszków, ul. 11 Listopada",
-      "url": "https://www.olx.pl/d/oferta/mieszkanie-na-sprzedaz-2-pokoje-z-balkonem-myszkow-ul-11-listopada-CID3-ID1dmPdP.html",
-      "description": "Sprzedaż · 285 000 zł do negocjacji · Myszków - 25 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-25T18:03:46.249977+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
       "title": "3-pokojowe mieszkanie 48,5 m² po remoncie | Duży balkon | Częstochowa Raków – Bezpośrednio",
       "url": "https://www.olx.pl/d/oferta/3-pokojowe-mieszkanie-48-5-m-po-remoncie-duzy-balkon-czestochowa-rakow-bezposrednio-CID3-ID1dhN9t.html",
       "description": "Sprzedaż · 388 964 zł · Częstochowa, Raków - 16 listopada 2026",
@@ -935,314 +1505,6 @@
       "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
     },
     {
-      "title": "Zakochaj się od pierwszego wejścia! Myszków - ul. Leśna",
-      "url": "https://www.olx.pl/d/oferta/zakochaj-sie-od-pierwszego-wejscia-myszkow-ul-lesna-CID3-ID1dmWJ8.html",
-      "description": "Sprzedaż · 240 000 zł · Myszków - 20 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-20T18:15:11.280875+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "2 pokoje 49 m² | balkon | osobna kuchnia | Myszków",
-      "url": "https://www.olx.pl/d/oferta/2-pokoje-49-m-balkon-osobna-kuchnia-myszkow-CID3-ID1dkI3K.html",
-      "description": "Sprzedaż · 320 000 zł do negocjacji · Myszków - 19 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-19T18:10:11.713992+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Mieszkania 60m2 - 3 pokoje",
-      "url": "https://www.olx.pl/d/oferta/mieszkania-60m2-3-pokoje-CID3-ID1djeIH.html",
-      "description": "Sprzedaż · 369 000 zł · Myszków - 17 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-17T18:13:58.536226+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Mieszkanie myszków 65m",
-      "url": "https://www.olx.pl/d/oferta/mieszkanie-myszkow-65m-CID3-ID1de20R.html",
-      "description": "Sprzedaż · 405 000 zł · Myszków - 11 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:42.638173+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Mieszkanie 46 mkw",
-      "url": "https://www.olx.pl/d/oferta/mieszkanie-46-mkw-CID3-ID1daxjS.html",
-      "description": "Sprzedaż · 220 000 zł do negocjacji · Myszków - 14 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:42.638003+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Przestronne 3-pokojowe mieszkanie 54 m² z balkonem i piwnicą – spokojna okolica, do własnej aranżacji",
-      "url": "https://www.olx.pl/d/oferta/przestronne-3-pokojowe-mieszkanie-54-m-z-balkonem-i-piwnica-spokojna-okolica-do-wlasnej-aranzacji-CID3-ID1bhL0Y.html",
-      "description": "Sprzedaż · 300 000 zł · Myszków - 02 października 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:42.637830+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Mieszkanie centrum Myszkowa przy 11 Listopada",
-      "url": "https://www.olx.pl/d/oferta/mieszkanie-centrum-myszkowa-przy-11-listopada-CID3-ID1akl6Z.html",
-      "description": "Sprzedaż · 215 000 zł do negocjacji · Myszków - 07 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:42.637494+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Kawalerka 38 m2 na sprzedaż",
-      "url": "https://www.olx.pl/d/oferta/kawalerka-38-m2-na-sprzedaz-CID3-ID1d9PH7.html",
-      "description": "Sprzedaż · 220 000 zł · Myszków - 07 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:42.637325+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Mieszkanie na sprzedaż - Myszków Leśna - 48m w pełni wyposażone mieszkanie z dużą kuchnią",
-      "url": "https://www.olx.pl/d/oferta/mieszkanie-na-sprzedaz-myszkow-lesna-48m-w-pelni-wyposazone-mieszkanie-z-duza-kuchnia-CID3-ID1dhf5y.html",
-      "description": "Sprzedaż · 365 000 zł · Myszków - 15 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:42.637154+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Sprzedam mieszkanie M3, 50,50 m², Myszków, ul. Sikorskiego, I piętro, bez pośredników",
-      "url": "https://www.olx.pl/d/oferta/sprzedam-mieszkanie-m3-50-50-m-myszkow-ul-sikorskiego-i-pietro-bez-posrednikow-CID3-ID1dbaHC.html",
-      "description": "Sprzedaż · 299 000 zł · Myszków - Odświeżono dnia 23 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:42.635782+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Dom Wyszyńskiego/św. Anny",
-      "url": "https://www.olx.pl/d/oferta/dom-wyszynskiego-sw-anny-CID3-ID1aT0qj.html",
-      "description": "Sprzedaż · 759 000 zł do negocjacji · Lubliniec - 09 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "domy",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:37.155120+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Dom wolnostojący na sprzedaż",
-      "url": "https://www.olx.pl/d/oferta/dom-wolnostojacy-na-sprzedaz-CID3-ID1bPQR9.html",
-      "description": "Sprzedaż · 350 000 zł · Lubliniec - 29 października 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "domy",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:37.154483+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "70,4 m² | 3 pokoje | po remoncie | garaż + miejsce | bezpośrednio",
-      "url": "https://www.olx.pl/d/oferta/70-4-m-3-pokoje-po-remoncie-garaz-miejsce-bezposrednio-CID3-ID1d8oQJ.html",
-      "description": "Sprzedaż · 460 000 zł do negocjacji · Częstochowa, Trzech Wieszczów - Odświeżono dnia 27 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:13.860878+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Działka budowlana Błeszno/Brzeziny",
-      "url": "https://www.olx.pl/d/oferta/dzialka-budowlana-bleszno-brzeziny-CID3-ID1aKl3w.html",
-      "description": "Sprzedaż · 140 000 zł do negocjacji · Częstochowa, Błeszno - 06 października 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "dzialki",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:17.789346+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Mieszkanie M4 3 pokojowe tysiaclecie",
-      "url": "https://www.olx.pl/d/oferta/mieszkanie-m4-3-pokojowe-tysiaclecie-CID3-ID1cMjrC.html",
-      "description": "Sprzedaż · 430 000 zł do negocjacji · Częstochowa, Tysiąclecie - 14 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:13.859107+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Częstochowa Północ 2 pokoje z balkonem, swietna lokalizacja, zielono, bez prowizji",
-      "url": "https://www.olx.pl/d/oferta/czestochowa-polnoc-2-pokoje-z-balkonem-swietna-lokalizacja-zielono-bez-prowizji-CID3-ID1aaMpJ.html",
-      "description": "Sprzedaż · 249 000 zł · Częstochowa, Północ - 01 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:13.858305+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Sprzedam mieszkanie",
-      "url": "https://www.olx.pl/d/oferta/sprzedam-mieszkanie-CID3-ID18OHcX.html",
-      "description": "Sprzedaż · 250 000 zł do negocjacji · Lubliniec - Odświeżono dnia 17 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:35.062593+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Sprzedam działkę budowlaną w pełni uzbrojoną !",
-      "url": "https://www.olx.pl/d/oferta/sprzedam-dzialke-budowlana-w-pelni-uzbrojona-CID3-IDQXz1u.html",
-      "description": "Sprzedaż · 500 000 zł do negocjacji · Lubliniec - 28 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "dzialki",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:39.691181+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Piękna działka budowlana WARUNKI ZABUDOWY w atrakcyjnym położeniu Częstochowy przy ul. Ikara , wszystkie media, komunikacja ,sklepy szkola",
-      "url": "https://www.olx.pl/d/oferta/piekna-dzialka-budowlana-warunki-zabudowy-w-atrakcyjnym-polozeniu-czestochowy-przy-ul-ikara-wszystkie-media-komunikacja-sklepy-szkola-CID3-ID1bamEq.html",
-      "description": "Sprzedaż · 285 000 zł · Częstochowa, Parkitka - 16 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "dzialki",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:17.788467+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Centrum 3 pokoje Kopernika 1 Piętro",
-      "url": "https://www.olx.pl/d/oferta/centrum-3-pokoje-kopernika-1-pietro-CID3-ID1cCjRX.html",
-      "description": "Sprzedaż · 399 000 zł do negocjacji · Częstochowa, Śródmieście - 07 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:13.856544+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Działka rekreacyjna w Częstochowie ROD Rząsawa - ul. Ugody",
-      "url": "https://www.olx.pl/d/oferta/dzialka-rekreacyjna-w-czestochowie-rod-rzasawa-ul-ugody-CID3-ID1aHUXT.html",
-      "description": "Sprzedaż · 34 500 zł do negocjacji · Częstochowa, Wyczerpy - Aniołów - 20 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "dzialki",
-      "verified_at": null,
-      "discovered_at": "2026-11-20T18:14:47.068663+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Mieszkanie parter Lubliniec",
-      "url": "https://www.olx.pl/d/oferta/mieszkanie-parter-lubliniec-CID3-ID1dpkzU.html",
-      "description": "Sprzedaż · 395 000 zł · Lubliniec - 23 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-23T18:14:16.789716+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Mieszkanie na sprzedaż",
-      "url": "https://www.olx.pl/d/oferta/mieszkanie-na-sprzedaz-CID3-ID1dnKDu.html",
-      "description": "Sprzedaż · 405 000 zł do negocjacji · Lubliniec - 22 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-22T11:59:24.718519+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Duża pięknie położona działka w okolicach parku Lisiniec przy ulicy Wyszyńskiego",
-      "url": "https://www.olx.pl/d/oferta/duza-pieknie-polozona-dzialka-w-okolicach-parku-lisiniec-przy-ulicy-wyszynskiego-CID3-ID1djNVW.html",
-      "description": "Sprzedaż · 380 000 zł · Częstochowa, Lisiniec - 17 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "dzialki",
-      "verified_at": null,
-      "discovered_at": "2026-11-18T00:04:47.371551+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "sprzedam mieszkanie",
-      "url": "https://www.olx.pl/d/oferta/sprzedam-mieszkanie-CID3-ID1dmG4P.html",
-      "description": "Sprzedaż · 325 000 zł do negocjacji · Lubliniec - 20 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-20T12:13:29.117092+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "M3 Centrum Sobieskiego",
-      "url": "https://www.olx.pl/d/oferta/m3-centrum-sobieskiego-CID3-ID1c8l0G.html",
-      "description": "Sprzedaż · 209 000 zł · Częstochowa, Śródmieście - 05 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-22T11:58:26.519831+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Działka inwestycyjna",
-      "url": "https://www.olx.pl/d/oferta/dzialka-inwestycyjna-CID3-ID1bVO8z.html",
-      "description": "Sprzedaż · 4 000 000 zł · Częstochowa, Raków - Odświeżono dnia 28 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "dzialki",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:17.787840+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Mieszkanie sprzedam",
-      "url": "https://www.olx.pl/d/oferta/mieszkanie-sprzedam-CID3-ID1dcHJA.html",
-      "description": "Sprzedaż · 159 000 zł do negocjacji · Lubliniec - 10 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:35.064174+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
       "title": "Domek 80 m2, ogrzewanie podłogowe, ogródek – Częstochowa",
       "url": "https://www.otodom.pl/pl/oferta/domek-80-m2-ogrzewanie-podlogowe-ogrodek-czestochowa-ID4xHmf",
       "description": "Otodom · oferta sprzedaży · W tej inwestycji znajdziesz ogłoszenia, spełniające Twoje kryteria W budowie HELLO! Westerplatte ul. Obrońców Westerplatte, Parkitka, Częstochówka-Parkitka, Częstochowa, śląskie od 7500 zł/m² Szacowana realizacja inwestycji 4 kwartał 2026 Liczba pokoi 3-4 pokoje Cena za metr kwadratowy 52.7-88.6 m² ",
@@ -1251,229 +1513,6 @@
       "discovered_at": "2026-11-08T11:55:04.080873+00:00",
       "last_seen_at": "2026-11-30T06:38:01.015730+00:00",
       "source": "Otodom"
-    },
-    {
-      "title": "M-2 36m² | PEŁNE UMEBLOWANIE | po remoncie | Bez Pośredników",
-      "url": "https://www.olx.pl/d/oferta/m-2-36m-pelne-umeblowanie-po-remoncie-bez-posrednikow-CID3-ID1d92Eb.html",
-      "description": "Sprzedaż · 205 000 zł · Częstochowa, Wrzosowiak - Odświeżono dnia 19 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-27T18:07:43.472084+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Myszków Wyszyńskiego | 51,5 m² | Po generalnym remoncie | 2 pokoje | Balkon",
-      "url": "https://www.olx.pl/d/oferta/myszkow-wyszynskiego-51-5-m-po-generalnym-remoncie-2-pokoje-balkon-CID3-ID1dgt2X.html",
-      "description": "Sprzedaż · 330 000 zł · Myszków - Odświeżono dnia 28 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:42.635977+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Działki budowlane - Częstochowa Korkowa/Bakaliowa",
-      "url": "https://www.olx.pl/d/oferta/dzialki-budowlane-czestochowa-korkowa-bakaliowa-CID3-ID1cBIx1.html",
-      "description": "Sprzedaż · 160 000 zł · Częstochowa, Błeszno - Odświeżono dnia 28 października 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "dzialki",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:17.790871+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Ogródek, 2 łazienki, pompa ciepła - Parkitka",
-      "url": "https://www.otodom.pl/pl/oferta/ogrodek-2-lazienki-pompa-ciepla-parkitka-ID4v1Xk",
-      "description": "Otodom · oferta sprzedaży · W tej inwestycji znajdziesz ogłoszenia, spełniające Twoje kryteria W budowie HELLO! Westerplatte ul. Obrońców Westerplatte, Parkitka, Częstochówka-Parkitka, Częstochowa, śląskie od 7500 zł/m² Szacowana realizacja inwestycji 4 kwartał 2026 Liczba pokoi 3-4 pokoje Cena za metr kwadratowy 52.7-88.6 m² ",
-      "query": "Otodom — ogłoszenie sprzedaży",
-      "verified_at": null,
-      "discovered_at": "2026-11-08T17:51:55.296465+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00",
-      "source": "Otodom"
-    },
-    {
-      "title": "Mieszkanie dwupokojowe w centrum, ul. Dąbrowskiego",
-      "url": "https://www.olx.pl/d/oferta/mieszkanie-dwupokojowe-w-centrum-ul-dabrowskiego-CID3-ID1dwa6S.html",
-      "description": "Sprzedaż · 319 000 zł · Częstochowa, Trzech Wieszczów - 29 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-29T18:02:30.737297+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Działka rekreacyjna ul. Strzelecka",
-      "url": "https://www.olx.pl/d/oferta/dzialka-rekreacyjna-ul-strzelecka-CID3-ID1cgt0r.html",
-      "description": "Sprzedaż · 32 000 zł · Lubliniec - 29 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "dzialki",
-      "verified_at": null,
-      "discovered_at": "2026-11-29T18:03:06.043882+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Dom z 2 lokalami usługowymi/centrum Myszkowa/Garaże/Piwnica/196m2",
-      "url": "https://www.olx.pl/d/oferta/dom-z-2-lokalami-uslugowymi-centrum-myszkowa-garaze-piwnica-196m2-CID3-ID1bvHr9.html",
-      "description": "Sprzedaż · 700 000 zł do negocjacji · Myszków - Odświeżono dnia 29 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "domy",
-      "verified_at": null,
-      "discovered_at": "2026-11-29T18:03:10.795873+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Mieszkanie Nowe stan deweloperski z miejscem parkingowym 33.82 m",
-      "url": "https://www.olx.pl/d/oferta/mieszkanie-nowe-stan-deweloperski-z-miejscem-parkingowym-33-82-m-CID3-ID1dixzm.html",
-      "description": "Sprzedaż · 277 300 zł · Kłobuck - 16 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T23:58:08.210474+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Mieszkanie na sprzedaż",
-      "url": "https://www.olx.pl/d/oferta/mieszkanie-na-sprzedaz-CID3-ID1c9pCa.html",
-      "description": "Sprzedaż · 240 000 zł · Kłobuck - 04 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:20.925362+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "M3 Kłobuck 0% PCC , ul. Rommla , 34,07m2 Pierwsze piętro",
-      "url": "https://www.olx.pl/d/oferta/m3-klobuck-0-pcc-ul-rommla-34-07m2-pierwsze-pietro-CID3-ID1bHgf6.html",
-      "description": "Sprzedaż · 285 000 zł do negocjacji · Kłobuck - Odświeżono dnia 21 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:20.925193+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Mieszkanie na sprzedaż w Kłobucku",
-      "url": "https://www.olx.pl/d/oferta/mieszkanie-na-sprzedaz-w-klobucku-CID3-ID1cmRew.html",
-      "description": "Sprzedaż · 330 000 zł · Kłobuck - 16 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:20.924817+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "część ułamkowa w postaci 1/6 udziału w nieruchomości",
-      "url": "https://licytacje.komornik.pl/licytacje/94975/czesc-ulamkowa-w-postaci-1-6-udzialu-w-nieruchomosci",
-      "description": "Komornik Częstochowa · część ułamkowa w postaci 1/6 udziału w nieruchomości Nieruchomość I licytacja Termin: 12.01.2027, 11:00 Cena wywołania: 13 750,00 zł Trwa Zobacz obwieszczenie",
-      "query": "Licytacja — kancelaria komornicza Częstochowa",
-      "verified_at": null,
-      "discovered_at": "2026-11-26T12:19:02.204817+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00",
-      "source": "Komornik"
-    },
-    {
-      "title": "Nieruchomość — licytacja komornicza",
-      "url": "https://licytacje.komornik.pl/licytacje/91245/nieruchomosc-gruntowa",
-      "description": "Komornik Częstochowa · Nieruchomość I licytacja Termin: 10.12.2026, 13:00 Cena wywołania: 290 880,00 zł Trwa Zobacz obwieszczenie",
-      "query": "Licytacja — kancelaria komornicza Częstochowa",
-      "verified_at": null,
-      "discovered_at": "2026-11-07T22:04:00.345385+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00",
-      "source": "Komornik"
-    },
-    {
-      "title": "lokal mieszkalny o nr KW CZ1C/00145017/2",
-      "url": "https://licytacje.komornik.pl/licytacje/87271/lokal-mieszkalny-o-nr-kw-cz1c-00145017-2",
-      "description": "Komornik Częstochowa · lokal mieszkalny o nr KW CZ1C/00145017/2 Nieruchomość I licytacja Termin: 08.12.2026, 10:00 Cena wywołania: 243 600,00 zł Trwa Zobacz obwieszczenie",
-      "query": "Licytacja — kancelaria komornicza Częstochowa",
-      "verified_at": null,
-      "discovered_at": "2026-11-07T22:04:00.345486+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00",
-      "source": "Komornik"
-    },
-    {
-      "title": "Dom wraz działkami 25 627 m2",
-      "url": "https://licytacje.komornik.pl/licytacje/87286/dom-wraz-dzialkami-25-627-m2",
-      "description": "Komornik Częstochowa · Dom wraz działkami 25 627 m2 Nieruchomość II licytacja Termin: 08.12.2026, 10:30 Cena wywołania: 1 384 866,67 zł Trwa Zobacz obwieszczenie",
-      "query": "Licytacja — kancelaria komornicza Częstochowa",
-      "verified_at": null,
-      "discovered_at": "2026-11-07T22:04:00.345565+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00",
-      "source": "Komornik"
-    },
-    {
-      "title": "nieruchomość gruntowa KW CZ1C/00067472/8 (na zasadzie wspólności ustawowej majątkowej małżeńskiej)",
-      "url": "https://licytacje.komornik.pl/licytacje/90457/nieruchomosc-gruntowa-kw-cz1c-00067472-8-na-zasadzie-wspolnosci-ustawowej-majatkowej-malzenskiej",
-      "description": "Komornik Częstochowa · nieruchomość gruntowa KW CZ1C/00067472/8 (na zasadzie wspólności ustawowej majątkowej małżeńskiej) Nieruchomość I licytacja Termin: 03.12.2026, 12:30 Cena wywołania: 196 500,00 zł Trwa Zobacz obwieszczenie",
-      "query": "Licytacja — kancelaria komornicza Częstochowa",
-      "verified_at": null,
-      "discovered_at": "2026-11-07T22:04:00.345641+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00",
-      "source": "Komornik"
-    },
-    {
-      "title": "lokal użytkowy CZ1C/00107419/2",
-      "url": "https://licytacje.komornik.pl/licytacje/90446/lokal-uzytkowy-cz1c-00107419-2",
-      "description": "Komornik Częstochowa · lokal użytkowy CZ1C/00107419/2 Nieruchomość II licytacja Termin: 03.12.2026, 12:00 Cena wywołania: 294 340,00 zł Trwa Zobacz obwieszczenie",
-      "query": "Licytacja — kancelaria komornicza Częstochowa",
-      "verified_at": null,
-      "discovered_at": "2026-11-07T22:04:00.345715+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00",
-      "source": "Komornik"
-    },
-    {
-      "title": "Działka ROD Blachownia",
-      "url": "https://www.olx.pl/d/oferta/dzialka-rod-blachownia-CID3-ID1dnlas.html",
-      "description": "Sprzedaż · 54 000 zł do negocjacji · Blachownia - 21 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "dzialki",
-      "verified_at": null,
-      "discovered_at": "2026-11-21T12:00:18.469047+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Sprzedam działki i dom w ścisłym centrum Lublińca - 1167 m²",
-      "url": "https://www.olx.pl/d/oferta/sprzedam-dzialki-i-dom-w-scislym-centrum-lublinca-1167-m-CID3-ID1aTGwC.html",
-      "description": "Sprzedaż · 1 400 000 zł · Lubliniec - Dzisiaj o 01:18",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "dzialki",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:39.690991+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00"
-    },
-    {
-      "title": "Nie blok! Domek 80 m2, ogródek, 3 pokoje – Częstochowa Parkitka",
-      "url": "https://www.otodom.pl/pl/oferta/nie-blok-domek-80-m2-ogrodek-3-pokoje-czestochowa-parkitka-ID4xHlj",
-      "description": "Otodom · oferta sprzedaży · W tej inwestycji znajdziesz ogłoszenia, spełniające Twoje kryteria W budowie HELLO! Westerplatte ul. Obrońców Westerplatte, Parkitka, Częstochówka-Parkitka, Częstochowa, śląskie od 7500 zł/m² Szacowana realizacja inwestycji 4 kwartał 2026 Liczba pokoi 3-4 pokoje Cena za metr kwadratowy 52.7-88.6 m² ",
-      "query": "Otodom — ogłoszenie sprzedaży",
-      "verified_at": null,
-      "discovered_at": "2026-11-10T18:00:16.200723+00:00",
-      "last_seen_at": "2026-11-30T06:38:01.015730+00:00",
-      "source": "Otodom"
-    },
-    {
-      "title": "Dom jednorodzinny w zabudowie bliźniaczej - Częstochowa/Bugaj",
-      "url": "https://www.olx.pl/d/oferta/dom-jednorodzinny-w-zabudowie-blizniaczej-czestochowa-bugaj-CID3-ID1blfwx.html",
-      "description": "Sprzedaż · 352 000 zł do negocjacji · Częstochowa, Błeszno - Odświeżono dnia 24 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "domy",
-      "verified_at": null,
-      "discovered_at": "2026-11-17T18:13:28.342792+00:00",
-      "last_seen_at": "2026-11-30T00:03:39.984674+00:00"
     },
     {
       "title": "Działka 866 m² z potencjałem w spokojnej części Stradomia | Częstochowa",
@@ -1564,15 +1603,6 @@
       "query": "Otodom — ogłoszenie sprzedaży",
       "verified_at": null,
       "discovered_at": "2026-11-28T12:04:21.132083+00:00",
-      "source": "Otodom"
-    },
-    {
-      "title": "Nowa Częstochowa Mościckiego | 3-pok. | M9",
-      "url": "https://www.otodom.pl/pl/oferta/nowa-czestochowa-moscickiego-3-pok-m9-ID4wvYd",
-      "description": "Otodom · oferta sprzedaży · W tej inwestycji znajdziesz ogłoszenia, spełniające Twoje kryteria W budowie 1/14 Dzień otwarty : Dzisiaj Nowa Częstochowa Mościckiego ul. Mościckiego, Parkitka, Częstochówka-Parkitka, Częstochowa, śląskie od 7790 zł/m² Szacowana realizacja inwestycji 3 kwartał 2027 Liczba pokoi 2-4 pokoje Cena za m",
-      "query": "Otodom — ogłoszenie sprzedaży",
-      "verified_at": null,
-      "discovered_at": "2026-11-28T12:04:21.131982+00:00",
       "source": "Otodom"
     },
     {
@@ -2286,26 +2316,6 @@
       "last_seen_at": "2026-11-23T12:16:44.063518+00:00"
     },
     {
-      "title": "HELLO! Westerplatte | ogródek 35 m² | mieszkanie 3-pok. | parter",
-      "url": "https://www.otodom.pl/pl/oferta/hello-westerplatte-ogrodek-35-m-mieszkanie-3-pok-parter-ID4z4pg",
-      "description": "Otodom · oferta sprzedaży · W tej inwestycji znajdziesz ogłoszenia, spełniające Twoje kryteria W budowie HELLO! Westerplatte ul. Obrońców Westerplatte, Parkitka, Częstochówka-Parkitka, Częstochowa, śląskie od 7500 zł/m² Szacowana realizacja inwestycji 4 kwartał 2026 Liczba pokoi 3-4 pokoje Cena za metr kwadratowy 52.7-88.6 m² ",
-      "query": "Otodom — ogłoszenie sprzedaży",
-      "verified_at": null,
-      "discovered_at": "2026-11-09T12:13:32.865035+00:00",
-      "last_seen_at": "2026-11-23T12:16:44.063518+00:00",
-      "source": "Otodom"
-    },
-    {
-      "title": "NAROŻNY DOMEK 88,61 M2, DUŻY OGRÓD 84,38 M2, 4 POKOJE, POMPA CIEPŁA",
-      "url": "https://www.otodom.pl/pl/oferta/narozny-domek-88-61-m2-duzy-ogrod-84-38-m2-4-pokoje-pompa-ciepla-ID4DgIb",
-      "description": "Otodom · oferta sprzedaży · W tej inwestycji znajdziesz ogłoszenia, spełniające Twoje kryteria W budowie HELLO! Westerplatte ul. Obrońców Westerplatte, Parkitka, Częstochówka-Parkitka, Częstochowa, śląskie od 7500 zł/m² Szacowana realizacja inwestycji 4 kwartał 2026 Liczba pokoi 3-4 pokoje Cena za metr kwadratowy 52.7-88.6 m² ",
-      "query": "Otodom — ogłoszenie sprzedaży",
-      "verified_at": null,
-      "discovered_at": "2026-11-09T12:13:32.865124+00:00",
-      "last_seen_at": "2026-11-23T12:16:44.063518+00:00",
-      "source": "Otodom"
-    },
-    {
       "title": "MIESZKANIE, 59,2 m2 z piwnicą, centrum miasta, ul. Jasnogórska Cz-wa, Ip, blok cegła, po termomodernizacji, balkon, dwustronne M-4, stan dobry, dzwonić wieczorem",
       "url": "https://posrednik.pl/listings/mieszkanie-59-2-m2-z-piwnica-centrum-miasta-ul-jasnogorska-cz-wa-ip-blok-cegla-po-termomodernizacji-balkon-dwustronne-m-4-stan-dobry-dzwonic-wieczorem-legacy-1381022",
       "description": "Sprzedaż · 365 000 zł · Częstochowa, Śląskie 16.11.2026",
@@ -2616,20 +2626,9 @@
       "verified_at": null,
       "discovered_at": "2026-11-19T12:15:50.364093+00:00",
       "last_seen_at": "2026-11-20T06:21:40.275466+00:00"
-    },
-    {
-      "title": "M-2 36m² po remoncie BEZ POŚREDNIKÓW",
-      "url": "https://www.olx.pl/d/oferta/m-2-36m-po-remoncie-bez-posrednikow-CID3-ID1d92Eb.html",
-      "description": "Sprzedaż · 199 999 zł · Częstochowa, Wrzosowiak - Odświeżono dnia 19 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:13.859661+00:00",
-      "last_seen_at": "2026-11-20T06:21:40.275466+00:00"
     }
   ],
-  "status": "Bezpośrednie źródła: komornik 0, kancelaria 6, Pośrednik 9. Wyszukiwarki RSS z trafieniami: 0/21. Otodom: 3, OLX: 122, BIP: 1, Gratka: 2. Nowych: 1. Weryfikuj u źródła.",
+  "status": "Bezpośrednie źródła: komornik 0, kancelaria 6, Pośrednik 9. Wyszukiwarki RSS z trafieniami: 0/21. Otodom: 6, OLX: 124, BIP: 1, Gratka: 1. Nowych: 1. Weryfikuj u źródła.",
   "source_health": {
     "queries": 21,
     "responding": 0,
@@ -2638,14 +2637,12 @@
       "komornik_portal": 0,
       "kancelaria_czestochowa": 6,
       "posrednik": 9,
-      "otodom": 3,
-      "olx": 122,
+      "otodom": 6,
+      "olx": 124,
       "bip_blachownia": 1,
-      "gratka": 2
+      "gratka": 1
     },
-    "scan_completed_at": "2026-11-30T06:38:01.015730+00:00",
-    "source_errors": [
-      "OLX: HTTPSConnectionPool(host='www.olx.pl', port=443): Read timed out. (rea"
-    ]
+    "scan_completed_at": "2026-11-30T12:26:00.169354+00:00",
+    "source_errors": []
   }
 }
