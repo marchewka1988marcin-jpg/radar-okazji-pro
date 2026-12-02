@@ -116,7 +116,8 @@
       "query": "Otodom — ogłoszenie sprzedaży",
       "verified_at": null,
       "discovered_at": "2026-12-01T07:38:28.910016+00:00",
-      "last_seen_at": "2026-12-02T00:58:33.120426+00:00"
+      "last_seen_at": "2026-12-02T00:58:33.120426+00:00",
+      "source": "Otodom"
     },
     {
       "title": "3-pokojowe mieszkanie 74m2 + 3 balkony",
@@ -125,7 +126,8 @@
       "query": "Otodom — ogłoszenie sprzedaży",
       "verified_at": null,
       "discovered_at": "2026-12-01T07:38:28.909798+00:00",
-      "last_seen_at": "2026-12-02T00:58:33.120426+00:00"
+      "last_seen_at": "2026-12-02T00:58:33.120426+00:00",
+      "source": "Otodom"
     },
     {
       "title": "Domy w zabudowie bliźniaczej, Nowe",
