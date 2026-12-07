@@ -133,7 +133,7 @@ def enrich(o,now):
  matches=re.findall(r'('+NUM+r')\s*(m²|m2|ha)(?![\w])',title,re.I)
  # A balcony mentioned later is not the measured area; reject only ancillary-area labels immediately before the number.
  o.pop("area_m2",None)
- if len(matches)==1 and not re.search(r'(?:ogród|ogródek|taras|balkon|piwnica|garaż|komórka)(?:\s*[:–-])?\s*\d',title,re.I) and not re.search(r'\d\s*[-–]\s*\d',title):
+ if len(matches)==1 and not re.search(r'(?:ogrod\w*|ogród\w*|ogródek\w*|taras\w*|balkon\w*|piwnic\w*|garaż\w*|komórk\w*)(?:\s*[:–-])?\s*\d',title,re.I) and not re.search(r'\d\s*[-–]\s*\d',title):
   a=number(matches[0][0])
   if a:o["area_m2"]=a*(10000 if matches[0][1].lower()=="ha" else 1)
  loc=o.get("location") or (desc.split("·")[-1] if desc.startswith("Sprzedaż ·") else title)
@@ -210,6 +210,7 @@ def rate_opportunities(offers,now):
     op["checks"].append("Cena końcowa może wzrosnąć; sprawdź datę operatu, wadium i warunki licytacji.")
   elif o.get("price_kind")=="asking" and isinstance(rel,(int,float)) and n>=5 and p and o.get("area_m2") and not risks:
    op.update({"score":round(min(100,max(0,50-rel*1.25))),"basis":"comparable","confidence":"umiarkowana" if n>=10 else "ograniczona"})
+   op["reasons"].append("Grupa porównawcza: "+o.get("comparable_basis","podobne oferty")+".")
    op["reasons"].append(f"Cena za m² {'poniżej' if rel<0 else 'powyżej'} mediany o {abs(rel):g}% (n={n}, ceny ofertowe).")
    op["checks"].append("Brak pełnej korekty za stan, standard, mikrolokalizację i warunki sprzedaży.")
   elif o.get("price_kind")=="asking" and drop is not None:
@@ -221,17 +222,24 @@ def rate_opportunities(offers,now):
 def comparables(offers):
  groups={}
  for o in offers:
-  o.pop("relative_price_pct",None);o.pop("comparable_count",None)
-  if o.get("archived") or o.get("price_kind")!="asking" or o.get("category")!="mieszkania" or not o.get("location") or not o.get("price_pln") or not o.get("area_m2"):continue
-  if re.search(r'udział|\bpokój\b|licytac|przetarg|syndyk|\bprojekt\b|w budowie|deweloper|\bdo remontu\b|\bROD\b|\blokatorem\b',o.get("title","")+" "+o.get("description",""),re.I):continue
-  if o.get("duplicate_group") and any(x.get("duplicate_group")==o["duplicate_group"] for x in groups.get(o["location"],[])):continue
-  groups.setdefault(o["location"],[]).append(o)
- for group in groups.values():
+  o.pop("relative_price_pct",None);o.pop("comparable_count",None);o.pop("comparable_basis",None)
+  if o.get("archived") or o.get("price_kind")!="asking" or not o.get("location") or not o.get("price_pln") or not o.get("area_m2"):continue
+  t=o.get("title","")+" "+o.get("description","")
+  if re.search(r'udział|\bpokój\b|licytac|przetarg|syndyk|\bprojekt\b|w budowie|deweloper|\bdo remontu\b|\bROD\b|\blokatorem\b|do rozbiórki|służebnoś',t,re.I):continue
+  category=o.get("category")
+  if category=="mieszkania":basis="mieszkania"
+  elif category=="dzialki" and re.search(r'\bbudowlan\w*',o.get("title",""),re.I) and not re.search(r'\broln\w*|\bleśn\w*|\brekreacyjn\w*|\binwestycyjn\w*|\busługow\w*|\bprzemysłow\w*',t,re.I):basis="działki budowlane"
+  else:continue
+  key=(o["location"],basis)
+  if o.get("duplicate_group") and any(x.get("duplicate_group")==o["duplicate_group"] for x in groups.get(key,[])):continue
+  groups.setdefault(key,[]).append(o)
+ for key,group in groups.items():
   for o in group:
    peers=[x["price_pln"]/x["area_m2"] for x in group if x is not o and .75*o["area_m2"]<=x["area_m2"]<=1.25*o["area_m2"]]
    if len(peers)>=5:
     o["relative_price_pct"]=round(100*((o["price_pln"]/o["area_m2"])/median(peers)-1),1)
     o["comparable_count"]=len(peers)
+    o["comparable_basis"]=key[1]
 
 def public_bip_wreczyca():
  url="https://www.bip.wreczyca-wielka.akcessnet.net/index.php?id=227&idg=5&x=4&y=4"
