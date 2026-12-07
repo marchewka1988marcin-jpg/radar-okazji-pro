@@ -3,6 +3,7 @@
 import json, re, sys, time, hashlib, urllib.parse, xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+from statistics import median
 import requests
 from bs4 import BeautifulSoup
 
@@ -29,13 +30,80 @@ QUERIES=[
  'site:krz.ms.gov.pl "Częstochowa" nieruchomość',
  'site:olx.pl/d/oferta/ nieruchomości Częstochowa sprzedaż',
  'site:otodom.pl/pl/oferta/ Częstochowa działka dom mieszkanie',
- 'site:posrednik.pl/listings/ Częstochowa sprzedaż'
+ 'site:posrednik.pl/listings/ Częstochowa sprzedaż',
+ 'site:gov.pl "KOWR" "Częstochowa" "sprzedaż"',
+ 'site:gov.pl "licytacja" "nieruchomości" "Częstochowa"',
+ '"syndyk" "sprzedaż" "Kłobuck" nieruchomości'
 ]
 PROPERTY=re.compile(r"nieruchom|dzia[łl]k|lokal|mieszkan|dom\b|grunt|licytac|przetarg|syndyk|komornik|zabudowan|budyn|kamienic|posesj|sprzeda[żz]",re.I)
 TRUSTED=re.compile(r"(?:olx\.pl|otodom\.pl|posrednik\.pl|licytacje\.komornik\.pl|listaprzetargow\.pl|licytor\.pl|adradar\.pl|aukcjeskarbowe\.pl|(?:^|\.)bip\.|(?:^|\.)gov\.pl|(?:^|\.)kowa?nr?\.gov\.pl)",re.I)
 LOCAL=re.compile(r"blachown|cz[eę]stochow|k[łl]obuck|konopisk|wr[eę]czyc|poczesn|myszk[oó]w|olsztyn|k[łl]omnic|koniecpol|herby|lubliniec|kozieg[łl]ow|poraj|mst[oó]w|przyr[oó]w|r[eę]dzin|kamienic[aey] polsk|jan[oó]w",re.I)
 HEAD={"User-Agent":"Mozilla/5.0 (compatible; RadarOkazji/1.0; public search discovery)"}
 SOURCE_ERRORS=[]
+NUM=r'\d[\d \u00a0\u202f]*(?:[,.]\d{1,2})?'
+def number(v):
+ try:
+  n=float(re.sub(r'\s+','',v).replace(',','.'))
+  return n if n>0 else None
+ except (ValueError,TypeError):return None
+
+def enrich(o,now):
+ title=o.get("title","");desc=o.get("description","")
+ m=re.search(r'^Sprzedaż\s*·\s*('+NUM+r')\s*zł(?!\s*/)',desc,re.I)
+ start=re.search(r'cena wywoławcza\s*[:–-]?\s*('+NUM+r')\s*zł(?!\s*/)',desc,re.I)
+ p=number((start or m).group(1)) if start or m else None
+ if p and p>=1000:
+  o["price_pln"]=p;o["price_kind"]="starting" if start else "asking"
+  h=o.setdefault("price_history",[])
+  if not h or h[-1].get("price_pln")!=p:h.append({"at":now.isoformat(),"price_pln":p})
+  o["price_history"]=h[-100:]
+ elif not o.get("price_history"):o.pop("price_pln",None)
+ matches=re.findall(r'('+NUM+r')\s*(m²|m2|ha)(?![\w])',title,re.I)
+ if len(matches)==1 and not re.search(r'\d\s*[-–]\s*\d',title):
+  a=number(matches[0][0])
+  if a:o["area_m2"]=a*(10000 if matches[0][1].lower()=="ha" else 1)
+ loc=o.get("location") or (desc.split("·")[-1] if desc.startswith("Sprzedaż ·") else title)
+ found=[p for p in PLACES if re.search(r'(?<!\w)'+re.escape(p)+r'(?!\w)',loc,re.I)]
+ if len(found)==1:o["location"]=found[0]
+ elif len(found)>1:o.pop("location",None)
+ if not o.get("category"):
+  t=title.lower()
+  if re.search(r'mieszkan|apartament|kawalerka',t):o["category"]="mieszkania"
+  elif re.search(r'\bdom\b|domu\b|bliźniak|szeregówk',t):o["category"]="domy"
+  elif re.search(r'działk|grunt',t):o["category"]="dzialki"
+ return o
+
+def comparables(offers):
+ groups={}
+ for o in offers:
+  o.pop("relative_price_pct",None);o.pop("comparable_count",None)
+  if o.get("archived") or o.get("price_kind")!="asking" or o.get("category")!="mieszkania" or not o.get("location") or not o.get("price_pln") or not o.get("area_m2"):continue
+  if re.search(r'udział|pokój|licytac|przetarg|syndyk',o.get("title",""),re.I):continue
+  groups.setdefault(o["location"],[]).append(o)
+ for group in groups.values():
+  for o in group:
+   peers=[x["price_pln"]/x["area_m2"] for x in group if x is not o and .75*o["area_m2"]<=x["area_m2"]<=1.25*o["area_m2"]]
+   if len(peers)>=5:
+    o["relative_price_pct"]=round(100*((o["price_pln"]/o["area_m2"])/median(peers)-1),1)
+    o["comparable_count"]=len(peers)
+
+def public_bip_wreczyca():
+ url="https://www.bip.wreczyca-wielka.akcessnet.net/index.php?id=227&idg=5&x=4&y=4"
+ try:
+  r=requests.get(url,headers=HEAD,timeout=(5,16));r.raise_for_status()
+  soup=BeautifulSoup(r.text,"html.parser")
+  seen=set()
+  for a in soup.select("a[href]"):
+   title=" ".join(a.stripped_strings)
+   if len(title)<25 or not re.search(r'sprzeda[żz]|zbyci',title,re.I) or not re.search(r'nieruchom|działk|grunt|lokal',title,re.I):continue
+   if re.search(r'wynik|odwoł|unieważ|najem|dzierżaw',title,re.I):continue
+   link=urllib.parse.urljoin(url,a["href"])
+   if urllib.parse.urlsplit(link).hostname not in ("www.bip.wreczyca-wielka.akcessnet.net","bip.wreczyca-wielka.akcessnet.net") or link==url or link in seen:continue
+   seen.add(link)
+   yield {"title":title[:180],"url":link,"description":"Oficjalny BIP Wręczycy Wielkiej — termin i aktualność do sprawdzenia w dokumencie.","query":"BIP — sprzedaż nieruchomości","source":"BIP Wręczyca Wielka","location":"Wręczyca Wielka","verified_at":None,"discovered_at":datetime.now(timezone.utc).isoformat()}
+ except requests.RequestException as exc:
+  SOURCE_ERRORS.append("BIP Wręczyca Wielka: "+str(exc)[:85])
+
 def get_items(url):
  r=requests.get(url,headers=HEAD,timeout=(5,12))
  r.raise_for_status()
@@ -257,15 +325,17 @@ def main():
  original=data.get("offers",[])
  offers={o["url"]:o for o in original if o.get("url") and (o.get("verified_at") or o.get("discovered_at")) and not ("/hpr/pl/oferta/" in o["url"])}
  discovered=0; worked=0
- source_counts={"komornik_portal":0,"kancelaria_czestochowa":0,"posrednik":0,"otodom":0,"olx":0,"bip_blachownia":0,"gratka":0}
- for name,fn in [("komornik_portal",official_notices),("kancelaria_czestochowa",bailiff_office),("posrednik",posrednik_listings),("otodom",otodom_listings),("olx",olx_listings),("bip_blachownia",bip_blachownia),("gratka",gratka_listings)]:
+ source_counts={"komornik_portal":0,"kancelaria_czestochowa":0,"posrednik":0,"otodom":0,"olx":0,"bip_blachownia":0,"gratka":0,"bip_wreczyca":0}
+ for name,fn in [("komornik_portal",official_notices),("kancelaria_czestochowa",bailiff_office),("posrednik",posrednik_listings),("otodom",otodom_listings),("olx",olx_listings),("bip_blachownia",bip_blachownia),("gratka",gratka_listings),("bip_wreczyca",public_bip_wreczyca)]:
   hits=list(fn())
   source_counts[name]=len(hits)
   for o in hits:
    if o["url"] not in offers: offers[o["url"]]=o; discovered+=1
    else:
+    enrich(offers[o["url"]],now)
     offers[o["url"]].update({k:v for k,v in o.items() if k not in ("verified_at","discovered_at")})
-    offers[o["url"]]["last_seen_at"]=now.isoformat()
+   offers[o["url"]]["last_seen_at"]=now.isoformat()
+   enrich(offers[o["url"]],now)
  for q in QUERIES:
   hits=search(q)
   if hits: worked+=1
@@ -276,18 +346,22 @@ def main():
    else:
     offers[o["url"]]["last_seen_at"]=now.isoformat()
   time.sleep(0.4)
- # Prevent stale unverified search hits from accumulating forever.
- cutoff=now-timedelta(days=14)
+ # Preserve history, flag old leads without claiming they are sold.
  final=[]
  for o in offers.values():
-  if o.get("verified_at"):
-   final.append(o)
-  else:
-   try:
-    if datetime.fromisoformat(o.get("last_seen_at") or o.get("discovered_at",""))>=cutoff: final.append(o)
-   except ValueError: pass
- final.sort(key=lambda x: (bool(x.get("verified_at")),x.get("last_seen_at") or x.get("discovered_at") or ""),reverse=True)
- data.update({"updated_at":now.isoformat(),"offers":final[:250],"status":f"Bezpośrednie źródła: komornik {source_counts['komornik_portal']}, kancelaria {source_counts['kancelaria_czestochowa']}, Pośrednik {source_counts['posrednik']}. Wyszukiwarki RSS z trafieniami: {worked}/{len(QUERIES)}. Otodom: {source_counts['otodom']}, OLX: {source_counts['olx']}, BIP: {source_counts['bip_blachownia']}, Gratka: {source_counts['gratka']}. Nowych: {discovered}. Weryfikuj u źródła.","source_health":{"queries":len(QUERIES),"responding":worked,"new":discovered,"direct_sources":source_counts,"scan_completed_at":now.isoformat(),"source_errors":sorted(set(SOURCE_ERRORS))[:12]}})
+  enrich(o,now)
+  stamp=o.get("last_seen_at") or o.get("discovered_at") or o.get("verified_at")
+  try:
+   dt=datetime.fromisoformat(stamp)
+   if dt.tzinfo is None:dt=dt.replace(tzinfo=timezone.utc)
+   age=(now-dt).days
+  except (ValueError,TypeError):age=999
+  o["archived"]=age>=14
+  if age<180 or o.get("verified_at"):final.append(o)
+ final.sort(key=lambda x:(not x.get("archived"),x.get("last_seen_at") or x.get("discovered_at") or x.get("verified_at") or ""),reverse=True)
+ final=final[:2000]
+ comparables(final)
+ data.update({"updated_at":now.isoformat(),"offers":final,"status":f"Bezpośrednie źródła: komornik {source_counts['komornik_portal']}, kancelaria {source_counts['kancelaria_czestochowa']}, Pośrednik {source_counts['posrednik']}. Wyszukiwarki RSS z trafieniami: {worked}/{len(QUERIES)}. Otodom: {source_counts['otodom']}, OLX: {source_counts['olx']}, BIP: {source_counts['bip_blachownia']}, Gratka: {source_counts['gratka']}. Nowych: {discovered}. Weryfikuj u źródła.","source_health":{"queries":len(QUERIES),"responding":worked,"new":discovered,"direct_sources":source_counts,"scan_completed_at":now.isoformat(),"source_errors":sorted(set(SOURCE_ERRORS))[:12]}})
  OUT.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  print(data["status"],"Total",len(final))
 if __name__=="__main__":main()
