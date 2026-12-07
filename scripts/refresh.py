@@ -131,7 +131,9 @@ def enrich(o,now):
   o["price_history"]=h[-100:]
  else:o.pop("price_pln",None);o.pop("price_kind",None)
  matches=re.findall(r'('+NUM+r')\s*(m²|m2|ha)(?![\w])',title,re.I)
- if len(matches)==1 and not re.search(r"ogród|ogródek|taras|balkon|piwnica|garaż|rod\b",title,re.I) and not re.search(r'\d\s*[-–]\s*\d',title):
+ # A balcony mentioned later is not the measured area; reject only ancillary-area labels immediately before the number.
+ o.pop("area_m2",None)
+ if len(matches)==1 and not re.search(r'(?:ogród|ogródek|taras|balkon|piwnica|garaż|komórka)(?:\s*[:–-])?\s*\d',title,re.I) and not re.search(r'\d\s*[-–]\s*\d',title):
   a=number(matches[0][0])
   if a:o["area_m2"]=a*(10000 if matches[0][1].lower()=="ha" else 1)
  loc=o.get("location") or (desc.split("·")[-1] if desc.startswith("Sprzedaż ·") else title)
@@ -179,12 +181,49 @@ def bip_czestochowa():
 def bip_lubliniec():
  return municipal_bip("https://lubliniec.bip.info.pl/index,idmp,93,r,r","Lubliniec",r'/dokument(?:[.,?]|/)')
 
+def rate_opportunities(offers,now):
+ """Transparent screening signal, not market valuation or profit forecast."""
+ for o in offers:
+  o.pop("opportunity",None)
+  if o.get("archived"):continue
+  t=o.get("title","")+" "+o.get("description","")
+  risks=[]
+  for pattern,label in [(r'\budzia[łl]|\bwsp[oó][łl]w[łl]as','Udział / współwłasność'),(r'\bdo (?:generalnego )?remontu|\bdo rozbi[oó]rki','Możliwe nakłady remontowe'),(r'\bzaj[eę]t[ay]\b|\blokatorem\b|\bzamieszka[łl]|\bs[łl]u[żz]ebno[śs]','Sprawdź zajęcie lub prawa osób trzecich'),(r'\bROD\b|\b(?:dzia[łl]ka|ogr[oó]d) rekreacyjna\b','Sprawdź przedmiot prawa (np. ROD)'),(r'\bprojekt\b|\bw budowie\b|\bdeweloper','Sprawdź etap inwestycji i zakres ceny')]:
+   if re.search(pattern,t,re.I):risks.append(label)
+  op={"score":None,"basis":"insufficient","confidence":"brak danych","reasons":[],"checks":risks+["Potwierdź aktualność, stan prawny i techniczny u źródła."]}
+  if o.get("duplicate_group"):op["checks"].append("Możliwe powtórzenie ogłoszenia na innym portalu.")
+  p=o.get("price_pln")
+  rel=o.get("relative_price_pct")
+  n=o.get("comparable_count",0)
+  h=o.get("price_history",[])
+  drop=None
+  if p and len(h)>1 and h[-1].get("price_pln")==p and h[-2].get("price_pln",0)>p:
+   drop=round(100*(1-p/h[-2]["price_pln"]),1)
+   op["reasons"].append(f"Spadek ceny ofertowej o {drop:g}% względem poprzedniej obserwacji.")
+  if o.get("price_kind")=="starting" and p:
+   match=re.search(r'(?:suma oszacowania|oszacowanie|wartość oszacowania|wartość szacunkowa)\s*[:–-]?\s*('+NUM+r')\s*zł(?!\s*/)',t,re.I)
+   estimate=number(match.group(1)) if match else None
+   if estimate and estimate>=p:
+    discount=round(100*(1-p/estimate),1)
+    op.update({"score":round(min(100,max(0,50+discount*1.25))),"basis":"auction","confidence":"ograniczona","reference_price_pln":estimate})
+    op["reasons"].append(f"Cena wywoławcza {discount:g}% poniżej oszacowania (nie ceny rynkowej).")
+    op["checks"].append("Cena końcowa może wzrosnąć; sprawdź datę operatu, wadium i warunki licytacji.")
+  elif o.get("price_kind")=="asking" and isinstance(rel,(int,float)) and n>=5 and p and o.get("area_m2") and not risks:
+   op.update({"score":round(min(100,max(0,50-rel*1.25))),"basis":"comparable","confidence":"umiarkowana" if n>=10 else "ograniczona"})
+   op["reasons"].append(f"Cena za m² {'poniżej' if rel<0 else 'powyżej'} mediany o {abs(rel):g}% (n={n}, ceny ofertowe).")
+   op["checks"].append("Brak pełnej korekty za stan, standard, mikrolokalizację i warunki sprzedaży.")
+  elif o.get("price_kind")=="asking" and drop is not None:
+   op["basis"]="price_drop";op["confidence"]="sygnał zmiany ceny"
+   op["reasons"].append("Brak podstaw do oceny ceny względem rynku.")
+  if op["basis"]=="insufficient":op["reasons"].append("Za mało porównywalnych danych do punktowej oceny.")
+  o["opportunity"]=op
+
 def comparables(offers):
  groups={}
  for o in offers:
   o.pop("relative_price_pct",None);o.pop("comparable_count",None)
   if o.get("archived") or o.get("price_kind")!="asking" or o.get("category")!="mieszkania" or not o.get("location") or not o.get("price_pln") or not o.get("area_m2"):continue
-  if re.search(r'udział|pokój|licytac|przetarg|syndyk',o.get("title",""),re.I):continue
+  if re.search(r'udział|\bpokój\b|licytac|przetarg|syndyk|\bprojekt\b|w budowie|deweloper|\bdo remontu\b|\bROD\b|\blokatorem\b',o.get("title","")+" "+o.get("description",""),re.I):continue
   if o.get("duplicate_group") and any(x.get("duplicate_group")==o["duplicate_group"] for x in groups.get(o["location"],[])):continue
   groups.setdefault(o["location"],[]).append(o)
  for group in groups.values():
@@ -482,6 +521,7 @@ def main():
   if o.get("location") in geo.get("places",{}):o["geo"]={**geo["places"][o["location"]],"precision":"locality"}
  mark_duplicates(final)
  comparables(final)
+ rate_opportunities(final,now)
  data["geography"]=geo
  data.update({"updated_at":now.isoformat(),"offers":final,"status":f"Bezpośrednie źródła: komornik {source_counts['komornik_portal']}, kancelaria {source_counts['kancelaria_czestochowa']}, Pośrednik {source_counts['posrednik']}. Wyszukiwarki RSS z trafieniami: {worked}/{len(QUERIES)}. Otodom: {source_counts['otodom']}, OLX: {source_counts['olx']}, BIP: {source_counts['bip_blachownia']}, Gratka: {source_counts['gratka']}. Nowych: {discovered}. Weryfikuj u źródła.","source_health":{"diagnostics":source_diagnostics,"queries":len(QUERIES),"responding":worked,"new":discovered,"direct_sources":source_counts,"scan_completed_at":now.isoformat(),"source_errors":sorted(set(SOURCE_ERRORS))[:12]}})
  OUT.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
