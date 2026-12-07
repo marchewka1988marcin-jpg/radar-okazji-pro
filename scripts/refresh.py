@@ -57,9 +57,9 @@ def enrich(o,now):
   h=o.setdefault("price_history",[])
   if not h or h[-1].get("price_pln")!=p:h.append({"at":now.isoformat(),"price_pln":p})
   o["price_history"]=h[-100:]
- elif not o.get("price_history"):o.pop("price_pln",None)
+ else:o.pop("price_pln",None);o.pop("price_kind",None)
  matches=re.findall(r'('+NUM+r')\s*(m²|m2|ha)(?![\w])',title,re.I)
- if len(matches)==1 and not re.search(r'\d\s*[-–]\s*\d',title):
+ if len(matches)==1 and not re.search(r"ogród|ogródek|taras|balkon|piwnica|garaż|rod\b",title,re.I) and not re.search(r'\d\s*[-–]\s*\d',title):
   a=number(matches[0][0])
   if a:o["area_m2"]=a*(10000 if matches[0][1].lower()=="ha" else 1)
  loc=o.get("location") or (desc.split("·")[-1] if desc.startswith("Sprzedaż ·") else title)
@@ -72,6 +72,40 @@ def enrich(o,now):
   elif re.search(r'\bdom\b|domu\b|bliźniak|szeregówk',t):o["category"]="domy"
   elif re.search(r'działk|grunt',t):o["category"]="dzialki"
  return o
+
+MONTHS={"stycznia":1,"lutego":2,"marca":3,"kwietnia":4,"maja":5,"czerwca":6,"lipca":7,"sierpnia":8,"września":9,"października":10,"listopada":11,"grudnia":12}
+def notice_deadline(o):
+ text=o.get("title","")+" · "+o.get("description","")
+ # Only explicit auction dates, never publication, deposit, or valuation dates.
+ m=re.search(r'(?:przetarg(?:i)?\s+w dniu|licytacja\s*[:–-]?)\s*(?:\d{1,2}\s*[-–]\s*)?(\d{1,2})[.](\d{1,2})[.](20\d{2})',text,re.I)
+ n=re.search(r'(?:przetarg(?:i)?\s+w dniu|licytacja\s*[:–-]?)\s*(\d{1,2})\s+('+"|".join(MONTHS)+r')\s+(20\d{2})',text,re.I)
+ try:
+  if m:return datetime(int(m[3]),int(m[2]),int(m[1])).date()
+  if n:return datetime(int(n[3]),MONTHS[n[2].lower()],int(n[1])).date()
+ except ValueError:pass
+ return None
+
+def municipal_bip(url,place,path_pattern):
+ try:
+  r=requests.get(url,headers=HEAD,timeout=(5,16));r.raise_for_status()
+  soup=BeautifulSoup(r.text,"html.parser")
+  seen=set()
+  for a in soup.select("a[href]"):
+   title=" ".join(a.stripped_strings)
+   if len(title)<25 or not re.search(r'sprzeda[żz]|zbyci',title,re.I) or not re.search(r'nieruchom|działk|grunt|lokal',title,re.I):continue
+   if re.search(r'wynik|odwoł|unieważ|rozstrzyg|najemc|bezprzetarg|dzierżaw|informacja pozytywna|informacja negatywna',title,re.I):continue
+   link=urllib.parse.urljoin(url,a["href"])
+   if urllib.parse.urlsplit(link).hostname!=urllib.parse.urlsplit(url).hostname or not re.search(path_pattern,link) or link in seen:continue
+   seen.add(link)
+   o={"title":title[:240],"url":link,"description":"Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.","query":"BIP — sprzedaż nieruchomości","source":"BIP "+place,"location":place,"verified_at":None,"discovered_at":datetime.now(timezone.utc).isoformat()}
+   deadline=notice_deadline(o)
+   if deadline and deadline<datetime.now(timezone.utc).date():continue
+   yield o
+ except requests.RequestException as exc:SOURCE_ERRORS.append("BIP "+place+": "+str(exc)[:85])
+def bip_czestochowa():
+ return municipal_bip("https://bip.czestochowa.pl/artykuly/71547/sprzedaz-nieruchomosci-i-lokali","Częstochowa",r'/artykul/')
+def bip_lubliniec():
+ return municipal_bip("https://lubliniec.bip.info.pl/index,idmp,93,r,r","Lubliniec",r'/dokument(?:[.,?]|/)')
 
 def comparables(offers):
  groups={}
@@ -325,8 +359,8 @@ def main():
  original=data.get("offers",[])
  offers={o["url"]:o for o in original if o.get("url") and (o.get("verified_at") or o.get("discovered_at")) and not ("/hpr/pl/oferta/" in o["url"])}
  discovered=0; worked=0
- source_counts={"komornik_portal":0,"kancelaria_czestochowa":0,"posrednik":0,"otodom":0,"olx":0,"bip_blachownia":0,"gratka":0,"bip_wreczyca":0}
- for name,fn in [("komornik_portal",official_notices),("kancelaria_czestochowa",bailiff_office),("posrednik",posrednik_listings),("otodom",otodom_listings),("olx",olx_listings),("bip_blachownia",bip_blachownia),("gratka",gratka_listings),("bip_wreczyca",public_bip_wreczyca)]:
+ source_counts={"komornik_portal":0,"kancelaria_czestochowa":0,"posrednik":0,"otodom":0,"olx":0,"bip_blachownia":0,"gratka":0,"bip_wreczyca":0,"bip_czestochowa":0,"bip_lubliniec":0}
+ for name,fn in [("komornik_portal",official_notices),("kancelaria_czestochowa",bailiff_office),("posrednik",posrednik_listings),("otodom",otodom_listings),("olx",olx_listings),("bip_blachownia",bip_blachownia),("gratka",gratka_listings),("bip_wreczyca",public_bip_wreczyca),("bip_czestochowa",bip_czestochowa),("bip_lubliniec",bip_lubliniec)]:
   hits=list(fn())
   source_counts[name]=len(hits)
   for o in hits:
@@ -356,7 +390,9 @@ def main():
    if dt.tzinfo is None:dt=dt.replace(tzinfo=timezone.utc)
    age=(now-dt).days
   except (ValueError,TypeError):age=999
-  o["archived"]=age>=14
+  deadline=notice_deadline(o)
+  if deadline:o["deadline"]=deadline.isoformat()
+  o["archived"]=(deadline<now.date()) if deadline else age>=14
   if age<180 or o.get("verified_at"):final.append(o)
  final.sort(key=lambda x:(not x.get("archived"),x.get("last_seen_at") or x.get("discovered_at") or x.get("verified_at") or ""),reverse=True)
  final=final[:2000]
