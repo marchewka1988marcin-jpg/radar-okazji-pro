@@ -10,7 +10,7 @@ on:
       - 'tests/test_scraper.py'
   workflow_dispatch:
   schedule:
-    - cron: '23 5,11,17,23 * * *'
+    - cron: '23 2,5,8,11,14,17,20,23 * * *'
 permissions:
   contents: write
 concurrency:
@@ -19,7 +19,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
