@@ -91,5 +91,31 @@ class ScraperTest(unittest.TestCase):
         refresh.comparables(group[:5])
         self.assertNotIn("relative_price_pct",group[0])
 
+
+    def test_distance_is_symmetric(self):
+        a=(50.78,18.97)
+        b=(50.81,19.12)
+        self.assertEqual(refresh.distance_km(a,a),0)
+        self.assertAlmostEqual(refresh.distance_km(a,b),refresh.distance_km(b,a))
+        self.assertTrue(10<refresh.distance_km(a,b)<12)
+
+    def test_duplicate_groups_retain_distinct_sources(self):
+        base={"title":"Przestronne mieszkanie na sprzedaż z balkonem","location":"Częstochowa","category":"mieszkania","price_kind":"asking","price_pln":270000,"area_m2":50}
+        a=dict(base,url="https://www.olx.pl/d/oferta/test-IDx.html")
+        b=dict(base,url="https://www.otodom.pl/pl/oferta/test-IDx")
+        c=dict(base,url="https://www.gratka.pl/nieruchomosci/test",price_pln=280000)
+        refresh.mark_duplicates([a,b,c])
+        self.assertEqual(a["duplicate_group"],b["duplicate_group"])
+        self.assertEqual(a["duplicate_count"],2)
+        self.assertNotIn("duplicate_group",c)
+        self.assertNotEqual(a["url"],b["url"])
+
+    @patch("scripts.refresh.requests.get")
+    def test_geodata_uses_fresh_cache(self,get):
+        now=datetime.now(timezone.utc)
+        data={"updated_at":now.isoformat(),"places":{"Blachownia":{"lat":50.78,"lon":18.97,"distance_km":0}}}
+        self.assertEqual(refresh.locality_data(data,now),data)
+        get.assert_not_called()
+
 if __name__ == "__main__":
     unittest.main()
