@@ -4,6 +4,10 @@ import json, re, sys, time, hashlib, urllib.parse, xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from statistics import median
+from math import radians, sin, cos, asin, sqrt
+from io import BytesIO
+from zipfile import ZipFile
+import unicodedata
 import requests
 from bs4 import BeautifulSoup
 
@@ -33,13 +37,81 @@ QUERIES=[
  'site:posrednik.pl/listings/ Częstochowa sprzedaż',
  'site:gov.pl "KOWR" "Częstochowa" "sprzedaż"',
  'site:gov.pl "licytacja" "nieruchomości" "Częstochowa"',
- '"syndyk" "sprzedaż" "Kłobuck" nieruchomości'
+ '"syndyk" "sprzedaż" "Kłobuck" nieruchomości',
+ 'site:gov.pl/web/kowr "Lubliniec" przetarg',
+ 'site:amw.com.pl "Częstochowa" nieruchomości',
+ 'site:powiatklobucki.pl "sprzedaży" "nieruchomości"'
 ]
 PROPERTY=re.compile(r"nieruchom|dzia[łl]k|lokal|mieszkan|dom\b|grunt|licytac|przetarg|syndyk|komornik|zabudowan|budyn|kamienic|posesj|sprzeda[żz]",re.I)
-TRUSTED=re.compile(r"(?:olx\.pl|otodom\.pl|posrednik\.pl|licytacje\.komornik\.pl|listaprzetargow\.pl|licytor\.pl|adradar\.pl|aukcjeskarbowe\.pl|(?:^|\.)bip\.|(?:^|\.)gov\.pl|(?:^|\.)kowa?nr?\.gov\.pl)",re.I)
+TRUSTED=re.compile(r"(?:olx\.pl|otodom\.pl|posrednik\.pl|licytacje\.komornik\.pl|listaprzetargow\.pl|licytor\.pl|adradar\.pl|aukcjeskarbowe\.pl|amw\.com\.pl|powiatklobucki\.pl|gminaklobuck\.pl|(?:^|\.)bip\.|(?:^|\.)gov\.pl|(?:^|\.)kowa?nr?\.gov\.pl)",re.I)
 LOCAL=re.compile(r"blachown|cz[eę]stochow|k[łl]obuck|konopisk|wr[eę]czyc|poczesn|myszk[oó]w|olsztyn|k[łl]omnic|koniecpol|herby|lubliniec|kozieg[łl]ow|poraj|mst[oó]w|przyr[oó]w|r[eę]dzin|kamienic[aey] polsk|jan[oó]w",re.I)
 HEAD={"User-Agent":"Mozilla/5.0 (compatible; RadarOkazji/1.0; public search discovery)"}
 SOURCE_ERRORS=[]
+# Locality centres: GeoNames (CC BY 4.0), https://www.geonames.org/
+# Coordinates are town centres, never assumed to identify a specific parcel.
+GEO_URL="https://download.geonames.org/export/dump/PL.zip"
+def norm(s):
+ return "".join(c for c in unicodedata.normalize("NFKD",str(s).lower().replace("ł","l")) if not unicodedata.combining(c))
+def distance_km(a,b):
+ lat1,lon1,lat2,lon2=map(radians,[a[0],a[1],b[0],b[1]])
+ h=sin((lat2-lat1)/2)**2+cos(lat1)*cos(lat2)*sin((lon2-lon1)/2)**2
+ return 6371*2*asin(sqrt(min(1,h)))
+def locality_data(previous,now):
+ old=previous if isinstance(previous,dict) else {}
+ try:
+  if old.get("places") and datetime.fromisoformat(old.get("updated_at",""))>now-timedelta(days=30):return old
+ except (ValueError,TypeError):pass
+ try:
+  r=requests.get(GEO_URL,headers=HEAD,timeout=(5,25));r.raise_for_status()
+  if len(r.content)>40*1024*1024:raise ValueError("GeoNames archive too large")
+  names={norm(p.replace(" śląskie","").replace(" częstochowski","")):p for p in PLACES}
+  candidates={p:[] for p in PLACES};origin=None
+  with ZipFile(BytesIO(r.content)) as z:
+   if z.getinfo("PL.txt").file_size>200*1024*1024:raise ValueError("GeoNames data too large")
+   with z.open("PL.txt") as stream:
+    for row in stream:
+     x=row.decode("utf-8").rstrip("\n").split("\t")
+     if len(x)<15 or x[6]!="P":continue
+     xy=(float(x[4]),float(x[5]))
+     if x[0]=="3103274":origin=xy
+     p=names.get(norm(x[1]))
+     if p:candidates[p].append(xy)
+  if origin is None:raise ValueError("GeoNames origin missing")
+  places={"Blachownia":{"lat":origin[0],"lon":origin[1],"distance_km":0}}
+  for p,coords in candidates.items():
+   if p=="Blachownia":continue
+   near=[xy for xy in coords if distance_km(origin,xy)<=120]
+   if not near:continue
+   # Only accept a unique locality, or records of essentially the same centre.
+   if any(distance_km(near[0],xy)>2 for xy in near[1:]):continue
+   xy=near[0];places[p]={"lat":xy[0],"lon":xy[1],"distance_km":round(distance_km(origin,xy),1)}
+  if len(places)<5:raise ValueError("insufficient locality records")
+  return {"updated_at":now.isoformat(),"source":"GeoNames — CC BY 4.0","places":places}
+ except (requests.RequestException,ValueError,KeyError,OSError) as exc:
+  SOURCE_ERRORS.append("GeoNames: "+str(exc)[:100]);return old
+ except Exception as exc:
+  SOURCE_ERRORS.append("GeoNames: "+type(exc).__name__);return old
+
+def mark_duplicates(offers):
+ # Cross-portal duplicate candidates; never delete an ad or claim identity.
+ groups={}
+ for o in offers:
+  o.pop("duplicate_group",None);o.pop("duplicate_count",None)
+  title=norm(o.get("title",""))
+  title=re.sub(r'[^a-z0-9]+',' ',title).strip()
+  if o.get("archived") or o.get("price_kind")!="asking" or len(title)<24 or len(title.split())<4:continue
+  if not all(o.get(k) for k in ("location","category","price_pln","area_m2")):continue
+  k=(o["location"],o["category"],round(o["price_pln"]),round(o["area_m2"],1),title)
+  groups.setdefault(k,[]).append(o)
+ for k,group in groups.items():
+  hosts={urllib.parse.urlsplit(o["url"]).hostname.removeprefix("www.") for o in group}
+  if len(hosts)<2:continue
+  ident=hashlib.sha256(repr(k).encode()).hexdigest()[:16]
+  for o in group:o["duplicate_group"]=ident;o["duplicate_count"]=len(group)
+
+def bip_klobuck():
+ return municipal_bip("https://gminaklobuck.pl/ogloszenia","Kłobuck",r'/ogloszenie/[^/?#]+')
+
 NUM=r'\d[\d \u00a0\u202f]*(?:[,.]\d{1,2})?'
 def number(v):
  try:
@@ -113,6 +185,7 @@ def comparables(offers):
   o.pop("relative_price_pct",None);o.pop("comparable_count",None)
   if o.get("archived") or o.get("price_kind")!="asking" or o.get("category")!="mieszkania" or not o.get("location") or not o.get("price_pln") or not o.get("area_m2"):continue
   if re.search(r'udział|pokój|licytac|przetarg|syndyk',o.get("title",""),re.I):continue
+  if o.get("duplicate_group") and any(x.get("duplicate_group")==o["duplicate_group"] for x in groups.get(o["location"],[])):continue
   groups.setdefault(o["location"],[]).append(o)
  for group in groups.values():
   for o in group:
@@ -359,10 +432,17 @@ def main():
  original=data.get("offers",[])
  offers={o["url"]:o for o in original if o.get("url") and (o.get("verified_at") or o.get("discovered_at")) and not ("/hpr/pl/oferta/" in o["url"])}
  discovered=0; worked=0
- source_counts={"komornik_portal":0,"kancelaria_czestochowa":0,"posrednik":0,"otodom":0,"olx":0,"bip_blachownia":0,"gratka":0,"bip_wreczyca":0,"bip_czestochowa":0,"bip_lubliniec":0}
- for name,fn in [("komornik_portal",official_notices),("kancelaria_czestochowa",bailiff_office),("posrednik",posrednik_listings),("otodom",otodom_listings),("olx",olx_listings),("bip_blachownia",bip_blachownia),("gratka",gratka_listings),("bip_wreczyca",public_bip_wreczyca),("bip_czestochowa",bip_czestochowa),("bip_lubliniec",bip_lubliniec)]:
-  hits=list(fn())
+ source_diagnostics={}
+ source_counts={"komornik_portal":0,"kancelaria_czestochowa":0,"posrednik":0,"otodom":0,"olx":0,"bip_blachownia":0,"gratka":0,"bip_wreczyca":0,"bip_czestochowa":0,"bip_lubliniec":0,"bip_klobuck":0}
+ for name,fn in [("komornik_portal",official_notices),("kancelaria_czestochowa",bailiff_office),("posrednik",posrednik_listings),("otodom",otodom_listings),("olx",olx_listings),("bip_blachownia",bip_blachownia),("gratka",gratka_listings),("bip_wreczyca",public_bip_wreczyca),("bip_czestochowa",bip_czestochowa),("bip_lubliniec",bip_lubliniec),("bip_klobuck",bip_klobuck)]:
+  errors_before=len(SOURCE_ERRORS)
+  try:hits=list(fn())
+  except Exception as exc:
+   SOURCE_ERRORS.append(name+": "+type(exc).__name__);hits=[]
+  hits=list({o["url"]:o for o in hits if o.get("url")}.values())
   source_counts[name]=len(hits)
+  errors=SOURCE_ERRORS[errors_before:]
+  source_diagnostics[name]={"count":len(hits),"status":"partial" if hits and errors else "error" if errors else "hits" if hits else "empty","errors":errors[:8]}
   for o in hits:
    if o["url"] not in offers: offers[o["url"]]=o; discovered+=1
    else:
@@ -396,8 +476,14 @@ def main():
   if age<180 or o.get("verified_at"):final.append(o)
  final.sort(key=lambda x:(not x.get("archived"),x.get("last_seen_at") or x.get("discovered_at") or x.get("verified_at") or ""),reverse=True)
  final=final[:2000]
+ geo=locality_data(data.get("geography"),now)
+ for o in final:
+  o.pop("geo",None)
+  if o.get("location") in geo.get("places",{}):o["geo"]={**geo["places"][o["location"]],"precision":"locality"}
+ mark_duplicates(final)
  comparables(final)
- data.update({"updated_at":now.isoformat(),"offers":final,"status":f"Bezpośrednie źródła: komornik {source_counts['komornik_portal']}, kancelaria {source_counts['kancelaria_czestochowa']}, Pośrednik {source_counts['posrednik']}. Wyszukiwarki RSS z trafieniami: {worked}/{len(QUERIES)}. Otodom: {source_counts['otodom']}, OLX: {source_counts['olx']}, BIP: {source_counts['bip_blachownia']}, Gratka: {source_counts['gratka']}. Nowych: {discovered}. Weryfikuj u źródła.","source_health":{"queries":len(QUERIES),"responding":worked,"new":discovered,"direct_sources":source_counts,"scan_completed_at":now.isoformat(),"source_errors":sorted(set(SOURCE_ERRORS))[:12]}})
+ data["geography"]=geo
+ data.update({"updated_at":now.isoformat(),"offers":final,"status":f"Bezpośrednie źródła: komornik {source_counts['komornik_portal']}, kancelaria {source_counts['kancelaria_czestochowa']}, Pośrednik {source_counts['posrednik']}. Wyszukiwarki RSS z trafieniami: {worked}/{len(QUERIES)}. Otodom: {source_counts['otodom']}, OLX: {source_counts['olx']}, BIP: {source_counts['bip_blachownia']}, Gratka: {source_counts['gratka']}. Nowych: {discovered}. Weryfikuj u źródła.","source_health":{"diagnostics":source_diagnostics,"queries":len(QUERIES),"responding":worked,"new":discovered,"direct_sources":source_counts,"scan_completed_at":now.isoformat(),"source_errors":sorted(set(SOURCE_ERRORS))[:12]}})
  OUT.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  print(data["status"],"Total",len(final))
 if __name__=="__main__":main()
