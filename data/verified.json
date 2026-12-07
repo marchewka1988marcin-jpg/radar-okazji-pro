@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T21:29:49.341178+00:00",
+  "updated_at": "2026-12-07T21:33:54.767430+00:00",
   "offers": [
     {
       "title": "Jasne mieszkanie ZADBANE Bezpośrednio! 61,53 m z piwnica balkonem Umeblowany",
@@ -10,7 +10,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-12-06T18:02:24.737347+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 353000.0,
       "price_kind": "asking",
       "price_history": [
@@ -48,7 +48,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-12-06T18:01:55.415770+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 95000.0,
       "price_kind": "asking",
       "price_history": [
@@ -87,7 +87,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-12-05T12:10:29.071692+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 7400000.0,
       "price_kind": "asking",
       "price_history": [
@@ -126,7 +126,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-12-04T18:17:21.233917+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 799000.0,
       "price_kind": "asking",
       "price_history": [
@@ -164,7 +164,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-12-04T18:17:17.610158+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 120000.0,
       "price_kind": "asking",
       "price_history": [
@@ -203,7 +203,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-12-04T18:17:11.824861+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 229000.0,
       "price_kind": "asking",
       "price_history": [
@@ -242,7 +242,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-12-04T12:24:23.934491+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 599000.0,
       "price_kind": "asking",
       "price_history": [
@@ -279,7 +279,7 @@
       "query": "Licytacja — kancelaria komornicza Częstochowa",
       "verified_at": null,
       "discovered_at": "2026-12-03T19:15:19.391018+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "source": "Komornik",
       "archived": false,
       "opportunity": {
@@ -303,7 +303,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-12-02T13:24:51.735143+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 239000.0,
       "price_kind": "asking",
       "price_history": [
@@ -340,7 +340,7 @@
       "query": "Pośrednik — ogłoszenie sprzedaży",
       "verified_at": null,
       "discovered_at": "2026-12-02T13:24:19.056335+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "source": "Pośrednik",
       "price_pln": 270000.0,
       "price_kind": "asking",
@@ -381,7 +381,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-12-01T13:26:23.417141+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 145000.0,
       "price_kind": "asking",
       "price_history": [
@@ -419,7 +419,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-12-01T07:39:09.372478+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 2200.0,
       "price_kind": "asking",
       "price_history": [
@@ -457,7 +457,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-12-01T00:09:23.875216+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 930000.0,
       "price_kind": "asking",
       "price_history": [
@@ -495,7 +495,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-30T18:20:12.745816+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 305000.0,
       "price_kind": "asking",
       "price_history": [
@@ -534,7 +534,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-30T00:04:27.570347+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 280000.0,
       "price_kind": "asking",
       "price_history": [
@@ -572,7 +572,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-29T12:06:17.395166+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 185000.0,
       "price_kind": "asking",
       "price_history": [
@@ -610,7 +610,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-27T18:07:47.473093+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 83200.0,
       "price_kind": "asking",
       "price_history": [
@@ -647,7 +647,7 @@
       "query": "Pośrednik — ogłoszenie sprzedaży",
       "verified_at": null,
       "discovered_at": "2026-11-27T12:16:43.581179+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "source": "Pośrednik",
       "price_pln": 245000.0,
       "price_kind": "asking",
@@ -688,7 +688,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-27T00:13:43.974287+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 1850000.0,
       "price_kind": "asking",
       "price_history": [
@@ -726,7 +726,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-27T00:13:41.973899+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 215000.0,
       "price_kind": "asking",
       "price_history": [
@@ -764,7 +764,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-26T18:09:16.593403+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 527000.0,
       "price_kind": "asking",
       "price_history": [
@@ -801,7 +801,7 @@
       "query": "Pośrednik — ogłoszenie sprzedaży",
       "verified_at": null,
       "discovered_at": "2026-11-25T18:02:28.575955+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "source": "Pośrednik",
       "location": "Częstochowa",
       "category": "dzialki",
@@ -831,7 +831,7 @@
       "query": "Pośrednik — ogłoszenie sprzedaży",
       "verified_at": null,
       "discovered_at": "2026-11-25T18:02:28.575688+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "source": "Pośrednik",
       "location": "Częstochowa",
       "archived": false,
@@ -861,7 +861,7 @@
       "query": "Pośrednik — ogłoszenie sprzedaży",
       "verified_at": null,
       "discovered_at": "2026-11-25T00:02:18.574999+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "source": "Pośrednik",
       "price_pln": 155000.0,
       "price_kind": "asking",
@@ -901,7 +901,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-24T00:06:16.814014+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 259000.0,
       "price_kind": "asking",
       "price_history": [
@@ -939,7 +939,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-23T12:17:45.098115+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 133000.0,
       "price_kind": "asking",
       "price_history": [
@@ -977,7 +977,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-23T12:17:45.097992+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 117000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1015,7 +1015,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-23T12:17:45.097840+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 117000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1053,7 +1053,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-22T17:57:56.842177+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 445000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1091,7 +1091,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-20T18:14:47.070477+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 120000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1128,7 +1128,7 @@
       "query": "Pośrednik — ogłoszenie sprzedaży",
       "verified_at": null,
       "discovered_at": "2026-11-20T12:12:57.372970+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "source": "Pośrednik",
       "price_pln": 410000.0,
       "price_kind": "asking",
@@ -1168,7 +1168,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:45.593968+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 1500000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1206,7 +1206,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:45.593234+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 625000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1245,7 +1245,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.691694+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 4000000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1283,7 +1283,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.691526+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 150000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1321,7 +1321,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.691348+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 185000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1359,7 +1359,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.690448+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 118000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1397,7 +1397,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.690284+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 117000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1435,7 +1435,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.690112+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 118000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1473,7 +1473,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.689934+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 118000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1511,7 +1511,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:35.063194+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 350000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1550,7 +1550,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:17.789510+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 298700.0,
       "price_kind": "asking",
       "price_history": [
@@ -1588,7 +1588,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:12.125197+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 150000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1626,7 +1626,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:12.125546+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 1200000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1664,7 +1664,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:12.125715+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 360000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1702,7 +1702,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:12.126641+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 165000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1733,7 +1733,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:12.127524+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 116000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1771,7 +1771,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-20T12:13:05.353366+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 1390000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1809,7 +1809,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-20T12:13:07.663250+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 890000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1847,7 +1847,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:47.765165+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 110000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1885,7 +1885,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:47.764903+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 144000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1924,7 +1924,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-22T11:58:59.477603+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 220000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1962,7 +1962,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:26.014515+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 1250000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2001,7 +2001,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:26.014215+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 95000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2039,7 +2039,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-23T12:16:56.989103+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 349000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2077,7 +2077,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-16T23:58:10.479176+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 230000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2115,7 +2115,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:23.338663+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 395000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2154,7 +2154,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-26T12:19:40.144738+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 389000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2192,7 +2192,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-25T18:03:46.249977+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 285000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2230,7 +2230,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-20T18:15:11.280875+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 240000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2268,7 +2268,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-19T18:10:11.713992+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 320000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2312,7 +2312,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-17T18:13:58.536226+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 369000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2350,7 +2350,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:42.638173+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 405000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2388,7 +2388,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:42.638003+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 220000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2426,7 +2426,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:42.637154+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 365000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2464,7 +2464,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:42.635782+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 299000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2508,7 +2508,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:37.155120+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 759000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2546,7 +2546,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:37.154483+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 350000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2584,7 +2584,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.691181+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 500000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2622,7 +2622,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:17.788467+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 285000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2660,7 +2660,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-23T18:14:16.789716+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 395000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2698,7 +2698,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-22T11:59:24.718519+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 405000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2736,7 +2736,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-20T12:13:29.117092+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 325000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2774,7 +2774,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:35.064174+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 159000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2812,7 +2812,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:42.635977+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 330000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2851,7 +2851,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-29T18:03:06.043882+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 32000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2890,7 +2890,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-29T18:03:10.795873+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 680000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2927,7 +2927,7 @@
       "query": "Licytacja — kancelaria komornicza Częstochowa",
       "verified_at": null,
       "discovered_at": "2026-11-26T12:19:02.204817+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "source": "Komornik",
       "archived": false,
       "opportunity": {
@@ -2950,7 +2950,7 @@
       "query": "Licytacja — kancelaria komornicza Częstochowa",
       "verified_at": null,
       "discovered_at": "2026-11-07T22:04:00.345385+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "source": "Komornik",
       "archived": false,
       "opportunity": {
@@ -2972,7 +2972,7 @@
       "query": "Licytacja — kancelaria komornicza Częstochowa",
       "verified_at": null,
       "discovered_at": "2026-11-07T22:04:00.345486+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "source": "Komornik",
       "archived": false,
       "opportunity": {
@@ -2994,7 +2994,7 @@
       "query": "Licytacja — kancelaria komornicza Częstochowa",
       "verified_at": null,
       "discovered_at": "2026-11-07T22:04:00.345565+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "source": "Komornik",
       "category": "domy",
       "archived": false,
@@ -3020,7 +3020,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-21T12:00:18.469047+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 54000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3059,7 +3059,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.690991+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 1400000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3098,7 +3098,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-17T18:13:28.342792+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 352000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3136,7 +3136,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:14:53.154933+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 530000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3180,7 +3180,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:17.790613+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 3500000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3219,7 +3219,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:17.788902+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 175000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3257,7 +3257,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:17.787840+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 4000000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3295,7 +3295,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-30T18:19:56.127792+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 470000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3333,7 +3333,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-12-03T19:15:30.278021+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 55000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3371,7 +3371,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:35.063747+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 250000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3408,7 +3408,7 @@
       "source": "BIP Blachownia",
       "verified_at": null,
       "discovered_at": "2026-11-19T12:16:57.323202+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "archived": false,
       "opportunity": {
         "score": null,
@@ -3431,7 +3431,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:47.766314+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 100000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3469,7 +3469,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:42.636373+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 245000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3505,7 +3505,7 @@
       "query": "Pośrednik — ogłoszenie sprzedaży",
       "verified_at": null,
       "discovered_at": "2026-11-25T18:02:28.576171+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "source": "Pośrednik",
       "price_pln": 65000.0,
       "price_kind": "asking",
@@ -3546,7 +3546,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-30T18:19:47.989221+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 1450000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3584,7 +3584,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:47.766710+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 120000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3622,7 +3622,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-12-02T13:24:38.576063+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 260000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3660,7 +3660,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T23:58:08.210474+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 277300.0,
       "price_kind": "asking",
       "price_history": [
@@ -3699,7 +3699,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:20.924817+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 330000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3737,7 +3737,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-18T00:04:47.371551+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 380000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3775,7 +3775,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-20T06:22:02.868121+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 50000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3813,7 +3813,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-12-07T00:00:40.946596+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 169000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3851,7 +3851,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:14:53.153339+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 385000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3895,7 +3895,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:47.766487+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 210000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3933,7 +3933,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:42.637830+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 300000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3972,7 +3972,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-27T00:13:08.184159+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 640000.0,
       "price_kind": "asking",
       "price_history": [
@@ -4011,7 +4011,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-25T12:21:32.800696+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 480000.0,
       "price_kind": "asking",
       "price_history": [
@@ -4055,7 +4055,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:14:53.153173+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 504000.0,
       "price_kind": "asking",
       "price_history": [
@@ -4099,7 +4099,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-19T23:59:10.592888+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 459000.0,
       "price_kind": "asking",
       "price_history": [
@@ -4138,7 +4138,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-22T23:57:49.704807+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 640000.0,
       "price_kind": "asking",
       "price_history": [
@@ -4182,7 +4182,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:25.320801+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 115430.0,
       "price_kind": "asking",
       "price_history": [
@@ -4220,7 +4220,7 @@
       "location": "Wręczyca Wielka",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:47.311968+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -4250,7 +4250,7 @@
       "location": "Wręczyca Wielka",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:47.312028+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -4280,7 +4280,7 @@
       "location": "Wręczyca Wielka",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:47.312078+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -4310,7 +4310,7 @@
       "location": "Wręczyca Wielka",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:47.312126+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -4340,7 +4340,7 @@
       "location": "Wręczyca Wielka",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:47.312172+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -4370,7 +4370,7 @@
       "location": "Wręczyca Wielka",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:47.312224+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -4400,7 +4400,7 @@
       "location": "Wręczyca Wielka",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:47.312283+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -4430,7 +4430,7 @@
       "location": "Wręczyca Wielka",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:47.312331+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -4460,7 +4460,7 @@
       "location": "Wręczyca Wielka",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:47.312375+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -4490,7 +4490,7 @@
       "location": "Wręczyca Wielka",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:47.312413+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -4520,7 +4520,7 @@
       "location": "Wręczyca Wielka",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:47.312465+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -4550,7 +4550,7 @@
       "location": "Wręczyca Wielka",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:47.312639+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "archived": false,
       "geo": {
         "lat": 50.84589,
@@ -4579,7 +4579,7 @@
       "location": "Wręczyca Wielka",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:47.312769+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -4609,7 +4609,7 @@
       "location": "Wręczyca Wielka",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:47.312806+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -4639,7 +4639,7 @@
       "location": "Wręczyca Wielka",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:47.312838+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -4669,7 +4669,7 @@
       "location": "Wręczyca Wielka",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:47.312890+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -4699,7 +4699,7 @@
       "location": "Wręczyca Wielka",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:47.312922+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -4729,7 +4729,7 @@
       "location": "Wręczyca Wielka",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:47.312955+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -4759,7 +4759,7 @@
       "location": "Wręczyca Wielka",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:47.313021+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -4789,7 +4789,7 @@
       "location": "Wręczyca Wielka",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:47.313057+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -4819,7 +4819,7 @@
       "location": "Wręczyca Wielka",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:47.313112+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "area_m2": 5400000.0,
@@ -4851,7 +4851,7 @@
       "location": "Wręczyca Wielka",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:47.313145+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -4881,7 +4881,7 @@
       "location": "Wręczyca Wielka",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:47.313176+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -4911,7 +4911,7 @@
       "location": "Wręczyca Wielka",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:47.313274+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -4941,7 +4941,7 @@
       "location": "Wręczyca Wielka",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:47.313304+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -4971,7 +4971,7 @@
       "location": "Wręczyca Wielka",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:47.313358+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "archived": false,
       "geo": {
         "lat": 50.84589,
@@ -5000,7 +5000,7 @@
       "location": "Częstochowa",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:48.204289+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "archived": false,
       "geo": {
         "lat": 50.79646,
@@ -5029,7 +5029,7 @@
       "location": "Częstochowa",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:48.205004+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "deadline": "2027-02-04",
       "archived": false,
       "geo": {
@@ -5059,7 +5059,7 @@
       "location": "Częstochowa",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:48.205083+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "archived": false,
       "geo": {
         "lat": 50.79646,
@@ -5088,7 +5088,7 @@
       "location": "Częstochowa",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:48.205150+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "archived": false,
       "geo": {
         "lat": 50.79646,
@@ -5117,7 +5117,7 @@
       "location": "Częstochowa",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:48.205304+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -5147,7 +5147,7 @@
       "location": "Częstochowa",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:48.205380+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -5177,7 +5177,7 @@
       "location": "Częstochowa",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:48.205458+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "archived": false,
       "geo": {
         "lat": 50.79646,
@@ -5207,7 +5207,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.491686+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -5237,7 +5237,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.491780+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -5267,7 +5267,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.491846+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -5297,7 +5297,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.491906+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -5327,7 +5327,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.491961+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -5357,7 +5357,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.492036+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -5387,7 +5387,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.492092+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -5417,7 +5417,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.492148+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "archived": false,
       "geo": {
         "lat": 50.66897,
@@ -5446,7 +5446,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.492206+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -5476,7 +5476,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.492263+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "archived": false,
       "geo": {
         "lat": 50.66897,
@@ -5505,7 +5505,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.492317+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "archived": false,
       "geo": {
         "lat": 50.66897,
@@ -5534,7 +5534,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.492383+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -5564,7 +5564,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.492436+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "archived": false,
       "geo": {
         "lat": 50.66897,
@@ -5593,7 +5593,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.492490+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -5623,7 +5623,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.492554+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -5653,7 +5653,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.492609+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "archived": false,
       "geo": {
         "lat": 50.66897,
@@ -5682,7 +5682,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.492662+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -5712,7 +5712,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.492713+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -5742,7 +5742,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.492762+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -5772,7 +5772,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.492811+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -5802,7 +5802,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.492861+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -5832,7 +5832,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.492912+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -5862,7 +5862,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.492963+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "archived": false,
       "geo": {
         "lat": 50.66897,
@@ -5891,7 +5891,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.493026+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -5921,7 +5921,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.493078+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -5951,7 +5951,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.493127+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -5981,7 +5981,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.493180+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -6011,7 +6011,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.493231+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -6041,7 +6041,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.493297+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "archived": false,
       "geo": {
         "lat": 50.66897,
@@ -6070,7 +6070,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.493360+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -6100,7 +6100,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.493428+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -6130,7 +6130,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.493484+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -6160,7 +6160,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.493535+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -6190,7 +6190,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.493584+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -6220,7 +6220,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.493630+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -6250,7 +6250,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.493686+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -6280,7 +6280,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.493739+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -6310,7 +6310,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.493793+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -6340,7 +6340,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.493843+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -6370,7 +6370,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.493895+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -6400,7 +6400,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.493946+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -6430,7 +6430,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.493994+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "archived": false,
       "geo": {
         "lat": 50.66897,
@@ -6459,7 +6459,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.494039+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "archived": false,
       "geo": {
         "lat": 50.66897,
@@ -6488,7 +6488,7 @@
       "location": "Lubliniec",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:49.494089+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -6518,7 +6518,7 @@
       "location": "Kłobuck",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:24:17.211891+00:00",
-      "last_seen_at": "2026-12-07T21:29:49.341178+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
       "geo": {
@@ -6548,7 +6548,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-12-04T01:27:58.449925+00:00",
-      "last_seen_at": "2026-12-07T21:26:33.275412+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 218000.0,
       "price_kind": "asking",
       "price_history": [
@@ -6586,7 +6586,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-12-02T13:24:31.815123+00:00",
-      "last_seen_at": "2026-12-07T21:26:33.275412+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 190000.0,
       "price_kind": "asking",
       "price_history": [
@@ -6624,7 +6624,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:13.859107+00:00",
-      "last_seen_at": "2026-12-07T21:26:33.275412+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 430000.0,
       "price_kind": "asking",
       "price_history": [
@@ -6662,7 +6662,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-20T18:14:43.342168+00:00",
-      "last_seen_at": "2026-12-07T21:26:33.275412+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 183900.0,
       "price_kind": "asking",
       "price_history": [
@@ -6702,7 +6702,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-12-06T12:05:55.221499+00:00",
-      "last_seen_at": "2026-12-07T21:26:33.275412+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 300000.0,
       "price_kind": "asking",
       "price_history": [
@@ -6740,7 +6740,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-12-03T13:31:35.143728+00:00",
-      "last_seen_at": "2026-12-07T21:26:33.275412+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 291954.0,
       "price_kind": "asking",
       "price_history": [
@@ -6778,7 +6778,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-12-01T19:08:25.523242+00:00",
-      "last_seen_at": "2026-12-07T21:26:33.275412+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 219900.0,
       "price_kind": "asking",
       "price_history": [
@@ -6818,7 +6818,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-12-06T12:05:55.218780+00:00",
-      "last_seen_at": "2026-12-07T21:22:56.150373+00:00",
+      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "price_pln": 586845.0,
       "price_kind": "asking",
       "price_history": [
@@ -10943,7 +10943,7 @@
       }
     }
   ],
-  "status": "Bezpośrednie źródła: komornik 0, kancelaria 5, Pośrednik 7. Wyszukiwarki RSS z trafieniami: 0/27. Otodom: 0, OLX: 98, BIP: 1, Gratka: 1. Nowych: 0. Weryfikuj u źródła.",
+  "status": "Bezpośrednie źródła: komornik 0, kancelaria 5, Pośrednik 7. Wyszukiwarki RSS z trafieniami: 0/27. Otodom: 0, OLX: 106, BIP: 1, Gratka: 1. Nowych: 0. Weryfikuj u źródła.",
   "source_health": {
     "diagnostics": {
       "komornik_portal": {
@@ -10967,7 +10967,7 @@
         "errors": []
       },
       "olx": {
-        "count": 98,
+        "count": 106,
         "status": "hits",
         "errors": []
       },
@@ -11010,7 +11010,7 @@
       "kancelaria_czestochowa": 5,
       "posrednik": 7,
       "otodom": 0,
-      "olx": 98,
+      "olx": 106,
       "bip_blachownia": 1,
       "gratka": 1,
       "bip_wreczyca": 26,
@@ -11018,7 +11018,7 @@
       "bip_lubliniec": 44,
       "bip_klobuck": 1
     },
-    "scan_completed_at": "2026-12-07T21:29:49.341178+00:00",
+    "scan_completed_at": "2026-12-07T21:33:54.767430+00:00",
     "source_errors": []
   },
   "geography": {
