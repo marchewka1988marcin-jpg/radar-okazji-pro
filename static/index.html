@@ -34,7 +34,7 @@ button:hover{background:#31638e}button:disabled{opacity:.65;cursor:wait}
 .offer .foot{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .offer a{color:var(--blue);font-weight:650;text-decoration:none}
 .offer a:hover{text-decoration:underline}
-.heart{font-size:18px;padding:3px 10px;min-height:36px;min-width:40px}
+.offer.unread{border-color:#59bda0;border-left:4px solid #59bda0}.offer .price{font-size:22px;font-weight:750}.offer .actions{display:flex;flex-wrap:wrap;gap:6px}.offer .actions button{font-size:12px;min-height:36px;padding:6px 9px}.summary{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.heart{font-size:18px;padding:3px 10px;min-height:36px;min-width:40px}
 .small{font-size:12px}#sourcehealth{margin-top:8px;overflow-wrap:anywhere}
 #status{margin:8px 0 0}
 footer{padding-top:16px}
@@ -46,7 +46,7 @@ footer{padding-top:16px}
 <header><div class="inner">
 <span class="chip">BLACHOWNIA I OKOLICE</span>
 <h1>🏡 Radar Okazji PRO</h1>
-<div class="muted">Oferty sprzedaży, licytacje i przetargi · automatyczne skanowanie co 6 godzin</div>
+<div class="muted">Oferty sprzedaży, licytacje i przetargi · automatyczny skan · stan źródeł poniżej</div>
 </div></header>
 <main>
 <section class="card">
@@ -73,21 +73,30 @@ footer{padding-top:16px}
 <option value="">Wszystkie</option><option value="mieszkania">Mieszkania</option><option value="domy">Domy</option><option value="dzialki">Działki / grunty</option><option value="licytacje">Licytacje i obwieszczenia</option>
 </select></div>
 <div><label for="order">Sortowanie</label><select id="order">
-<option value="newest">Najnowsze znalezione</option><option value="oldest">Najstarsze znalezione</option><option value="title">Alfabetycznie</option>
+<option value="newest">Najnowsze znalezione</option><option value="oldest">Najstarsze znalezione</option><option value="title">Alfabetycznie</option><option value="price">Najniższa cena</option><option value="unit">Najniższa cena/m²</option><option value="deal">Najniższa względem mediany</option><option value="drop">Największa obniżka</option>
 </select></div>
 </div>
-<div class="chips"><label style="display:flex;align-items:center;gap:7px;font-size:13px;font-weight:400;margin:8px 0 0"><input type="checkbox" id="saved" style="width:18px;min-height:18px"> Tylko zapisane ★</label></div>
+<div class="controls" style="margin-top:12px"><div><label for="view">Status oferty</label><select id="view"><option value="">Aktywne / do sprawdzenia</option><option value="new">Nieprzeczytane</option><option value="drop">Obniżki cen</option><option value="public">Przetargi / licytacje / syndycy</option><option value="hidden">Ukryte</option><option value="archive">Archiwalne</option><option value="all">Wszystkie</option></select></div><div><label for="maxprice">Cena maks. (zł)</label><input id="maxprice" type="number" min="0" placeholder="Bez limitu"></div><div><label for="minarea">Powierzchnia min. (m²)</label><input id="minarea" type="number" min="0" placeholder="Bez limitu"></div><div><label for="place">Miejscowość</label><select id="place"><option value="">Wszystkie / nieustalone</option></select></div></div><div class="summary"><span class="chip good" id="unreadcount">Nieprzeczytane: —</span><span class="chip" id="dropcount">Obniżki: —</span><button type="button" id="markall">Oznacz widoczne jako przeczytane</button></div><p class="muted small">Porównanie cen ofertowych, nie wycena. Brak danych nie oznacza ceny zero. Stan przeczytania i ukrycia jest zapisywany na tym urządzeniu.</p><div class="chips"><label style="display:flex;align-items:center;gap:7px;font-size:13px;font-weight:400;margin:8px 0 0"><input type="checkbox" id="saved" style="width:18px;min-height:18px"> Tylko zapisane ★</label></div>
 </section>
 <div class="toolbar"><b id="resulttitle">Oferty</b><span class="muted small">Linki prowadzą do oryginalnych ogłoszeń</span></div>
 <section id="results" aria-live="polite"></section>
-<footer class="card"><b>Ważne informacje</b><p class="muted small">Radar zbiera publiczne ogłoszenia, a nie gwarantowane okazje. Każdą ofertę, cenę, termin licytacji, wadium i stan prawny należy sprawdzić na stronie źródłowej. Dokładny promień 50 km nie jest jeszcze potwierdzany współrzędnymi; ogłoszenia są wstępnie filtrowane według nazw miejscowości. Gdy portal ogranicza automatyczny dostęp, może nie zwrócić żadnych nowych ofert. Zapisane gwiazdką ogłoszenia pozostają tylko w tej przeglądarce.</p></footer>
+<footer class="card"><b>Ważne informacje</b><p class="muted small">Radar zbiera publiczne ogłoszenia, a nie gwarantowane okazje. Każdą ofertę, cenę, termin licytacji, wadium i stan prawny należy sprawdzić na stronie źródłowej. Dokładny promień 50 km nie jest jeszcze potwierdzany współrzędnymi; ogłoszenia są wstępnie filtrowane według nazw miejscowości. Gdy portal ogranicza automatyczny dostęp, może nie zwrócić żadnych nowych ofert. Zapisane, przeczytane i ukryte ogłoszenia pozostają tylko w tej przeglądarce. Nieodnalezienie oferty nie dowodzi jej sprzedaży.</p></footer>
 </main>
 <script>
 (function(){
 'use strict';
-var offers=[], favorites={};
+var offers=[], favorites={}, seen={}, hidden={}, visible=[];
 var el=function(id){return document.getElementById(id)};
 try{favorites=JSON.parse(localStorage.getItem('radar-favorites-v1')||'{}')||{}}catch(e){favorites={}}
+function stored(key){try{return JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){return {}}}
+seen=stored('radar-seen-v2');hidden=stored('radar-hidden-v2');
+function persist(){try{localStorage.setItem('radar-seen-v2',JSON.stringify(seen));localStorage.setItem('radar-hidden-v2',JSON.stringify(hidden))}catch(e){}}
+function price(o){return Number.isFinite(o.price_pln)&&o.price_pln>0?o.price_pln:null}
+function area(o){return Number.isFinite(o.area_m2)&&o.area_m2>0?o.area_m2:null}
+function unit(o){return price(o)&&area(o)?price(o)/area(o):null}
+function drop(o){var h=o.price_history||[];if(h.length<2||!price(o))return 0;var p=h[h.length-2].price_pln;return p>price(o)?(p-price(o))/p*100:0}
+function special(o){return /licytac|przetarg|syndyk|komornik|kowr|bip|upadłoś|udział|amw/i.test((o.title||'')+' '+(o.query||'')+' '+(o.source||''))}
+function money(n){return Math.round(n).toLocaleString('pl-PL')+' zł'}
 function host(o){try{return new URL(o.url).hostname.replace(/^www\./,'')}catch(e){return ''}}
 function labelSource(o){var h=host(o);if(h.indexOf('olx.pl')>=0)return 'OLX';if(h.indexOf('otodom.pl')>=0)return 'Otodom';if(h.indexOf('posrednik.pl')>=0)return 'Pośrednik';if(h.indexOf('gratka.pl')>=0)return 'Gratka';if(h.indexOf('komornik.pl')>=0)return 'Komornik';return 'Inne / BIP'}
 function kind(o){var k=(o.category||'').toLowerCase();if(k)return k;var h=(o.title||'').toLowerCase(),s=(o.description||'').toLowerCase();if((o.query||'').toLowerCase().indexOf('komornik')>=0||/licytacja|oszacowanie|obwieszczenie/.test(h))return 'licytacje';if(/mieszkan|apartament|kawalerka|lokal mieszkalny/.test(h))return 'mieszkania';if(/dom\b|domu\b|bliźniak|szeregówk/.test(h))return 'domy';if(/działk|grunt|roln|budowlan/.test(h))return 'dzialki';return /grunt|działk/.test(s)?'dzialki':''}
@@ -96,25 +105,30 @@ function safeDate(s){if(!s)return 'brak daty';var d=new Date(s);return isNaN(d.g
 function make(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
 function draw(){
  var q=el('search').value.trim().toLocaleLowerCase('pl-PL'),src=el('source').value,k=el('kind').value,only=el('saved').checked;
- var filtered=offers.filter(function(o){if(!o||!o.url||!o.title||!/^https:\/\//.test(o.url))return false;var h=host(o);if(src==='other'){if(['olx.pl','otodom.pl','posrednik.pl','gratka.pl','licytacje.komornik.pl'].includes(h))return false}
+ var view=el('view').value,max=Number(el('maxprice').value),min=Number(el('minarea').value),place=el('place').value;
+ var active=offers.filter(function(o){return !o.archived&&!hidden[o.url]});
+ el('unreadcount').textContent='Nieprzeczytane: '+active.filter(function(o){return !seen[o.url]}).length;
+ el('dropcount').textContent='Obniżki: '+active.filter(function(o){return drop(o)>0}).length;
+ var filtered=offers.filter(function(o){if(view==='hidden'){if(!hidden[o.url])return false}else if(view!=='all'&&hidden[o.url])return false;if(view==='archive'){if(!o.archived)return false}else if(view!=='all'&&o.archived)return false;
+ if(view==='new'&&seen[o.url])return false;if(view==='drop'&&!drop(o))return false;if(view==='public'&&!special(o))return false;if(max&&(!price(o)||price(o)>max))return false;if(min&&(!area(o)||area(o)<min))return false;if(place&&o.location!==place)return false;if(!o||!o.url||!o.title||!/^https:\/\//.test(o.url))return false;var h=host(o);if(src==='other'){if(['olx.pl','otodom.pl','posrednik.pl','gratka.pl','licytacje.komornik.pl'].includes(h))return false}
  else if(src&&h.indexOf(src)<0)return false;
  if(k&&kind(o)!==k)return false;if(only&&!favorites[o.url])return false;
  return (o.title+' '+(o.description||'')+' '+(o.query||'')+' '+(o.location||'')).toLocaleLowerCase('pl-PL').includes(q)});
  var order=el('order').value;
- filtered.sort(function(a,b){if(order==='title')return a.title.localeCompare(b.title,'pl');return order==='oldest'?date(a)-date(b):date(b)-date(a)});
- el('count').textContent=filtered.length+' wyników z '+offers.length+' w bazie';
+ filtered.sort(function(a,b){if(order==='title')return a.title.localeCompare(b.title,'pl');if(order==='price')return (price(a)||Infinity)-(price(b)||Infinity);if(order==='unit')return (unit(a)||Infinity)-(unit(b)||Infinity);if(order==='drop')return drop(b)-drop(a);if(order==='deal')return (a.relative_price_pct??Infinity)-(b.relative_price_pct??Infinity);return order==='oldest'?date(a)-date(b):date(b)-date(a)});
+ visible=filtered;el('count').textContent=filtered.length+' wyników z '+offers.length+' w bazie';
  el('resulttitle').textContent='Oferty ('+filtered.length+')';
  var root=el('results');root.replaceChildren();
  if(!filtered.length){root.appendChild(make('p','muted','Nie znaleziono ofert spełniających filtry. Spróbuj zmienić źródło lub frazę.'));return}
- filtered.forEach(function(o){var article=make('article','card offer');
- var row=make('div','chips');row.appendChild(make('span','chip',labelSource(o)));if(o.verified_at)row.appendChild(make('span','chip good','Sprawdzono '+o.verified_at));
+ filtered.forEach(function(o){var article=make('article','card offer'+(!seen[o.url]&&!o.archived?' unread':''));
+ var row=make('div','chips');row.appendChild(make('span','chip',o.source||labelSource(o)));if(!seen[o.url]&&!o.archived)row.appendChild(make('span','chip good','NOWE'));if(o.archived)row.appendChild(make('span','chip warn','Archiwalne / nieodnalezione'));if(drop(o)>0)row.appendChild(make('span','chip good','Obniżka '+Math.round(drop(o))+'%'));if(o.verified_at)row.appendChild(make('span','chip good','Sprawdzono '+o.verified_at));
  else row.appendChild(make('span','chip warn','Do weryfikacji'));article.appendChild(row);
- article.appendChild(make('h3','',o.title));article.appendChild(make('p','muted',o.description||'Opis u źródła'));
+ article.appendChild(make('h3','',o.title));if(price(o))article.appendChild(make('div','price',money(price(o))+(o.price_kind==='starting'?' · wywoławcza':'')));if(area(o)||o.location)article.appendChild(make('div','meta',[o.location,area(o)?area(o).toLocaleString('pl-PL')+' m²':null,unit(o)?money(unit(o))+'/m²':null].filter(Boolean).join(' · ')));if(Number.isFinite(o.relative_price_pct))article.appendChild(make('div','meta','Cena/m² '+Math.abs(Math.round(o.relative_price_pct))+'% '+(o.relative_price_pct<0?'poniżej':'powyżej')+' mediany ofert (n='+o.comparable_count+')'));if((o.price_history||[]).length>1){var details=make('details');details.appendChild(make('summary','','Historia cen'));o.price_history.slice().reverse().forEach(function(h){details.appendChild(make('div','meta',safeDate(h.at)+' · '+money(h.price_pln)))});article.appendChild(details)}article.appendChild(make('p','muted',o.description||'Opis u źródła'));
  article.appendChild(make('div','meta','Znaleziono: '+safeDate(o.discovered_at||o.verified_at)));
- var foot=make('div','foot');var a=make('a','','Otwórz ofertę ↗');a.href=o.url;a.target='_blank';a.rel='noopener noreferrer';foot.appendChild(a);
+ var foot=make('div','foot');var a=make('a','','Otwórz ofertę ↗');a.href=o.url;a.target='_blank';a.rel='noopener noreferrer';a.addEventListener('click',function(){seen[o.url]=true;persist();draw()});foot.appendChild(a);
  var b=make('button','heart',favorites[o.url]?'★':'☆');b.type='button';b.setAttribute('aria-label',favorites[o.url]?'Usuń z zapisanych':'Zapisz ofertę');
  b.onclick=function(){if(favorites[o.url])delete favorites[o.url];else favorites[o.url]=true;try{localStorage.setItem('radar-favorites-v1',JSON.stringify(favorites))}catch(e){}draw()};
- foot.appendChild(b);article.appendChild(foot);root.appendChild(article)})}
+ foot.appendChild(b);article.appendChild(foot);var actions=make('div','actions');var read=make('button','',seen[o.url]?'Oznacz jako nowe':'Oznacz jako przeczytane');read.onclick=function(){if(seen[o.url])delete seen[o.url];else seen[o.url]=true;persist();draw()};actions.appendChild(read);var hide=make('button','',hidden[o.url]?'Przywróć':'Ukryj');hide.onclick=function(){if(hidden[o.url])delete hidden[o.url];else hidden[o.url]=true;persist();draw()};actions.appendChild(hide);article.appendChild(actions);root.appendChild(article)})}
 function scanStatus(d){
  var last=Date.parse(d.updated_at||''),h=(Date.now()-last)/3600000;
  el('status').textContent=(d.warning?'⚠️ '+d.warning+' · ':'')+'Ostatni skan: '+safeDate(d.updated_at)+(d.status?' · '+d.status:'');
@@ -126,8 +140,9 @@ async function load(){
  el('reload').disabled=true;
  try{var r=await fetch('/api/offers?ts='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);
  var d=await r.json();if(!Array.isArray(d.offers))throw Error('Nieprawidłowe dane');
- offers=d.offers;scanStatus(d);draw()}catch(e){el('status').textContent='Błąd aktualizacji: '+e.message+' — spróbuj ponownie';if(offers.length)draw()}finally{el('reload').disabled=false}}
-['search','source','kind','order','saved'].forEach(function(id){el(id).addEventListener(id==='search'?'input':'change',draw)});
+ offers=d.offers;var selected=el('place').value;el('place').replaceChildren(new Option('Wszystkie / nieustalone',''));Array.from(new Set(offers.map(function(o){return o.location}).filter(Boolean))).sort(function(a,b){return a.localeCompare(b,'pl')}).forEach(function(p){el('place').add(new Option(p,p))});el('place').value=selected;scanStatus(d);draw()}catch(e){el('status').textContent='Błąd aktualizacji: '+e.message+' — spróbuj ponownie';if(offers.length)draw()}finally{el('reload').disabled=false}}
+el('markall').addEventListener('click',function(){visible.forEach(function(o){seen[o.url]=true});persist();draw()});
+['search','source','kind','order','saved','view','maxprice','minarea','place'].forEach(function(id){el(id).addEventListener(['search','maxprice','minarea'].includes(id)?'input':'change',draw)});
 el('reload').addEventListener('click',load);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)load()});
 load();setInterval(function(){if(!document.hidden)load()},60000);
