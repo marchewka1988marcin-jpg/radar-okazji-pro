@@ -117,5 +117,37 @@ class ScraperTest(unittest.TestCase):
         self.assertEqual(refresh.locality_data(data,now),data)
         get.assert_not_called()
 
+
+    def test_opportunity_score_explains_comparables(self):
+        o={"title":"Mieszkanie 50 m²","price_kind":"asking","price_pln":240000,"area_m2":50,"relative_price_pct":-20,"comparable_count":5}
+        refresh.rate_opportunities([o],datetime.now(timezone.utc))
+        self.assertEqual(o["opportunity"]["score"],75)
+        self.assertEqual(o["opportunity"]["basis"],"comparable")
+
+    def test_auction_score_is_not_market_discount(self):
+        o={"title":"Licytacja nieruchomości","description":"Cena wywoławcza 200 000 zł · oszacowanie 300 000 zł","price_kind":"starting","price_pln":200000}
+        refresh.rate_opportunities([o],datetime.now(timezone.utc))
+        self.assertEqual(o["opportunity"]["score"],92)
+        self.assertEqual(o["opportunity"]["basis"],"auction")
+        self.assertEqual(o["opportunity"]["reference_price_pln"],300000)
+
+    def test_no_score_without_comparison_and_risky_property(self):
+        a={"title":"Dom","price_kind":"asking","price_pln":200000}
+        b={"title":"Udział w mieszkaniu","price_kind":"asking","price_pln":200000,"area_m2":50,"relative_price_pct":-30,"comparable_count":8}
+        c={"title":"Dom","price_kind":"asking","price_pln":200000,"price_history":[{"price_pln":250000},{"price_pln":200000}]}
+        refresh.rate_opportunities([a,b,c],datetime.now(timezone.utc))
+        self.assertIsNone(a["opportunity"]["score"])
+        self.assertIsNone(b["opportunity"]["score"])
+        self.assertEqual(c["opportunity"]["basis"],"price_drop")
+        self.assertIsNone(c["opportunity"]["score"])
+
+    def test_primary_area_with_balcony_and_not_balcony_area(self):
+        a={"title":"Mieszkanie 50 m² z balkonem"}
+        b={"title":"Mieszkanie z balkonem 10 m²"}
+        refresh.enrich(a,datetime.now(timezone.utc))
+        refresh.enrich(b,datetime.now(timezone.utc))
+        self.assertEqual(a["area_m2"],50)
+        self.assertNotIn("area_m2",b)
+
 if __name__ == "__main__":
     unittest.main()
