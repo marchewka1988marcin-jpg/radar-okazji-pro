@@ -62,5 +62,34 @@ class ScraperTest(unittest.TestCase):
         self.assertTrue(refresh.LOCAL.search("działka w Częstochowie"))
         self.assertFalse(refresh.LOCAL.search("nieruchomość Wrocław"))
 
+
+    def test_enrichment_preserves_real_price_changes(self):
+        now=datetime.now(timezone.utc)
+        o={"title":"Mieszkanie 50 m²","description":"Sprzedaż · 300 000 zł · Częstochowa - dzisiaj","category":"mieszkania"}
+        refresh.enrich(o,now)
+        self.assertEqual(o["price_pln"],300000)
+        self.assertEqual(o["area_m2"],50)
+        self.assertEqual(o["location"],"Częstochowa")
+        refresh.enrich(o,now)
+        self.assertEqual(len(o["price_history"]),1)
+        o["description"]="Sprzedaż · 270 000 zł · Częstochowa - dzisiaj"
+        refresh.enrich(o,now)
+        self.assertEqual([x["price_pln"] for x in o["price_history"]],[300000,270000])
+
+    def test_no_price_from_unit_price_or_area_range(self):
+        o={"title":"Mieszkania 40–80 m²","description":"Sprzedaż · 8 000 zł/m² · Częstochowa"}
+        refresh.enrich(o,datetime.now(timezone.utc))
+        self.assertNotIn("price_pln",o)
+        self.assertNotIn("area_m2",o)
+
+    def test_comparables_require_five_similar_apartments(self):
+        group=[{"title":"Mieszkanie","category":"mieszkania","location":"Częstochowa","price_kind":"asking","price_pln":300000,"area_m2":50} for _ in range(6)]
+        group[0]["price_pln"]=240000
+        refresh.comparables(group)
+        self.assertEqual(group[0]["relative_price_pct"],-20)
+        self.assertEqual(group[0]["comparable_count"],5)
+        refresh.comparables(group[:5])
+        self.assertNotIn("relative_price_pct",group[0])
+
 if __name__ == "__main__":
     unittest.main()
