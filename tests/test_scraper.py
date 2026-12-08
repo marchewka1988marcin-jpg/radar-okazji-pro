@@ -113,7 +113,7 @@ class ScraperTest(unittest.TestCase):
     @patch("scripts.refresh.requests.get")
     def test_geodata_uses_fresh_cache(self,get):
         now=datetime.now(timezone.utc)
-        data={"schema":2,"updated_at":now.isoformat(),"places":{"Blachownia":{"lat":50.78,"lon":18.97,"distance_km":0}}}
+        data={"schema":3,"updated_at":now.isoformat(),"places":{"Blachownia":{"lat":50.78,"lon":18.97,"distance_km":0}},"national_matches":{"blachownia":[{"lat":50.78,"lon":18.97,"admin2":"2404"}]}}
         self.assertEqual(refresh.locality_data(data,now),data)
         get.assert_not_called()
 
