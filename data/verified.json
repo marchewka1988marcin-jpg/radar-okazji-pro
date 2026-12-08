@@ -11,12 +11,12 @@
       "verified_at": null,
       "discovered_at": "2026-12-06T18:02:24.737347+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 353000.0,
+      "price_pln": 353000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 353000.0
+          "price_pln": 353000
         }
       ],
       "location": "Lubliniec",
@@ -49,12 +49,12 @@
       "verified_at": null,
       "discovered_at": "2026-12-06T18:01:55.415770+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 95000.0,
+      "price_pln": 95000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 95000.0
+          "price_pln": 95000
         }
       ],
       "location": "Częstochowa",
@@ -88,17 +88,17 @@
       "verified_at": null,
       "discovered_at": "2026-12-05T12:10:29.071692+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 7400000.0,
+      "price_pln": 7400000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 7400000.0
+          "price_pln": 7400000
         }
       ],
       "location": "Częstochowa",
       "archived": false,
-      "area_m2": 14900.0,
+      "area_m2": 14900,
       "geo": {
         "lat": 50.79646,
         "lon": 19.12409,
@@ -127,12 +127,12 @@
       "verified_at": null,
       "discovered_at": "2026-12-04T18:17:21.233917+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 799000.0,
+      "price_pln": 799000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 799000.0
+          "price_pln": 799000
         }
       ],
       "location": "Częstochowa",
@@ -165,17 +165,17 @@
       "verified_at": null,
       "discovered_at": "2026-12-04T18:17:17.610158+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 120000.0,
+      "price_pln": 120000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 120000.0
+          "price_pln": 120000
         }
       ],
       "location": "Myszków",
       "archived": false,
-      "area_m2": 800.0,
+      "area_m2": 800,
       "geo": {
         "lat": 50.5752,
         "lon": 19.32461,
@@ -204,17 +204,17 @@
       "verified_at": null,
       "discovered_at": "2026-12-04T18:17:11.824861+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 229000.0,
+      "price_pln": 229000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 229000.0
+          "price_pln": 229000
         }
       ],
       "location": "Myszków",
       "archived": false,
-      "area_m2": 38.0,
+      "area_m2": 38,
       "geo": {
         "lat": 50.5752,
         "lon": 19.32461,
@@ -243,17 +243,17 @@
       "verified_at": null,
       "discovered_at": "2026-12-04T12:24:23.934491+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 599000.0,
+      "price_pln": 599000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 599000.0
+          "price_pln": 599000
         }
       ],
       "location": "Kłobuck",
       "archived": false,
-      "area_m2": 107.0,
+      "area_m2": 107,
       "geo": {
         "lat": 50.90081,
         "lon": 18.93674,
@@ -304,17 +304,17 @@
       "verified_at": null,
       "discovered_at": "2026-12-02T13:24:51.735143+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 239000.0,
+      "price_pln": 239000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 239000.0
+          "price_pln": 239000
         }
       ],
       "location": "Lubliniec",
       "archived": false,
-      "area_m2": 50.0,
+      "area_m2": 50,
       "geo": {
         "lat": 50.66897,
         "lon": 18.6844,
@@ -342,12 +342,12 @@
       "discovered_at": "2026-12-02T13:24:19.056335+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "source": "Pośrednik",
-      "price_pln": 270000.0,
+      "price_pln": 270000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 270000.0
+          "price_pln": 270000
         }
       ],
       "location": "Częstochowa",
@@ -382,12 +382,12 @@
       "verified_at": null,
       "discovered_at": "2026-12-01T13:26:23.417141+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 145000.0,
+      "price_pln": 145000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 145000.0
+          "price_pln": 145000
         }
       ],
       "location": "Lubliniec",
@@ -420,12 +420,12 @@
       "verified_at": null,
       "discovered_at": "2026-12-01T07:39:09.372478+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 2200.0,
+      "price_pln": 2200,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 2200.0
+          "price_pln": 2200
         }
       ],
       "location": "Lubliniec",
@@ -458,12 +458,12 @@
       "verified_at": null,
       "discovered_at": "2026-12-01T00:09:23.875216+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 930000.0,
+      "price_pln": 930000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 930000.0
+          "price_pln": 930000
         }
       ],
       "location": "Lubliniec",
@@ -496,17 +496,17 @@
       "verified_at": null,
       "discovered_at": "2026-11-30T18:20:12.745816+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 305000.0,
+      "price_pln": 305000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 305000.0
+          "price_pln": 305000
         }
       ],
       "location": "Myszków",
       "archived": false,
-      "area_m2": 38.0,
+      "area_m2": 38,
       "geo": {
         "lat": 50.5752,
         "lon": 19.32461,
@@ -535,12 +535,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-30T00:04:27.570347+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 280000.0,
+      "price_pln": 280000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 280000.0
+          "price_pln": 280000
         }
       ],
       "location": "Częstochowa",
@@ -573,12 +573,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-29T12:06:17.395166+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 185000.0,
+      "price_pln": 185000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 185000.0
+          "price_pln": 185000
         }
       ],
       "location": "Myszków",
@@ -611,12 +611,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-27T18:07:47.473093+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 83200.0,
+      "price_pln": 83200,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 83200.0
+          "price_pln": 83200
         }
       ],
       "location": "Częstochowa",
@@ -649,18 +649,18 @@
       "discovered_at": "2026-11-27T12:16:43.581179+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "source": "Pośrednik",
-      "price_pln": 245000.0,
+      "price_pln": 245000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 245000.0
+          "price_pln": 245000
         }
       ],
       "location": "Częstochowa",
       "category": "mieszkania",
       "archived": false,
-      "area_m2": 36.0,
+      "area_m2": 36,
       "geo": {
         "lat": 50.79646,
         "lon": 19.12409,
@@ -689,12 +689,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-27T00:13:43.974287+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 1850000.0,
+      "price_pln": 1850000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 1850000.0
+          "price_pln": 1850000
         }
       ],
       "location": "Myszków",
@@ -727,12 +727,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-27T00:13:41.973899+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 215000.0,
+      "price_pln": 215000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 215000.0
+          "price_pln": 215000
         }
       ],
       "location": "Myszków",
@@ -765,17 +765,17 @@
       "verified_at": null,
       "discovered_at": "2026-11-26T18:09:16.593403+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 527000.0,
+      "price_pln": 527000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 527000.0
+          "price_pln": 527000
         }
       ],
       "location": "Lubliniec",
       "archived": false,
-      "area_m2": 72.0,
+      "area_m2": 72,
       "geo": {
         "lat": 50.66897,
         "lon": 18.6844,
@@ -835,7 +835,7 @@
       "source": "Pośrednik",
       "location": "Częstochowa",
       "archived": false,
-      "area_m2": 23000.0,
+      "area_m2": 23000,
       "geo": {
         "lat": 50.79646,
         "lon": 19.12409,
@@ -863,12 +863,12 @@
       "discovered_at": "2026-11-25T00:02:18.574999+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "source": "Pośrednik",
-      "price_pln": 155000.0,
+      "price_pln": 155000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 155000.0
+          "price_pln": 155000
         }
       ],
       "location": "Częstochowa",
@@ -902,12 +902,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-24T00:06:16.814014+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 259000.0,
+      "price_pln": 259000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 259000.0
+          "price_pln": 259000
         }
       ],
       "location": "Częstochowa",
@@ -940,12 +940,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-23T12:17:45.098115+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 133000.0,
+      "price_pln": 133000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 133000.0
+          "price_pln": 133000
         }
       ],
       "location": "Lubliniec",
@@ -978,12 +978,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-23T12:17:45.097992+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 117000.0,
+      "price_pln": 117000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 117000.0
+          "price_pln": 117000
         }
       ],
       "location": "Lubliniec",
@@ -1016,12 +1016,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-23T12:17:45.097840+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 117000.0,
+      "price_pln": 117000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 117000.0
+          "price_pln": 117000
         }
       ],
       "location": "Lubliniec",
@@ -1054,12 +1054,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-22T17:57:56.842177+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 445000.0,
+      "price_pln": 445000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 445000.0
+          "price_pln": 445000
         }
       ],
       "location": "Częstochowa",
@@ -1092,12 +1092,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-20T18:14:47.070477+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 120000.0,
+      "price_pln": 120000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 120000.0
+          "price_pln": 120000
         }
       ],
       "location": "Częstochowa",
@@ -1130,12 +1130,12 @@
       "discovered_at": "2026-11-20T12:12:57.372970+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "source": "Pośrednik",
-      "price_pln": 410000.0,
+      "price_pln": 410000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 410000.0
+          "price_pln": 410000
         }
       ],
       "location": "Częstochowa",
@@ -1169,12 +1169,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:45.593968+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 1500000.0,
+      "price_pln": 1500000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 1500000.0
+          "price_pln": 1500000
         }
       ],
       "location": "Myszków",
@@ -1207,12 +1207,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:45.593234+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 625000.0,
+      "price_pln": 625000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 625000.0
+          "price_pln": 625000
         }
       ],
       "location": "Myszków",
@@ -1246,12 +1246,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.691694+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 4000000.0,
+      "price_pln": 4000000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 4000000.0
+          "price_pln": 4000000
         }
       ],
       "location": "Lubliniec",
@@ -1284,12 +1284,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.691526+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 150000.0,
+      "price_pln": 150000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 150000.0
+          "price_pln": 150000
         }
       ],
       "location": "Lubliniec",
@@ -1322,12 +1322,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.691348+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 185000.0,
+      "price_pln": 185000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 185000.0
+          "price_pln": 185000
         }
       ],
       "location": "Lubliniec",
@@ -1360,12 +1360,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.690448+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 118000.0,
+      "price_pln": 118000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 118000.0
+          "price_pln": 118000
         }
       ],
       "location": "Lubliniec",
@@ -1398,12 +1398,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.690284+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 117000.0,
+      "price_pln": 117000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 117000.0
+          "price_pln": 117000
         }
       ],
       "location": "Lubliniec",
@@ -1436,12 +1436,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.690112+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 118000.0,
+      "price_pln": 118000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 118000.0
+          "price_pln": 118000
         }
       ],
       "location": "Lubliniec",
@@ -1474,12 +1474,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.689934+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 118000.0,
+      "price_pln": 118000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 118000.0
+          "price_pln": 118000
         }
       ],
       "location": "Lubliniec",
@@ -1512,12 +1512,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:35.063194+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 350000.0,
+      "price_pln": 350000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 350000.0
+          "price_pln": 350000
         }
       ],
       "location": "Lubliniec",
@@ -1551,12 +1551,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:17.789510+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 298700.0,
+      "price_pln": 298700,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 298700.0
+          "price_pln": 298700
         }
       ],
       "location": "Częstochowa",
@@ -1589,12 +1589,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:12.125197+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 150000.0,
+      "price_pln": 150000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 150000.0
+          "price_pln": 150000
         }
       ],
       "location": "Częstochowa",
@@ -1627,12 +1627,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:12.125546+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 1200000.0,
+      "price_pln": 1200000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 1200000.0
+          "price_pln": 1200000
         }
       ],
       "location": "Częstochowa",
@@ -1665,12 +1665,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:12.125715+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 360000.0,
+      "price_pln": 360000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 360000.0
+          "price_pln": 360000
         }
       ],
       "location": "Częstochowa",
@@ -1703,12 +1703,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:12.126641+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 165000.0,
+      "price_pln": 165000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 165000.0
+          "price_pln": 165000
         }
       ],
       "archived": false,
@@ -1734,12 +1734,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:12.127524+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 116000.0,
+      "price_pln": 116000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 116000.0
+          "price_pln": 116000
         }
       ],
       "location": "Konopiska",
@@ -1772,12 +1772,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-20T12:13:05.353366+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 1390000.0,
+      "price_pln": 1390000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 1390000.0
+          "price_pln": 1390000
         }
       ],
       "location": "Konopiska",
@@ -1810,12 +1810,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-20T12:13:07.663250+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 890000.0,
+      "price_pln": 890000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 890000.0
+          "price_pln": 890000
         }
       ],
       "location": "Konopiska",
@@ -1848,12 +1848,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:47.765165+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 110000.0,
+      "price_pln": 110000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 110000.0
+          "price_pln": 110000
         }
       ],
       "location": "Myszków",
@@ -1886,17 +1886,17 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:47.764903+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 144000.0,
+      "price_pln": 144000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 144000.0
+          "price_pln": 144000
         }
       ],
       "location": "Myszków",
       "archived": false,
-      "area_m2": 1200.0,
+      "area_m2": 1200,
       "geo": {
         "lat": 50.5752,
         "lon": 19.32461,
@@ -1925,12 +1925,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-22T11:58:59.477603+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 220000.0,
+      "price_pln": 220000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 220000.0
+          "price_pln": 220000
         }
       ],
       "location": "Kłobuck",
@@ -1963,17 +1963,17 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:26.014515+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 1250000.0,
+      "price_pln": 1250000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 1250000.0
+          "price_pln": 1250000
         }
       ],
       "location": "Kłobuck",
       "archived": false,
-      "area_m2": 300000.0,
+      "area_m2": 300000,
       "geo": {
         "lat": 50.90081,
         "lon": 18.93674,
@@ -2002,12 +2002,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:26.014215+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 95000.0,
+      "price_pln": 95000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 95000.0
+          "price_pln": 95000
         }
       ],
       "location": "Kłobuck",
@@ -2040,12 +2040,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-23T12:16:56.989103+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 349000.0,
+      "price_pln": 349000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 349000.0
+          "price_pln": 349000
         }
       ],
       "location": "Częstochowa",
@@ -2078,12 +2078,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T23:58:10.479176+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 230000.0,
+      "price_pln": 230000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 230000.0
+          "price_pln": 230000
         }
       ],
       "location": "Kłobuck",
@@ -2116,17 +2116,17 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:23.338663+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 395000.0,
+      "price_pln": 395000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 395000.0
+          "price_pln": 395000
         }
       ],
       "location": "Kłobuck",
       "archived": false,
-      "area_m2": 95.0,
+      "area_m2": 95,
       "geo": {
         "lat": 50.90081,
         "lon": 18.93674,
@@ -2155,12 +2155,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-26T12:19:40.144738+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 389000.0,
+      "price_pln": 389000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 389000.0
+          "price_pln": 389000
         }
       ],
       "location": "Myszków",
@@ -2193,12 +2193,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-25T18:03:46.249977+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 285000.0,
+      "price_pln": 285000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 285000.0
+          "price_pln": 285000
         }
       ],
       "location": "Myszków",
@@ -2231,12 +2231,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-20T18:15:11.280875+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 240000.0,
+      "price_pln": 240000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 240000.0
+          "price_pln": 240000
         }
       ],
       "location": "Myszków",
@@ -2269,17 +2269,17 @@
       "verified_at": null,
       "discovered_at": "2026-11-19T18:10:11.713992+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 320000.0,
+      "price_pln": 320000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 320000.0
+          "price_pln": 320000
         }
       ],
       "location": "Myszków",
       "archived": false,
-      "area_m2": 49.0,
+      "area_m2": 49,
       "geo": {
         "lat": 50.5752,
         "lon": 19.32461,
@@ -2313,12 +2313,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-17T18:13:58.536226+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 369000.0,
+      "price_pln": 369000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 369000.0
+          "price_pln": 369000
         }
       ],
       "location": "Myszków",
@@ -2351,12 +2351,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:42.638173+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 405000.0,
+      "price_pln": 405000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 405000.0
+          "price_pln": 405000
         }
       ],
       "location": "Myszków",
@@ -2389,12 +2389,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:42.638003+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 220000.0,
+      "price_pln": 220000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 220000.0
+          "price_pln": 220000
         }
       ],
       "location": "Myszków",
@@ -2427,12 +2427,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:42.637154+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 365000.0,
+      "price_pln": 365000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 365000.0
+          "price_pln": 365000
         }
       ],
       "location": "Myszków",
@@ -2465,12 +2465,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:42.635782+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 299000.0,
+      "price_pln": 299000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 299000.0
+          "price_pln": 299000
         }
       ],
       "location": "Myszków",
@@ -2509,12 +2509,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:37.155120+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 759000.0,
+      "price_pln": 759000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 759000.0
+          "price_pln": 759000
         }
       ],
       "location": "Lubliniec",
@@ -2547,12 +2547,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:37.154483+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 350000.0,
+      "price_pln": 350000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 350000.0
+          "price_pln": 350000
         }
       ],
       "location": "Lubliniec",
@@ -2585,12 +2585,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.691181+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 500000.0,
+      "price_pln": 500000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 500000.0
+          "price_pln": 500000
         }
       ],
       "location": "Lubliniec",
@@ -2623,12 +2623,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:17.788467+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 285000.0,
+      "price_pln": 285000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 285000.0
+          "price_pln": 285000
         }
       ],
       "location": "Częstochowa",
@@ -2661,12 +2661,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-23T18:14:16.789716+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 395000.0,
+      "price_pln": 395000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 395000.0
+          "price_pln": 395000
         }
       ],
       "location": "Lubliniec",
@@ -2699,12 +2699,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-22T11:59:24.718519+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 405000.0,
+      "price_pln": 405000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 405000.0
+          "price_pln": 405000
         }
       ],
       "location": "Lubliniec",
@@ -2737,12 +2737,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-20T12:13:29.117092+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 325000.0,
+      "price_pln": 325000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 325000.0
+          "price_pln": 325000
         }
       ],
       "location": "Lubliniec",
@@ -2775,12 +2775,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:35.064174+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 159000.0,
+      "price_pln": 159000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 159000.0
+          "price_pln": 159000
         }
       ],
       "location": "Lubliniec",
@@ -2813,12 +2813,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:42.635977+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 330000.0,
+      "price_pln": 330000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 330000.0
+          "price_pln": 330000
         }
       ],
       "location": "Myszków",
@@ -2852,12 +2852,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-29T18:03:06.043882+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 32000.0,
+      "price_pln": 32000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 32000.0
+          "price_pln": 32000
         }
       ],
       "location": "Lubliniec",
@@ -2891,17 +2891,17 @@
       "verified_at": null,
       "discovered_at": "2026-11-29T18:03:10.795873+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 680000.0,
+      "price_pln": 680000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 680000.0
+          "price_pln": 680000
         }
       ],
       "location": "Myszków",
       "archived": false,
-      "area_m2": 196.0,
+      "area_m2": 196,
       "geo": {
         "lat": 50.5752,
         "lon": 19.32461,
@@ -2998,7 +2998,7 @@
       "source": "Komornik",
       "category": "domy",
       "archived": false,
-      "area_m2": 25627.0,
+      "area_m2": 25627,
       "opportunity": {
         "score": null,
         "basis": "insufficient",
@@ -3021,12 +3021,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-21T12:00:18.469047+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 54000.0,
+      "price_pln": 54000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 54000.0
+          "price_pln": 54000
         }
       ],
       "location": "Blachownia",
@@ -3060,17 +3060,17 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.690991+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 1400000.0,
+      "price_pln": 1400000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 1400000.0
+          "price_pln": 1400000
         }
       ],
       "location": "Lubliniec",
       "archived": false,
-      "area_m2": 1167.0,
+      "area_m2": 1167,
       "geo": {
         "lat": 50.66897,
         "lon": 18.6844,
@@ -3099,12 +3099,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-17T18:13:28.342792+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 352000.0,
+      "price_pln": 352000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 352000.0
+          "price_pln": 352000
         }
       ],
       "location": "Częstochowa",
@@ -3137,12 +3137,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:14:53.154933+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 530000.0,
+      "price_pln": 530000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 530000.0
+          "price_pln": 530000
         }
       ],
       "location": "Częstochowa",
@@ -3181,17 +3181,17 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:17.790613+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 3500000.0,
+      "price_pln": 3500000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 3500000.0
+          "price_pln": 3500000
         }
       ],
       "location": "Częstochowa",
       "archived": false,
-      "area_m2": 4959.0,
+      "area_m2": 4959,
       "geo": {
         "lat": 50.79646,
         "lon": 19.12409,
@@ -3220,12 +3220,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:17.788902+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 175000.0,
+      "price_pln": 175000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 175000.0
+          "price_pln": 175000
         }
       ],
       "location": "Częstochowa",
@@ -3258,12 +3258,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:17.787840+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 4000000.0,
+      "price_pln": 4000000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 4000000.0
+          "price_pln": 4000000
         }
       ],
       "location": "Częstochowa",
@@ -3296,12 +3296,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-30T18:19:56.127792+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 470000.0,
+      "price_pln": 470000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 470000.0
+          "price_pln": 470000
         }
       ],
       "location": "Częstochowa",
@@ -3334,12 +3334,12 @@
       "verified_at": null,
       "discovered_at": "2026-12-03T19:15:30.278021+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 55000.0,
+      "price_pln": 55000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 55000.0
+          "price_pln": 55000
         }
       ],
       "location": "Częstochowa",
@@ -3372,12 +3372,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:35.063747+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 250000.0,
+      "price_pln": 250000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 250000.0
+          "price_pln": 250000
         }
       ],
       "location": "Lubliniec",
@@ -3432,12 +3432,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:47.766314+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 100000.0,
+      "price_pln": 100000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 100000.0
+          "price_pln": 100000
         }
       ],
       "location": "Myszków",
@@ -3470,12 +3470,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:42.636373+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 245000.0,
+      "price_pln": 245000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 245000.0
+          "price_pln": 245000
         }
       ],
       "location": "Myszków",
@@ -3507,18 +3507,18 @@
       "discovered_at": "2026-11-25T18:02:28.576171+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "source": "Pośrednik",
-      "price_pln": 65000.0,
+      "price_pln": 65000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 65000.0
+          "price_pln": 65000
         }
       ],
       "location": "Częstochowa",
       "category": "dzialki",
       "archived": false,
-      "area_m2": 15000.0,
+      "area_m2": 15000,
       "geo": {
         "lat": 50.79646,
         "lon": 19.12409,
@@ -3547,12 +3547,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-30T18:19:47.989221+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 1450000.0,
+      "price_pln": 1450000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 1450000.0
+          "price_pln": 1450000
         }
       ],
       "location": "Częstochowa",
@@ -3585,12 +3585,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:47.766710+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 120000.0,
+      "price_pln": 120000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 120000.0
+          "price_pln": 120000
         }
       ],
       "location": "Myszków",
@@ -3623,12 +3623,12 @@
       "verified_at": null,
       "discovered_at": "2026-12-02T13:24:38.576063+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 260000.0,
+      "price_pln": 260000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 260000.0
+          "price_pln": 260000
         }
       ],
       "location": "Kłobuck",
@@ -3661,12 +3661,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T23:58:08.210474+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 277300.0,
+      "price_pln": 277300,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 277300.0
+          "price_pln": 277300
         }
       ],
       "location": "Kłobuck",
@@ -3700,12 +3700,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:20.924817+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 330000.0,
+      "price_pln": 330000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 330000.0
+          "price_pln": 330000
         }
       ],
       "location": "Kłobuck",
@@ -3738,12 +3738,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-18T00:04:47.371551+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 380000.0,
+      "price_pln": 380000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 380000.0
+          "price_pln": 380000
         }
       ],
       "location": "Częstochowa",
@@ -3776,12 +3776,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-20T06:22:02.868121+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 50000.0,
+      "price_pln": 50000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 50000.0
+          "price_pln": 50000
         }
       ],
       "location": "Częstochowa",
@@ -3814,12 +3814,12 @@
       "verified_at": null,
       "discovered_at": "2026-12-07T00:00:40.946596+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 169000.0,
+      "price_pln": 169000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 169000.0
+          "price_pln": 169000
         }
       ],
       "location": "Wręczyca Wielka",
@@ -3852,12 +3852,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:14:53.153339+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 385000.0,
+      "price_pln": 385000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 385000.0
+          "price_pln": 385000
         }
       ],
       "location": "Częstochowa",
@@ -3896,12 +3896,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:47.766487+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 210000.0,
+      "price_pln": 210000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 210000.0
+          "price_pln": 210000
         }
       ],
       "location": "Myszków",
@@ -3934,17 +3934,17 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:42.637830+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 300000.0,
+      "price_pln": 300000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 300000.0
+          "price_pln": 300000
         }
       ],
       "location": "Myszków",
       "archived": false,
-      "area_m2": 54.0,
+      "area_m2": 54,
       "geo": {
         "lat": 50.5752,
         "lon": 19.32461,
@@ -3973,17 +3973,17 @@
       "verified_at": null,
       "discovered_at": "2026-11-27T00:13:08.184159+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 640000.0,
+      "price_pln": 640000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 640000.0
+          "price_pln": 640000
         }
       ],
       "location": "Częstochowa",
       "archived": false,
-      "area_m2": 75.0,
+      "area_m2": 75,
       "geo": {
         "lat": 50.79646,
         "lon": 19.12409,
@@ -4012,17 +4012,17 @@
       "verified_at": null,
       "discovered_at": "2026-11-25T12:21:32.800696+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 480000.0,
+      "price_pln": 480000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 480000.0
+          "price_pln": 480000
         }
       ],
       "location": "Częstochowa",
       "archived": false,
-      "area_m2": 45.0,
+      "area_m2": 45,
       "geo": {
         "lat": 50.79646,
         "lon": 19.12409,
@@ -4056,17 +4056,17 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:14:53.153173+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 504000.0,
+      "price_pln": 504000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 504000.0
+          "price_pln": 504000
         }
       ],
       "location": "Częstochowa",
       "archived": false,
-      "area_m2": 56.0,
+      "area_m2": 56,
       "geo": {
         "lat": 50.79646,
         "lon": 19.12409,
@@ -4100,12 +4100,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-19T23:59:10.592888+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 459000.0,
+      "price_pln": 459000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 459000.0
+          "price_pln": 459000
         }
       ],
       "location": "Częstochowa",
@@ -4139,24 +4139,24 @@
       "verified_at": null,
       "discovered_at": "2026-11-22T23:57:49.704807+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 640000.0,
+      "price_pln": 640000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 640000.0
+          "price_pln": 640000
         }
       ],
       "location": "Częstochowa",
       "archived": false,
-      "area_m2": 54.0,
+      "area_m2": 54,
       "geo": {
         "lat": 50.79646,
         "lon": 19.12409,
         "distance_km": 11.4,
         "precision": "locality"
       },
-      "relative_price_pct": 47.0,
+      "relative_price_pct": 47,
       "comparable_count": 6,
       "comparable_basis": "mieszkania",
       "opportunity": {
@@ -4183,12 +4183,12 @@
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:25.320801+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 115430.0,
+      "price_pln": 115430,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 115430.0
+          "price_pln": 115430
         }
       ],
       "location": "Lubliniec",
@@ -5769,12 +5769,12 @@
       "verified_at": null,
       "discovered_at": "2026-12-04T01:27:58.449925+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 218000.0,
+      "price_pln": 218000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 218000.0
+          "price_pln": 218000
         }
       ],
       "location": "Częstochowa",
@@ -5807,12 +5807,12 @@
       "verified_at": null,
       "discovered_at": "2026-12-02T13:24:31.815123+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 190000.0,
+      "price_pln": 190000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 190000.0
+          "price_pln": 190000
         }
       ],
       "location": "Częstochowa",
@@ -5845,12 +5845,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:13.859107+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 430000.0,
+      "price_pln": 430000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 430000.0
+          "price_pln": 430000
         }
       ],
       "location": "Częstochowa",
@@ -5883,12 +5883,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-20T18:14:43.342168+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 183900.0,
+      "price_pln": 183900,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 183900.0
+          "price_pln": 183900
         }
       ],
       "location": "Częstochowa",
@@ -5923,12 +5923,12 @@
       "verified_at": null,
       "discovered_at": "2026-12-06T12:05:55.221499+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 300000.0,
+      "price_pln": 300000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 300000.0
+          "price_pln": 300000
         }
       ],
       "location": "Częstochowa",
@@ -5961,12 +5961,12 @@
       "verified_at": null,
       "discovered_at": "2026-12-03T13:31:35.143728+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 291954.0,
+      "price_pln": 291954,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 291954.0
+          "price_pln": 291954
         }
       ],
       "location": "Częstochowa",
@@ -5999,12 +5999,12 @@
       "verified_at": null,
       "discovered_at": "2026-12-01T19:08:25.523242+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 219900.0,
+      "price_pln": 219900,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 219900.0
+          "price_pln": 219900
         }
       ],
       "location": "Częstochowa",
@@ -6039,17 +6039,17 @@
       "verified_at": null,
       "discovered_at": "2026-12-06T12:05:55.218780+00:00",
       "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
-      "price_pln": 586845.0,
+      "price_pln": 586845,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 586845.0
+          "price_pln": 586845
         }
       ],
       "location": "Częstochowa",
       "archived": false,
-      "area_m2": 72.0,
+      "area_m2": 72,
       "geo": {
         "lat": 50.79646,
         "lon": 19.12409,
@@ -6684,7 +6684,7 @@
       "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
       "category": "dzialki",
       "archived": false,
-      "area_m2": 5400000.0,
+      "area_m2": 5400000,
       "geo": {
         "lat": 50.84589,
         "lon": 18.92086,
@@ -6881,7 +6881,8 @@
           "Sprawdź etap inwestycji i zakres ceny",
           "Potwierdź aktualność, stan prawny i techniczny u źródła."
         ]
-      }
+      },
+      "source": "Otodom"
     },
     {
       "title": "Jasne mieszkanie z dużym salonem na ostatnim piętrze – Park Małopolska",
@@ -6904,7 +6905,8 @@
           "Sprawdź etap inwestycji i zakres ceny",
           "Potwierdź aktualność, stan prawny i techniczny u źródła."
         ]
-      }
+      },
+      "source": "Otodom"
     },
     {
       "title": "4 pokoje | Ogród 87,86 m² | Garderoba | Parkitka | Bez prowizji",
@@ -6973,7 +6975,8 @@
           "Sprawdź etap inwestycji i zakres ceny",
           "Potwierdź aktualność, stan prawny i techniczny u źródła."
         ]
-      }
+      },
+      "source": "Otodom"
     },
     {
       "title": "Parkitka mieszkanie balkon garaż parking widok",
@@ -6996,7 +6999,8 @@
           "Sprawdź etap inwestycji i zakres ceny",
           "Potwierdź aktualność, stan prawny i techniczny u źródła."
         ]
-      }
+      },
+      "source": "Otodom"
     },
     {
       "title": "Mieszkanie balkon garaż widokowe",
@@ -7019,7 +7023,8 @@
           "Sprawdź etap inwestycji i zakres ceny",
           "Potwierdź aktualność, stan prawny i techniczny u źródła."
         ]
-      }
+      },
+      "source": "Otodom"
     },
     {
       "title": "Mieszkanie centrum Myszkowa przy 11 Listopada",
@@ -7031,12 +7036,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:42.637494+00:00",
       "last_seen_at": "2026-12-07T18:18:09.930648+00:00",
-      "price_pln": 215000.0,
+      "price_pln": 215000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 215000.0
+          "price_pln": 215000
         }
       ],
       "location": "Myszków",
@@ -7069,17 +7074,17 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:42.637325+00:00",
       "last_seen_at": "2026-12-07T18:18:09.930648+00:00",
-      "price_pln": 220000.0,
+      "price_pln": 220000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 220000.0
+          "price_pln": 220000
         }
       ],
       "location": "Myszków",
       "archived": false,
-      "area_m2": 38.0,
+      "area_m2": 38,
       "geo": {
         "lat": 50.5752,
         "lon": 19.32461,
@@ -7108,12 +7113,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:20.925193+00:00",
       "last_seen_at": "2026-12-07T18:18:09.930648+00:00",
-      "price_pln": 285000.0,
+      "price_pln": 285000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 285000.0
+          "price_pln": 285000
         }
       ],
       "location": "Kłobuck",
@@ -7194,17 +7199,17 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-12-07T12:24:20.531618+00:00",
-      "price_pln": 229000.0,
+      "price_pln": 229000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 229000.0
+          "price_pln": 229000
         }
       ],
       "location": "Częstochowa",
       "archived": false,
-      "area_m2": 49.0,
+      "area_m2": 49,
       "geo": {
         "lat": 50.79646,
         "lon": 19.12409,
@@ -7237,7 +7242,7 @@
       "discovered_at": "2026-12-07T12:24:06.941747+00:00",
       "category": "mieszkania",
       "archived": false,
-      "area_m2": 43.0,
+      "area_m2": 43,
       "opportunity": {
         "score": null,
         "basis": "insufficient",
@@ -7249,7 +7254,8 @@
           "Sprawdź etap inwestycji i zakres ceny",
           "Potwierdź aktualność, stan prawny i techniczny u źródła."
         ]
-      }
+      },
+      "source": "Otodom"
     },
     {
       "title": "\"Krzemionkowe Tarasy\" Nowoczesny dom",
@@ -7309,12 +7315,12 @@
       "verified_at": null,
       "discovered_at": "2026-12-01T19:08:25.523804+00:00",
       "last_seen_at": "2026-12-07T12:23:59.147774+00:00",
-      "price_pln": 389000.0,
+      "price_pln": 389000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 389000.0
+          "price_pln": 389000
         }
       ],
       "location": "Częstochowa",
@@ -7347,12 +7353,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-29T18:02:30.737297+00:00",
       "last_seen_at": "2026-12-07T12:23:59.147774+00:00",
-      "price_pln": 319000.0,
+      "price_pln": 319000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 319000.0
+          "price_pln": 319000
         }
       ],
       "location": "Częstochowa",
@@ -7416,7 +7422,7 @@
       "source": "Otodom",
       "category": "mieszkania",
       "archived": false,
-      "area_m2": 54.0,
+      "area_m2": 54,
       "opportunity": {
         "score": null,
         "basis": "insufficient",
@@ -7463,12 +7469,12 @@
       "verified_at": null,
       "discovered_at": "2026-12-04T12:24:15.334993+00:00",
       "last_seen_at": "2026-12-07T06:39:09.205978+00:00",
-      "price_pln": 189000.0,
+      "price_pln": 189000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 189000.0
+          "price_pln": 189000
         }
       ],
       "location": "Częstochowa",
@@ -7502,7 +7508,7 @@
       "source": "Otodom",
       "location": "Częstochowa",
       "archived": false,
-      "area_m2": 80.0,
+      "area_m2": 80,
       "geo": {
         "lat": 50.79646,
         "lon": 19.12409,
@@ -7649,12 +7655,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:13.860878+00:00",
       "last_seen_at": "2026-12-06T06:14:14.664574+00:00",
-      "price_pln": 460000.0,
+      "price_pln": 460000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 460000.0
+          "price_pln": 460000
         }
       ],
       "location": "Częstochowa",
@@ -7694,7 +7700,7 @@
       "source": "Otodom",
       "location": "Częstochowa",
       "archived": false,
-      "area_m2": 80.0,
+      "area_m2": 80,
       "geo": {
         "lat": 50.79646,
         "lon": 19.12409,
@@ -7724,7 +7730,7 @@
       "last_seen_at": "2026-12-06T06:14:14.664574+00:00",
       "source": "Otodom",
       "archived": false,
-      "area_m2": 70.0,
+      "area_m2": 70,
       "opportunity": {
         "score": null,
         "basis": "insufficient",
@@ -7771,17 +7777,17 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-12-05T18:02:23.244230+00:00",
-      "price_pln": 349000.0,
+      "price_pln": 349000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 349000.0
+          "price_pln": 349000
         }
       ],
       "location": "Lubliniec",
       "archived": false,
-      "area_m2": 52.0,
+      "area_m2": 52,
       "geo": {
         "lat": 50.66897,
         "lon": 18.6844,
@@ -7810,12 +7816,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:14:53.153734+00:00",
       "last_seen_at": "2026-12-05T12:09:53.484697+00:00",
-      "price_pln": 549000.0,
+      "price_pln": 549000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 549000.0
+          "price_pln": 549000
         }
       ],
       "location": "Częstochowa",
@@ -7848,12 +7854,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-22T11:58:26.519831+00:00",
       "last_seen_at": "2026-12-05T12:09:53.484697+00:00",
-      "price_pln": 209000.0,
+      "price_pln": 209000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 209000.0
+          "price_pln": 209000
         }
       ],
       "location": "Częstochowa",
@@ -7885,12 +7891,12 @@
       "discovered_at": "2026-11-07T22:04:01.952137+00:00",
       "last_seen_at": "2026-12-05T06:17:06.056026+00:00",
       "source": "Pośrednik",
-      "price_pln": 295000.0,
+      "price_pln": 295000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 295000.0
+          "price_pln": 295000
         }
       ],
       "location": "Częstochowa",
@@ -7925,12 +7931,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:47.765518+00:00",
       "last_seen_at": "2026-12-05T06:17:06.056026+00:00",
-      "price_pln": 170000.0,
+      "price_pln": 170000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 170000.0
+          "price_pln": 170000
         }
       ],
       "location": "Myszków",
@@ -7963,12 +7969,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:17.789346+00:00",
       "last_seen_at": "2026-12-05T06:17:06.056026+00:00",
-      "price_pln": 140000.0,
+      "price_pln": 140000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 140000.0
+          "price_pln": 140000
         }
       ],
       "location": "Częstochowa",
@@ -8001,12 +8007,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:13.858087+00:00",
       "last_seen_at": "2026-12-05T06:17:06.056026+00:00",
-      "price_pln": 389000.0,
+      "price_pln": 389000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 389000.0
+          "price_pln": 389000
         }
       ],
       "location": "Częstochowa",
@@ -8039,12 +8045,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-27T12:16:54.518649+00:00",
       "last_seen_at": "2026-12-05T06:17:06.056026+00:00",
-      "price_pln": 449000.0,
+      "price_pln": 449000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 449000.0
+          "price_pln": 449000
         }
       ],
       "location": "Częstochowa",
@@ -8077,12 +8083,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:45.594367+00:00",
       "last_seen_at": "2026-12-05T00:12:37.431751+00:00",
-      "price_pln": 429000.0,
+      "price_pln": 429000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 429000.0
+          "price_pln": 429000
         }
       ],
       "location": "Myszków",
@@ -8115,12 +8121,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-08T06:52:46.079528+00:00",
       "last_seen_at": "2026-12-05T00:12:37.431751+00:00",
-      "price_pln": 169800.0,
+      "price_pln": 169800,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 169800.0
+          "price_pln": 169800
         }
       ],
       "location": "Konopiska",
@@ -8153,12 +8159,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-18T18:08:19.612122+00:00",
       "last_seen_at": "2026-12-04T18:16:19.267339+00:00",
-      "price_pln": 650000.0,
+      "price_pln": 650000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 650000.0
+          "price_pln": 650000
         }
       ],
       "location": "Blachownia",
@@ -8191,12 +8197,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:14:53.153900+00:00",
       "last_seen_at": "2026-12-04T18:16:19.267339+00:00",
-      "price_pln": 768000.0,
+      "price_pln": 768000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 768000.0
+          "price_pln": 768000
         }
       ],
       "location": "Częstochowa",
@@ -8229,7 +8235,7 @@
       "source": "Otodom",
       "category": "mieszkania",
       "archived": false,
-      "area_m2": 74.0,
+      "area_m2": 74,
       "opportunity": {
         "score": null,
         "basis": "insufficient",
@@ -8252,7 +8258,7 @@
       "source": "Otodom",
       "category": "mieszkania",
       "archived": false,
-      "area_m2": 65.0,
+      "area_m2": 65,
       "opportunity": {
         "score": null,
         "basis": "insufficient",
@@ -8275,7 +8281,7 @@
       "source": "Otodom",
       "category": "mieszkania",
       "archived": false,
-      "area_m2": 60.0,
+      "area_m2": 60,
       "opportunity": {
         "score": null,
         "basis": "insufficient",
@@ -8346,17 +8352,17 @@
       "verified_at": null,
       "discovered_at": "2026-11-26T18:09:16.592919+00:00",
       "last_seen_at": "2026-12-04T12:23:57.771718+00:00",
-      "price_pln": 587000.0,
+      "price_pln": 587000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 587000.0
+          "price_pln": 587000
         }
       ],
       "location": "Lubliniec",
       "archived": false,
-      "area_m2": 121.0,
+      "area_m2": 121,
       "geo": {
         "lat": 50.66897,
         "lon": 18.6844,
@@ -8385,12 +8391,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:20.925362+00:00",
       "last_seen_at": "2026-12-04T12:23:57.771718+00:00",
-      "price_pln": 240000.0,
+      "price_pln": 240000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 240000.0
+          "price_pln": 240000
         }
       ],
       "location": "Kłobuck",
@@ -8424,7 +8430,7 @@
       "source": "Otodom",
       "category": "mieszkania",
       "archived": false,
-      "area_m2": 38.0,
+      "area_m2": 38,
       "opportunity": {
         "score": null,
         "basis": "insufficient",
@@ -8580,17 +8586,17 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:17.789969+00:00",
       "last_seen_at": "2026-12-04T06:21:37.197303+00:00",
-      "price_pln": 140000.0,
+      "price_pln": 140000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 140000.0
+          "price_pln": 140000
         }
       ],
       "location": "Częstochowa",
       "archived": false,
-      "area_m2": 710.0,
+      "area_m2": 710,
       "geo": {
         "lat": 50.79646,
         "lon": 19.12409,
@@ -8666,12 +8672,12 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-12-03T13:31:58.035731+00:00",
-      "price_pln": 275000.0,
+      "price_pln": 275000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 275000.0
+          "price_pln": 275000
         }
       ],
       "location": "Lubliniec",
@@ -8726,12 +8732,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:47.765344+00:00",
       "last_seen_at": "2026-12-03T13:31:15.306115+00:00",
-      "price_pln": 125000.0,
+      "price_pln": 125000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 125000.0
+          "price_pln": 125000
         }
       ],
       "location": "Myszków",
@@ -8809,12 +8815,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.690612+00:00",
       "last_seen_at": "2026-12-03T07:40:59.314044+00:00",
-      "price_pln": 148000.0,
+      "price_pln": 148000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 148000.0
+          "price_pln": 148000
         }
       ],
       "location": "Lubliniec",
@@ -8847,12 +8853,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.689763+00:00",
       "last_seen_at": "2026-12-03T07:40:59.314044+00:00",
-      "price_pln": 135000.0,
+      "price_pln": 135000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 135000.0
+          "price_pln": 135000
         }
       ],
       "location": "Lubliniec",
@@ -8885,12 +8891,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.689594+00:00",
       "last_seen_at": "2026-12-03T07:40:59.314044+00:00",
-      "price_pln": 135000.0,
+      "price_pln": 135000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 135000.0
+          "price_pln": 135000
         }
       ],
       "location": "Lubliniec",
@@ -8923,12 +8929,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.689400+00:00",
       "last_seen_at": "2026-12-03T07:40:59.314044+00:00",
-      "price_pln": 169000.0,
+      "price_pln": 169000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 169000.0
+          "price_pln": 169000
         }
       ],
       "location": "Lubliniec",
@@ -8961,12 +8967,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:35.062129+00:00",
       "last_seen_at": "2026-12-03T07:40:59.314044+00:00",
-      "price_pln": 275000.0,
+      "price_pln": 275000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 275000.0
+          "price_pln": 275000
         }
       ],
       "location": "Lubliniec",
@@ -8999,12 +9005,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:30.733759+00:00",
       "last_seen_at": "2026-12-03T07:40:59.314044+00:00",
-      "price_pln": 440000.0,
+      "price_pln": 440000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 440000.0
+          "price_pln": 440000
         }
       ],
       "location": "Konopiska",
@@ -9037,12 +9043,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:35.062593+00:00",
       "last_seen_at": "2026-12-03T07:40:59.314044+00:00",
-      "price_pln": 250000.0,
+      "price_pln": 250000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 250000.0
+          "price_pln": 250000
         }
       ],
       "location": "Lubliniec",
@@ -9075,12 +9081,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-30T06:38:33.086256+00:00",
       "last_seen_at": "2026-12-02T13:24:11.335995+00:00",
-      "price_pln": 450000.0,
+      "price_pln": 450000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 450000.0
+          "price_pln": 450000
         }
       ],
       "location": "Częstochowa",
@@ -9114,12 +9120,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:14:53.152034+00:00",
       "last_seen_at": "2026-12-02T13:24:11.335995+00:00",
-      "price_pln": 198000.0,
+      "price_pln": 198000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 198000.0
+          "price_pln": 198000
         }
       ],
       "location": "Częstochowa",
@@ -9152,12 +9158,12 @@
       "verified_at": null,
       "discovered_at": "2026-12-01T19:08:25.523495+00:00",
       "last_seen_at": "2026-12-02T07:37:28.055450+00:00",
-      "price_pln": 167000.0,
+      "price_pln": 167000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 167000.0
+          "price_pln": 167000
         }
       ],
       "location": "Częstochowa",
@@ -9190,12 +9196,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:17.790871+00:00",
       "last_seen_at": "2026-12-02T07:37:28.055450+00:00",
-      "price_pln": 160000.0,
+      "price_pln": 160000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 160000.0
+          "price_pln": 160000
         }
       ],
       "location": "Częstochowa",
@@ -9229,7 +9235,7 @@
       "source": "Otodom",
       "location": "Częstochowa",
       "archived": false,
-      "area_m2": 77.0,
+      "area_m2": 77,
       "geo": {
         "lat": 50.79646,
         "lon": 19.12409,
@@ -9260,7 +9266,7 @@
       "source": "Otodom",
       "location": "Częstochowa",
       "archived": false,
-      "area_m2": 80.0,
+      "area_m2": 80,
       "geo": {
         "lat": 50.79646,
         "lon": 19.12409,
@@ -9291,7 +9297,7 @@
       "source": "Otodom",
       "category": "mieszkania",
       "archived": false,
-      "area_m2": 48.0,
+      "area_m2": 48,
       "opportunity": {
         "score": null,
         "basis": "insufficient",
@@ -9315,7 +9321,7 @@
       "source": "Otodom",
       "category": "mieszkania",
       "archived": false,
-      "area_m2": 74.0,
+      "area_m2": 74,
       "opportunity": {
         "score": null,
         "basis": "insufficient",
@@ -9362,12 +9368,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:13.858305+00:00",
       "last_seen_at": "2026-12-01T13:25:33.318800+00:00",
-      "price_pln": 249000.0,
+      "price_pln": 249000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 249000.0
+          "price_pln": 249000
         }
       ],
       "location": "Częstochowa",
@@ -9400,12 +9406,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:13.856544+00:00",
       "last_seen_at": "2026-12-01T13:25:33.318800+00:00",
-      "price_pln": 389000.0,
+      "price_pln": 389000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 389000.0
+          "price_pln": 389000
         }
       ],
       "location": "Częstochowa",
@@ -9437,12 +9443,12 @@
       "discovered_at": "2026-11-24T18:07:59.642345+00:00",
       "last_seen_at": "2026-12-01T07:38:21.488401+00:00",
       "source": "Pośrednik",
-      "price_pln": 51000.0,
+      "price_pln": 51000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 51000.0
+          "price_pln": 51000
         }
       ],
       "location": "Częstochowa",
@@ -9475,12 +9481,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-28T00:06:04.385976+00:00",
       "last_seen_at": "2026-11-30T18:19:26.401535+00:00",
-      "price_pln": 31800.0,
+      "price_pln": 31800,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 31800.0
+          "price_pln": 31800
         }
       ],
       "location": "Częstochowa",
@@ -9536,12 +9542,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:47.765690+00:00",
       "last_seen_at": "2026-11-30T12:26:00.169354+00:00",
-      "price_pln": 230000.0,
+      "price_pln": 230000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 230000.0
+          "price_pln": 230000
         }
       ],
       "location": "Myszków",
@@ -9574,12 +9580,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-20T18:14:47.068663+00:00",
       "last_seen_at": "2026-11-30T12:26:00.169354+00:00",
-      "price_pln": 34500.0,
+      "price_pln": 34500,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 34500.0
+          "price_pln": 34500
         }
       ],
       "location": "Częstochowa",
@@ -9613,17 +9619,17 @@
       "verified_at": null,
       "discovered_at": "2026-11-27T18:07:43.472084+00:00",
       "last_seen_at": "2026-11-30T12:26:00.169354+00:00",
-      "price_pln": 205000.0,
+      "price_pln": 205000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 205000.0
+          "price_pln": 205000
         }
       ],
       "location": "Częstochowa",
       "archived": false,
-      "area_m2": 236.0,
+      "area_m2": 236,
       "geo": {
         "lat": 50.79646,
         "lon": 19.12409,
@@ -9682,17 +9688,17 @@
       "verified_at": null,
       "discovered_at": "2026-11-27T18:08:39.023348+00:00",
       "last_seen_at": "2026-11-30T06:38:01.015730+00:00",
-      "price_pln": 4000000.0,
+      "price_pln": 4000000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 4000000.0
+          "price_pln": 4000000
         }
       ],
       "location": "Częstochowa",
       "archived": false,
-      "area_m2": 1279.0,
+      "area_m2": 1279,
       "geo": {
         "lat": 50.79646,
         "lon": 19.12409,
@@ -9721,12 +9727,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-25T18:02:50.839534+00:00",
       "last_seen_at": "2026-11-30T06:38:01.015730+00:00",
-      "price_pln": 388964.0,
+      "price_pln": 388964,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 388964.0
+          "price_pln": 388964
         }
       ],
       "location": "Częstochowa",
@@ -9765,17 +9771,17 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T23:58:05.879211+00:00",
       "last_seen_at": "2026-11-29T18:02:05.203799+00:00",
-      "price_pln": 290000.0,
+      "price_pln": 290000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 290000.0
+          "price_pln": 290000
         }
       ],
       "location": "Częstochowa",
       "archived": false,
-      "area_m2": 866.0,
+      "area_m2": 866,
       "geo": {
         "lat": 50.79646,
         "lon": 19.12409,
@@ -9852,17 +9858,17 @@
       "verified_at": null,
       "discovered_at": "2026-11-27T00:13:16.204848+00:00",
       "last_seen_at": "2026-11-28T23:59:24.783069+00:00",
-      "price_pln": 45000.0,
+      "price_pln": 45000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 45000.0
+          "price_pln": 45000
         }
       ],
       "location": "Częstochowa",
       "archived": false,
-      "area_m2": 54.0,
+      "area_m2": 54,
       "geo": {
         "lat": 50.79646,
         "lon": 19.12409,
@@ -9913,12 +9919,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-27T06:21:29.351325+00:00",
       "last_seen_at": "2026-11-28T12:04:14.933321+00:00",
-      "price_pln": 299000.0,
+      "price_pln": 299000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 299000.0
+          "price_pln": 299000
         }
       ],
       "location": "Częstochowa",
@@ -9952,7 +9958,7 @@
       "source": "Otodom",
       "category": "mieszkania",
       "archived": false,
-      "area_m2": 76.0,
+      "area_m2": 76,
       "opportunity": {
         "score": null,
         "basis": "insufficient",
@@ -9976,7 +9982,7 @@
       "source": "Otodom",
       "category": "mieszkania",
       "archived": false,
-      "area_m2": 43.0,
+      "area_m2": 43,
       "opportunity": {
         "score": null,
         "basis": "insufficient",
@@ -10047,12 +10053,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-23T18:14:39.395836+00:00",
       "last_seen_at": "2026-11-27T12:16:35.840508+00:00",
-      "price_pln": 395000.0,
+      "price_pln": 395000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 395000.0
+          "price_pln": 395000
         }
       ],
       "location": "Częstochowa",
@@ -10085,17 +10091,17 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:47.766083+00:00",
       "last_seen_at": "2026-11-27T12:16:35.840508+00:00",
-      "price_pln": 280000.0,
+      "price_pln": 280000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 280000.0
+          "price_pln": 280000
         }
       ],
       "location": "Myszków",
       "archived": false,
-      "area_m2": 4622.0,
+      "area_m2": 4622,
       "geo": {
         "lat": 50.5752,
         "lon": 19.32461,
@@ -10124,12 +10130,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-08T06:52:47.924015+00:00",
       "last_seen_at": "2026-11-27T06:21:08.193774+00:00",
-      "price_pln": 399000.0,
+      "price_pln": 399000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 399000.0
+          "price_pln": 399000
         }
       ],
       "location": "Myszków",
@@ -10163,7 +10169,7 @@
       "source": "Otodom",
       "category": "mieszkania",
       "archived": false,
-      "area_m2": 39.0,
+      "area_m2": 39,
       "opportunity": {
         "score": null,
         "basis": "insufficient",
@@ -10186,17 +10192,17 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-27T00:13:14.584257+00:00",
-      "price_pln": 260000.0,
+      "price_pln": 260000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 260000.0
+          "price_pln": 260000
         }
       ],
       "location": "Częstochowa",
       "archived": false,
-      "area_m2": 37.0,
+      "area_m2": 37,
       "geo": {
         "lat": 50.79646,
         "lon": 19.12409,
@@ -10225,12 +10231,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:26.014737+00:00",
       "last_seen_at": "2026-11-26T18:08:00.312297+00:00",
-      "price_pln": 165000.0,
+      "price_pln": 165000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 165000.0
+          "price_pln": 165000
         }
       ],
       "location": "Kłobuck",
@@ -10309,17 +10315,17 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:42.637664+00:00",
       "last_seen_at": "2026-11-26T12:18:57.201883+00:00",
-      "price_pln": 530000.0,
+      "price_pln": 530000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 530000.0
+          "price_pln": 530000
         }
       ],
       "location": "Myszków",
       "archived": false,
-      "area_m2": 92.0,
+      "area_m2": 92,
       "geo": {
         "lat": 50.5752,
         "lon": 19.32461,
@@ -10348,12 +10354,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:35.062765+00:00",
       "last_seen_at": "2026-11-26T12:18:57.201883+00:00",
-      "price_pln": 587000.0,
+      "price_pln": 587000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 587000.0
+          "price_pln": 587000
         }
       ],
       "location": "Lubliniec",
@@ -10386,12 +10392,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:45.592963+00:00",
       "last_seen_at": "2026-11-26T12:18:57.201883+00:00",
-      "price_pln": 640000.0,
+      "price_pln": 640000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 640000.0
+          "price_pln": 640000
         }
       ],
       "location": "Myszków",
@@ -10424,24 +10430,24 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:13.859327+00:00",
       "last_seen_at": "2026-11-26T12:18:57.201883+00:00",
-      "price_pln": 289000.0,
+      "price_pln": 289000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 289000.0
+          "price_pln": 289000
         }
       ],
       "location": "Częstochowa",
       "archived": false,
-      "area_m2": 52.0,
+      "area_m2": 52,
       "geo": {
         "lat": 50.79646,
         "lon": 19.12409,
         "distance_km": 11.4,
         "precision": "locality"
       },
-      "relative_price_pct": -35.0,
+      "relative_price_pct": -35,
       "comparable_count": 6,
       "comparable_basis": "mieszkania",
       "opportunity": {
@@ -10470,7 +10476,7 @@
       "location": "Częstochowa",
       "category": "dzialki",
       "archived": false,
-      "area_m2": 1932.0,
+      "area_m2": 1932,
       "geo": {
         "lat": 50.79646,
         "lon": 19.12409,
@@ -10499,12 +10505,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T23:57:56.910420+00:00",
       "last_seen_at": "2026-11-26T06:16:48.329379+00:00",
-      "price_pln": 550000.0,
+      "price_pln": 550000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 550000.0
+          "price_pln": 550000
         }
       ],
       "location": "Blachownia",
@@ -10537,12 +10543,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:14:53.154078+00:00",
       "last_seen_at": "2026-11-26T06:16:48.329379+00:00",
-      "price_pln": 195000.0,
+      "price_pln": 195000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 195000.0
+          "price_pln": 195000
         }
       ],
       "location": "Częstochowa",
@@ -10598,12 +10604,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:15.925360+00:00",
       "last_seen_at": "2026-11-26T00:04:32.663753+00:00",
-      "price_pln": 333600.0,
+      "price_pln": 333600,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 333600.0
+          "price_pln": 333600
         }
       ],
       "location": "Częstochowa",
@@ -10635,12 +10641,12 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-25T18:02:50.837073+00:00",
-      "price_pln": 410000.0,
+      "price_pln": 410000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 410000.0
+          "price_pln": 410000
         }
       ],
       "location": "Częstochowa",
@@ -10673,12 +10679,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:17.788737+00:00",
       "last_seen_at": "2026-11-25T18:02:23.176805+00:00",
-      "price_pln": 165000.0,
+      "price_pln": 165000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 165000.0
+          "price_pln": 165000
         }
       ],
       "location": "Częstochowa",
@@ -10711,12 +10717,12 @@
       "verified_at": null,
       "discovered_at": "2026-11-18T00:04:43.972072+00:00",
       "last_seen_at": "2026-11-25T18:02:23.176805+00:00",
-      "price_pln": 385000.0,
+      "price_pln": 385000,
       "price_kind": "asking",
       "price_history": [
         {
           "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 385000.0
+          "price_pln": 385000
         }
       ],
       "location": "Częstochowa",
@@ -10799,7 +10805,7 @@
           "Potwierdź aktualność, stan prawny i techniczny u źródła.",
           "Cena końcowa może wzrosnąć; sprawdź datę operatu, wadium i warunki licytacji."
         ],
-        "reference_price_pln": 589900.0
+        "reference_price_pln": 589900
       }
     },
     {
@@ -10842,7 +10848,7 @@
       "category": "dzialki",
       "deadline": "2026-12-17",
       "archived": false,
-      "area_m2": 6130.0,
+      "area_m2": 6130,
       "geo": {
         "lat": 50.90081,
         "lon": 18.93674,
@@ -10922,7 +10928,7 @@
       "geo": {
         "lat": 50.7144,
         "lon": 19.13346,
-        "distance_km": 14.0,
+        "distance_km": 14,
         "precision": "locality"
       }
     },
@@ -11060,7 +11066,7 @@
       "Poczesna": {
         "lat": 50.7144,
         "lon": 19.13346,
-        "distance_km": 14.0
+        "distance_km": 14
       },
       "Myszków": {
         "lat": 50.5752,
@@ -11080,7 +11086,7 @@
       "Koniecpol": {
         "lat": 50.77468,
         "lon": 19.68896,
-        "distance_km": 51.0
+        "distance_km": 51
       },
       "Lubliniec": {
         "lat": 50.66897,
