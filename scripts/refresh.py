@@ -10,6 +10,10 @@ from zipfile import ZipFile
 import unicodedata
 import requests
 from bs4 import BeautifulSoup
+try:
+ from scripts import document_analysis as docs
+except ModuleNotFoundError:
+ import document_analysis as docs
 
 OUT=Path("data/verified.json")
 PLACES=["Blachownia","Częstochowa","Kłobuck","Konopiska","Wręczyca Wielka","Poczesna","Myszków","Olsztyn śląskie","Kłomnice","Koniecpol","Herby","Lubliniec","Koziegłowy","Poraj","Mstów","Janów częstochowski","Przyrów","Rędziny","Kamienica Polska"]
@@ -201,6 +205,7 @@ def number(v):
 
 def enrich(o,now):
  title=o.get("title","");desc=o.get("description","")
+ for key in ("price_from_document","area_from_document","document_estimate","document_end_date"):o.pop(key,None)
  m=re.search(r'^Sprzedaż\s*·\s*('+NUM+r')\s*zł(?!\s*/)',desc,re.I)
  start=re.search(r'cena wywoławcza\s*[:–-]?\s*('+NUM+r')\s*zł(?!\s*/)',desc,re.I)
  p=number((start or m).group(1)) if start or m else None
@@ -224,6 +229,7 @@ def enrich(o,now):
   if re.search(r'mieszkan|apartament|kawalerka',t):o["category"]="mieszkania"
   elif re.search(r'\bdom\b|domu\b|bliźniak|szeregówk',t):o["category"]="domy"
   elif re.search(r'działk|grunt',t):o["category"]="dzialki"
+ docs.apply_fields(o,now)
  return o
 
 MONTHS={"stycznia":1,"lutego":2,"marca":3,"kwietnia":4,"maja":5,"czerwca":6,"lipca":7,"sierpnia":8,"września":9,"października":10,"listopada":11,"grudnia":12}
@@ -288,7 +294,7 @@ def rate_opportunities(offers,now):
    op["reasons"].append(f"Spadek ceny ofertowej o {drop:g}% względem poprzedniej obserwacji.")
   if o.get("price_kind")=="starting" and p:
    match=re.search(r'(?:suma oszacowania|oszacowanie|wartość oszacowania|wartość szacunkowa)\s*[:–-]?\s*('+NUM+r')\s*zł(?!\s*/)',t,re.I)
-   estimate=number(match.group(1)) if match else None
+   estimate=number(match.group(1)) if match else o.get("document_estimate")
    if estimate and estimate>=p:
     discount=round(100*(1-p/estimate),1)
     op.update({"score":round(min(100,max(0,50+discount*1.25))),"basis":"auction","confidence":"ograniczona","reference_price_pln":estimate})
@@ -682,6 +688,11 @@ def main():
   if age<180 or o.get("verified_at"):final.append(o)
  final.sort(key=lambda x:(not x.get("archived"),x.get("last_seen_at") or x.get("discovered_at") or x.get("verified_at") or ""),reverse=True)
  final=final[:2000]
+ document_health=docs.process_batch(final,now)
+ for o in final:
+  docs.apply_fields(o,now)
+  if o.get("document_end_date") and o["document_end_date"]<now.date().isoformat():o["archived"]=True
+  if o.get("document_end_date"):o["deadline"]=o["document_end_date"]
  for o in final:
   o.pop("geo",None)
   if o.get("location") in geo.get("places",{}):o["geo"]={**geo["places"][o["location"]],"precision":"locality"}
@@ -691,7 +702,7 @@ def main():
  comparables(final)
  rate_opportunities(final,now)
  data["geography"]=geo
- data.update({"updated_at":now.isoformat(),"offers":final,"status":f"Bezpośrednie źródła: komornik {source_counts['komornik_portal']}, kancelaria {source_counts['kancelaria_czestochowa']}, Pośrednik {source_counts['posrednik']}. Wyszukiwarki RSS z trafieniami: {worked}/{len(queries)}. Otodom: {source_counts['otodom']}, OLX: {source_counts['olx']}, BIP: {source_counts['bip_blachownia']}, Gratka: {source_counts['gratka']}. Nowych: {discovered}. Weryfikuj u źródła.","source_health":{"diagnostics":source_diagnostics,"queries":len(queries),"coverage":{"radius_km":50,"localities_in_radius":sum(g.get("distance_km",999)<=50 for g in geo.get("places",{}).values()),"named_priority":len(PRIORITY_PLACES),"olx_extra":extra_places,"otodom_counties":[c[1] for c in counties],"village_queries":village_names,"geography_schema":geo.get("schema")},"responding":worked,"new":discovered,"direct_sources":source_counts,"scan_completed_at":now.isoformat(),"source_errors":sorted(set(SOURCE_ERRORS))[:12]}})
+ data.update({"updated_at":now.isoformat(),"offers":final,"status":f"Bezpośrednie źródła: komornik {source_counts['komornik_portal']}, kancelaria {source_counts['kancelaria_czestochowa']}, Pośrednik {source_counts['posrednik']}. Wyszukiwarki RSS z trafieniami: {worked}/{len(queries)}. Otodom: {source_counts['otodom']}, OLX: {source_counts['olx']}, BIP: {source_counts['bip_blachownia']}, Gratka: {source_counts['gratka']}. Nowych: {discovered}. Weryfikuj u źródła.","source_health":{"diagnostics":source_diagnostics,"document_analysis":document_health,"queries":len(queries),"coverage":{"radius_km":50,"localities_in_radius":sum(g.get("distance_km",999)<=50 for g in geo.get("places",{}).values()),"named_priority":len(PRIORITY_PLACES),"olx_extra":extra_places,"otodom_counties":[c[1] for c in counties],"village_queries":village_names,"geography_schema":geo.get("schema")},"responding":worked,"new":discovered,"direct_sources":source_counts,"scan_completed_at":now.isoformat(),"source_errors":sorted(set(SOURCE_ERRORS))[:12]}})
  OUT.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  print(data["status"],"Total",len(final))
 if __name__=="__main__":main()

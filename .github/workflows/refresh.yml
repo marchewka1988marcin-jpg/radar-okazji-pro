@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'scripts/refresh.py'
+      - 'scripts/document_analysis.py'
+      - 'tests/test_document_analysis.py'
       - '.github/workflows/refresh.yml'
       - 'app.py'
       - 'static/index.html'
@@ -19,16 +21,18 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install requests==2.32.3 beautifulsoup4==4.12.3
+      - name: Install public PDF text reader and Polish OCR
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-pol tesseract-ocr-eng
       - name: Verify scraper and application code
         run: |
-          python -m py_compile app.py scripts/refresh.py
+          python -m py_compile app.py scripts/refresh.py scripts/document_analysis.py
           python -m unittest discover -s tests -v
           python - <<'PY'
           from pathlib import Path

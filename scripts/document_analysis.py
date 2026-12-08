@@ -1,0 +1,259 @@
+"""Bounded public listing and document analysis. No external AI API or full-text storage."""
+import re, json, time, tempfile, subprocess, shutil, urllib.parse
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+from collections import defaultdict
+import requests
+from bs4 import BeautifulSoup
+
+MAX_BYTES=8*1024*1024
+MAX_HTML=2*1024*1024
+MAX_PAGES=8
+HEAD={"User-Agent":"Mozilla/5.0 (compatible; RadarOkazji/4.0; public notices)"}
+OFFICIAL_HOSTS={"blachownia.bip.net.pl","bip.czestochowa.pl","lubliniec.bip.info.pl","gminaklobuck.pl","herby.bipgmina.pl","bip.kochanowice.pl","www.bip.wreczyca-wielka.akcessnet.net","bip.wreczyca-wielka.akcessnet.net","licytacje.komornik.pl","www.czestochowa-komornik.com.pl","gov.pl","www.gov.pl","krz.ms.gov.pl","amw.com.pl","www.amw.com.pl"}
+MARKET_HOSTS={"www.olx.pl","olx.pl","www.otodom.pl","otodom.pl","posrednik.pl","www.posrednik.pl","gratka.pl","www.gratka.pl"}
+AMOUNT=r'(?<![\d.,])(?:\d{1,3}(?:[ .\u00a0\u202f]\d{3})+|\d+)(?:[,.]\d{1,2})?(?![\d.,])'
+DATE=r'(?:\d{1,2}[./-]\d{1,2}[./-]20\d{2}|\d{1,2}\s+(?:stycznia|lutego|marca|kwietnia|maja|czerwca|lipca|sierpnia|września|października|listopada|grudnia)\s+20\d{2})'
+MONTHS=dict(zip("stycznia lutego marca kwietnia maja czerwca lipca sierpnia września października listopada grudnia".split(),range(1,13)))
+
+def amount(s):
+ s=re.sub(r'\s','',s)
+ if "," in s:s=s.replace(".","").replace(",",".")
+ elif re.fullmatch(r'\d{1,3}(?:\.\d{3})+',s):s=s.replace(".","")
+ try:
+  n=float(s)
+  return n if 0<n<1e11 else None
+ except ValueError:return None
+
+def date_value(s):
+ try:
+  if re.match(r'\d{1,2}[./-]',s):
+   d,m,y=map(int,re.split(r'[./-]',s))
+  else:
+   d,m,y=s.lower().split();d,y=int(d),int(y);m=MONTHS[m]
+  return datetime(y,m,d).date().isoformat()
+ except (ValueError,KeyError):return None
+
+def safe_url(url,host=None):
+ try:
+  p=urllib.parse.urlsplit(url)
+  return p.scheme=="https" and not p.username and not p.password and p.port in (None,443) and p.hostname in OFFICIAL_HOSTS|MARKET_HOSTS and (host is None or p.hostname==host)
+ except (ValueError,TypeError):return False
+
+def download(url,deadline,host=None):
+ # Only public, allowlisted HTTPS hosts; no auth, no bypass, no arbitrary redirects.
+ for _ in range(3):
+  if not safe_url(url,host) or time.monotonic()>deadline:raise ValueError("outside allowed source or time budget")
+  with requests.get(url,headers=HEAD,timeout=(4,8),stream=True,allow_redirects=False) as r:
+   if r.is_redirect:
+    url=urllib.parse.urljoin(url,r.headers.get("Location",""));continue
+   r.raise_for_status()
+   data=bytearray()
+   for chunk in r.iter_content(65536):
+    data.extend(chunk)
+    if len(data)>MAX_BYTES or time.monotonic()>deadline:raise ValueError("document size/time limit")
+   return bytes(data),url,r.headers.get("Content-Type","")
+ raise ValueError("redirect limit")
+
+def record(out,key,value,url,method,page=None):
+ if value is None or value=="":return
+ row={"value":value,"url":url,"method":method}
+ if page is not None:row["page"]=page
+ if not any(x["value"]==value and x["method"]==method for x in out[key]):out[key].append(row)
+
+def extract_text(text,url,method="html",page=None):
+ # Explicitly labelled fields only; no guessing from unlabeled table cells.
+ text=re.sub(r'\s+',' ',text.replace("\xad","")).strip()
+ out=defaultdict(list)
+ labels={
+  "starting_price":r'cena\s+wywoławcza|cena\s+wywołania',
+  "estimate":r'suma\s+oszacowania|wartość\s+oszacowania|wartość\s+szacunkowa|oszacowanie',
+  "deposit":r'wadium|rękojmia',
+  "asking_price":r'cena\s+ofertowa|cena\s+sprzedaży',
+ }
+ for key,label in labels.items():
+  for m in re.finditer(r'\b(?:'+label+r')\s*(?:wynosi|w\s+wysokości|ustalona\s+na\s+kwotę)?\s*[:–-]?\s*('+AMOUNT+r')\s*(?:zł(?:otych)?|PLN)\b(?!\s*/)',text,re.I):
+   # Do not treat quoted previous starting prices, rates, VAT, or sums of multiple lots as certain.
+   record(out,key,amount(m[1]),url,method,page)
+ for m in re.finditer(r'\b(?:powierzchnia\s+(?:użytkowa\s+(?:lokalu|mieszkania)|lokalu|mieszkania)|pow\.\s*użytkowa\s+(?:lokalu|mieszkania))\s*[:–-]?\s*('+AMOUNT+r')\s*(m²|m2)\b',text,re.I):
+  record(out,"unit_area_m2",amount(m[1]),url,method,page)
+ for m in re.finditer(r'\b(?:powierzchnia\s+(?:działki|gruntu|nieruchomości\s+gruntowej)|pow\.\s+działki)\s*[:–-]?\s*('+AMOUNT+r')\s*(m²|m2|ha)\b',text,re.I):
+  n=amount(m[1]);record(out,"land_area_m2",round(n*(10000 if m[2].lower()=="ha" else 1),2) if n else None,url,method,page)
+ for m in re.finditer(r'\b(?:działk(?:a|i|ę|ek|ami)|dz\.)\s*(?:ewidencyjn\w*\s*)?(?:nr|numer(?:y)?)\.?\s*[: ]?\s*(\d{1,7}(?:/\d{1,5})?(?:\s*(?:,|i|oraz)\s*\d{1,7}(?:/\d{1,5})?){0,12})',text,re.I):
+  for p in re.findall(r'\d+(?:/\d+)?',m[1]):record(out,"parcels",p,url,method,page)
+ for m in re.finditer(r'\b[A-Z]{2}\d[A-Z]/\d{8}/\d\b',text):record(out,"land_register",m[0],url,method,page)
+ for m in re.finditer(r'\b(?:obręb(?:ie|u)?(?:\s+ewidencyjn\w*)?)\s*[:–-]?\s*(\d{1,4}|[A-ZŁŚŻŹĆŃÓĘĄ][a-ząćęłńóśźż]+(?:\s+(?:I{1,3}|Pierwsza|Druga|[A-ZŁŚŻŹĆŃÓĘĄ][a-ząćęłńóśźż]+))?)',text):record(out,"district",m[1],url,method,page)
+ for key,pattern in {
+  "event_date":r'(?:termin\s+(?:licytacji|przetargu)|(?:licytacja|przetarg)\s+(?:odbędzie\s+się|rozpocznie\s+się)(?:\s+w\s+dniu)?|przetarg\s+w\s+dniu)\s*[:–-]?\s*',
+  "deposit_deadline":r'(?:termin\s+(?:wpłaty|wniesienia)\s+(?:wadium|rękojmi)|(?:wadium|rękojmię)\s+(?:należy\s+)?(?:wpłacić|wnieść)(?:\s+najpóźniej)?\s+do\s+dnia)\s*[:–-]?\s*',
+  "end_date":r'(?:termin\s+zakończenia\s+licytacji|zakończenie\s+licytacji|licytacja\s+zakończy\s+się(?:\s+w\s+dniu)?)\s*[:–-]?\s*'
+ }.items():
+  for m in re.finditer(pattern+"("+DATE+")",text,re.I):record(out,key,date_value(m[1]),url,method,page)
+ return out
+
+def merge(dst,src):
+ for k,rows in src.items():
+  for r in rows:record(dst,k,r["value"],r["url"],r["method"],r.get("page"))
+
+def analyze_pdf(data,url,deadline,ocr_budget):
+ fields=defaultdict(list);info={"url":url,"type":"PDF","status":"text","pages_read":0,"ocr_pages":0}
+ if not shutil.which("pdftotext"):
+  info["status"]="reader_unavailable";return fields,info
+ with tempfile.TemporaryDirectory() as td:
+  p=Path(td)/"input.pdf";p.write_bytes(data)
+  try:
+   # Per-page text, separated by form feeds. Never execute embedded PDF content.
+   r=subprocess.run(["pdftotext","-f","1","-l",str(MAX_PAGES),"-layout",str(p),"-"],capture_output=True,timeout=10,check=True)
+   pages=r.stdout.decode("utf-8","replace").split("\f")
+   if pages and not pages[-1].strip():pages.pop()
+   info["pages_read"]=len(pages)
+   if len(pages)==MAX_PAGES:info["limited"]=True
+   for i,txt in enumerate(pages,1):
+    if time.monotonic()>deadline:info["limited"]=True;break
+    if len(re.sub(r'\s','',txt))>=40:
+     merge(fields,extract_text(txt,url,"pdf_text",i));continue
+    # OCR only image-like pages where normal text extraction failed.
+    if ocr_budget[0]<=0 or not shutil.which("tesseract") or not shutil.which("pdftoppm"):
+     info["status"]="partial_scan";continue
+    ocr_budget[0]-=1
+    try:
+     image=Path(td)/"page"
+     subprocess.run(["pdftoppm","-f",str(i),"-l",str(i),"-scale-to","1800","-singlefile","-png",str(p),str(image)],capture_output=True,timeout=10,check=True)
+     z=subprocess.run(["tesseract",str(image)+".png","stdout","-l","pol+eng","--psm","6"],capture_output=True,timeout=15,check=True)
+     merge(fields,extract_text(z.stdout.decode("utf-8","replace"),url,"ocr",i))
+     info["ocr_pages"]+=1;info["status"]="ocr_review"
+    except (OSError,subprocess.SubprocessError):info["status"]="partial_scan"
+   if not pages:info["status"]="partial_scan"
+  except (OSError,subprocess.SubprocessError):info["status"]="unreadable"
+ return fields,info
+
+def structured_market(soup,url):
+ out=defaultdict(list)
+ # Only one identifiable real-estate item, not aggregate prices or development ranges.
+ items=[]
+ def visit(x):
+  if isinstance(x,list):
+   for y in x:visit(y)
+  elif isinstance(x,dict):
+   typ=x.get("@type","");typ=typ if isinstance(typ,list) else [typ]
+   if any(t in ("Apartment","House","SingleFamilyResidence","Residence","RealEstateListing","Product") for t in typ):
+    items.append(x)
+   for k in ("@graph","mainEntity","itemOffered"):
+    if k in x:visit(x[k])
+ for el in soup.select('script[type="application/ld+json"]'):
+  try:visit(json.loads(el.string or el.get_text()))
+  except (ValueError,TypeError):pass
+ if len(items)!=1:return out
+ item=items[0];offer=item.get("offers")
+ if isinstance(offer,dict) and offer.get("@type")!="AggregateOffer" and offer.get("priceCurrency")=="PLN":
+  try:
+   p=float(offer.get("price"))
+   if 1000<=p<1e10:record(out,"asking_price",p,url,"structured")
+  except (ValueError,TypeError):pass
+ size=item.get("floorSize")
+ if isinstance(size,dict) and size.get("unitCode") in ("MTK","m2","m²"):
+  try:
+   n=float(size.get("value"))
+   if 1<=n<10000:record(out,"unit_area_m2",n,url,"structured")
+  except (ValueError,TypeError):pass
+ return out
+
+def analyze_offer(o,deadline,ocr_budget):
+ url=o["url"];host=urllib.parse.urlsplit(url).hostname
+ official=host in OFFICIAL_HOSTS
+ now=datetime.now(timezone.utc).isoformat()
+ result={"version":1,"checked_at":now,"status":"unreadable","fields":{},"documents":[],"conflicts":[]}
+ all_fields=defaultdict(list)
+ try:
+  data,actual,ctype=download(url,deadline,host)
+  if data.startswith(b"%PDF"):
+   fields,doc=analyze_pdf(data,actual,deadline,ocr_budget);merge(all_fields,fields);result["documents"].append(doc)
+  else:
+   if len(data)>MAX_HTML:raise ValueError("HTML too large")
+   soup=BeautifulSoup(data,"html.parser")
+   if official:
+    # Collect same-host relevant downloadable links before stripping page chrome.
+    links=[]
+    for a in soup.select("a[href]"):
+     href=urllib.parse.urljoin(actual,a["href"]);label=a.get_text(" ",strip=True)
+     path=urllib.parse.urlsplit(href).path.lower()
+     if safe_url(href,host) and (path.endswith(".pdf") or re.search(r'\bpdf\b|ogłoszenie|obwieszczenie|warunki przetargu',label,re.I) and re.search(r'zalacznik|załącznik|attachment|download|/plik|/file|pobierz',path,re.I)):
+      if href not in links:links.append(href)
+    for el in soup.select("script,style,nav,header,footer,aside"):el.decompose()
+    article=soup.select_one("article,main,[role=main],#content,.content")
+    if article is not None:merge(all_fields,extract_text(article.get_text(" ",strip=True),actual))
+    else:merge(all_fields,extract_text(soup.get_text(" ",strip=True),actual))
+    for href in links[:3]:
+     if time.monotonic()>deadline:break
+     try:
+      pdf,final,_=download(href,deadline,host)
+      if not pdf.startswith(b"%PDF"):continue
+      fields,doc=analyze_pdf(pdf,final,deadline,ocr_budget)
+      merge(all_fields,fields);result["documents"].append(doc)
+     except (requests.RequestException,ValueError,OSError) as exc:result["documents"].append({"url":href,"type":"PDF","status":"unreadable"})
+    if len(links)>3:result["limited"]=True
+   else:
+    merge(all_fields,structured_market(soup,actual))
+    # Do not scrape generic prices from suggested ads or surrounding site content.
+  result["status"]="read" if all_fields else "no_fields"
+  if any(d.get("status")!="text" for d in result["documents"]):result["status"]="review"
+  if any(d.get("limited") for d in result["documents"]):result["limited"]=True
+  result["fields"]={k:v[:12] for k,v in all_fields.items()}
+  for k,rows in all_fields.items():
+   if k not in ("parcels","land_register","district") and len({r["value"] for r in rows})>1:result["conflicts"].append(k)
+  if result["conflicts"]:result["status"]="review"
+ except (requests.RequestException,ValueError,OSError,TypeError) as exc:
+  result["status"]="unavailable";result["error"]=type(exc).__name__
+ return result
+
+def trusted_value(analysis,key):
+ if not analysis or analysis.get("status") in ("unavailable","unreadable") or key in analysis.get("conflicts",[]):return None
+ rows=analysis.get("fields",{}).get(key,[])
+ vals={r["value"] for r in rows if r.get("method")!="ocr"}
+ return next(iter(vals)) if len(vals)==1 else None
+
+def apply_fields(o,now):
+ a=o.get("document_analysis") or {}
+ # A document may cover several lots, so never merge its price, area or dates
+ # into a single listing if the extracted values conflict or several lots appear.
+ if a.get("status") in ("unavailable","unreadable") or a.get("limited"):return
+ try:
+  if now-datetime.fromisoformat(a["checked_at"])>timedelta(days=7):return
+ except (KeyError,ValueError,TypeError):return
+ if len({r["value"] for r in a.get("fields",{}).get("parcels",[])})>1 or a.get("conflicts"):return
+ official=urllib.parse.urlsplit(o["url"]).hostname in OFFICIAL_HOSTS
+ price=trusted_value(a,"starting_price" if official else "asking_price")
+ if price and price>=1000 and not o.get("price_pln"):
+  o["price_pln"]=price;o["price_kind"]="starting" if official else "asking";o["price_from_document"]=True
+  # Only a single comparable price observation, no false change due to parsing.
+ area=trusted_value(a,"unit_area_m2" if o.get("category")=="mieszkania" else "land_area_m2" if o.get("category")=="dzialki" else "_none")
+ if area and not o.get("area_m2"):o["area_m2"]=area;o["area_from_document"]=True
+ estimate=trusted_value(a,"estimate")
+ if official and estimate:o["document_estimate"]=estimate
+ # Do not archive based on OCR or event start (e-auction can last several days).
+ if official:
+  end=trusted_value(a,"end_date")
+  if end:o["document_end_date"]=end
+
+def process_batch(offers,now,budget_seconds=100,limit=15):
+ deadline=time.monotonic()+budget_seconds;ocr=[3]
+ official=[];market=[]
+ for o in offers:
+  if not safe_url(o.get("url","")) or o.get("archived") or o.get("outside_radius"):continue
+  a=o.get("document_analysis") or {}
+  stamp=a.get("checked_at")
+  try:
+   age=now-datetime.fromisoformat(stamp)
+   if a.get("version")==1 and age<timedelta(days=1 if a.get("status") in ("unavailable","unreadable","no_fields","review") else 7):continue
+  except (TypeError,ValueError):pass
+  (official if urllib.parse.urlsplit(o["url"]).hostname in OFFICIAL_HOSTS else market).append(o)
+ def priority(o):return ((o.get("document_analysis") or {}).get("checked_at") or "",not bool(o.get("deadline")),o.get("discovered_at",""))
+ official.sort(key=priority);market.sort(key=priority)
+ # Reserve some capacity for commercial cards and prioritise public notices.
+ queue=official[:max(1,limit-4)]+market[:4]
+ done=0
+ for o in queue:
+  if time.monotonic()>deadline:break
+  o["document_analysis"]=analyze_offer(o,deadline,ocr)
+  done+=1
+ return {"processed":done,"ocr_pages":3-ocr[0],"pending":max(0,len(official)+len(market)-done)}
