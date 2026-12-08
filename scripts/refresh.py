@@ -13,10 +13,10 @@ from bs4 import BeautifulSoup
 
 OUT=Path("data/verified.json")
 PLACES=["Blachownia","Częstochowa","Kłobuck","Konopiska","Wręczyca Wielka","Poczesna","Myszków","Olsztyn śląskie","Kłomnice","Koniecpol","Herby","Lubliniec","Koziegłowy","Poraj","Mstów","Janów częstochowski","Przyrów","Rędziny","Kamienica Polska"]
-PRIORITY_PLACES=["Łojki","Brzózka","Wyrazów","Cisie","Gać","Druga Gać","Konradów","Kolonia Łojki","Stara Gorzelnia","Nowa Gorzelnia","Gorzelnia","Pietrzaki","Ostrowy","Ottonów","Trzepizury","Błaszczyki","Malice","Aleksandria","Aleksandria Pierwsza","Aleksandria Druga","Rększowice","Hutki","Kopalnia","Korzonek","Łaziec","Wąsosz","Wygoda","Walaszczyki","Herby","Kochanowice","Kochcice","Jawornica","Lubecko","Lisów","Olszyna","Kalina","Chwostek","Tanina","Hadra","Boronów","Cieszowa","Droniowice","Harbułtowice","Koszęcin","Sadów","Strzebiń","Borowe","Długi Kąt","Kalej","Szarlejka","Pierzchno","Truskolasy","Kuleje","Grodzisko","Golce","Biała","Kamyk","Libidza","Miedźno","Opatów","Panki","Przystajń","Krzepice","Lipie","Popów","Starcza","Wrzosowa","Huta Stara A","Huta Stara B","Brzeziny Nowe","Słowik","Korwinów","Nierada","Wanaty","Rudnik Wielki","Rędziny","Rudniki","Mykanów","Kruszyna","Żarki","Żarki-Letnisko","Olsztyn","Dobrodzień","Pawonków","Ciasna","Woźniki","Olesno","Gorzów Śląski","Pajęczno","Radomsko","Zawiercie","Kalety","Tworóg","Tarnowskie Góry"]
+PRIORITY_PLACES=["Łojki","Brzózka","Wyrazów","Cisie","Gać","Druga Gać","Konradów","Kolonia Łojki","Stara Gorzelnia","Nowa Gorzelnia","Gorzelnia","Pietrzaki","Ostrowy","Ottonów","Trzepizury","Błaszczyki","Malice","Aleksandria","Aleksandria Pierwsza","Aleksandria Druga","Rększowice","Hutki","Kopalnia","Korzonek","Łaziec","Wąsosz","Wygoda","Walaszczyki","Herby","Kochanowice","Kochcice","Jawornica","Lubecko","Lisów","Olszyna","Kalina","Chwostek","Mochala","Tanina","Hadra","Boronów","Cieszowa","Droniowice","Harbułtowice","Koszęcin","Sadów","Strzebiń","Borowe","Długi Kąt","Kalej","Szarlejka","Pierzchno","Truskolasy","Kuleje","Grodzisko","Golce","Biała","Kamyk","Libidza","Miedźno","Opatów","Panki","Przystajń","Krzepice","Lipie","Popów","Starcza","Wrzosowa","Huta Stara A","Huta Stara B","Brzeziny Nowe","Słowik","Korwinów","Nierada","Wanaty","Rudnik Wielki","Rędziny","Rudniki","Mykanów","Kruszyna","Żarki","Żarki-Letnisko","Olsztyn","Dobrodzień","Pawonków","Ciasna","Woźniki","Olesno","Gorzów Śląski","Pajęczno","Radomsko","Zawiercie","Kalety","Tworóg","Tarnowskie Góry"]
 PLACES=list(dict.fromkeys(PLACES+PRIORITY_PLACES))
 # Distinct source spellings, including cadastral and colloquial names.
-ALIASES={"Aleksandria I":"Aleksandria Pierwsza","Aleksandria 1":"Aleksandria Pierwsza","Aleksandria-Pierwsza":"Aleksandria Pierwsza","Aleksandria II":"Aleksandria Druga","Aleksandria 2":"Aleksandria Druga","Aleksandria-Druga":"Aleksandria Druga","Kol. Łojki":"Kolonia Łojki","Olsztyn śląskie":"Olsztyn","Janów częstochowski":"Janów","Łojkach":"Łojki","Wyrazowie":"Wyrazów","Cisiu":"Cisie","Herbach":"Herby","Kochanowicach":"Kochanowice","Rększowicach":"Rększowice","Hutkach":"Hutki","Aleksandrii":"Aleksandria","Blachowni":"Blachownia","Konopiskach":"Konopiska","Brzózce":"Brzózka","Gaci":"Gać","Częstochowie":"Częstochowa","Kłobucku":"Kłobuck","Lublińcu":"Lubliniec","Myszkowie":"Myszków","Wręczycy Wielkiej":"Wręczyca Wielka","Boronowie":"Boronów","Kochcicach":"Kochcice","Konradowie":"Konradów","Kopalni":"Kopalnia","Łaźcu":"Łaziec"}
+ALIASES={"Aleksandria I":"Aleksandria Pierwsza","Aleksandria 1":"Aleksandria Pierwsza","Aleksandria-Pierwsza":"Aleksandria Pierwsza","Aleksandria II":"Aleksandria Druga","Aleksandria 2":"Aleksandria Druga","Aleksandria-Druga":"Aleksandria Druga","Kol. Łojki":"Kolonia Łojki","Olsztyn śląskie":"Olsztyn","Janów częstochowski":"Janów","Łojkach":"Łojki","Wyrazowie":"Wyrazów","Cisiu":"Cisie","Herbach":"Herby","Kochanowicach":"Kochanowice","Rększowicach":"Rększowice","Hutkach":"Hutki","Aleksandrii":"Aleksandria","Blachowni":"Blachownia","Konopiskach":"Konopiska","Brzózce":"Brzózka","Gaci":"Gać","Częstochowie":"Częstochowa","Kłobucku":"Kłobuck","Lublińcu":"Lubliniec","Myszkowie":"Myszków","Wręczycy Wielkiej":"Wręczyca Wielka","Boronowie":"Boronów","Kochcicach":"Kochcice","Konradowie":"Konradów","Kopalni":"Kopalnia","Łaźcu":"Łaziec","Jawornicy":"Jawornica","Lisowie":"Lisów","Pietrzakach":"Pietrzaki","Olszynie":"Olszyna","Chwostku":"Chwostek","Kochcicach":"Kochcice","Mochali":"Mochala","Mochale":"Mochala"}
 QUERIES=[
  '"licytacja nieruchomości" "Częstochowa"',
  '"licytacja nieruchomości" "Kłobuck"',
@@ -130,6 +130,7 @@ def locality_matches(text,free=False):
   name=NAME_INDEX[m.group()]
   # Avoid dictionary words from generic descriptions: use proper-case or
   # explicit locality syntax in free text, never arbitrary URL substrings.
+  if free and m.group() in {"dom","dzialka","mieszkanie","lokal","centrum","las","pole","ogrod","nowa","stara","gora","dol","piaski"}:continue
   if free and not (text[m.start():m.end()][:1].isupper() or re.search(r'(?:miejscowo[śs][ćc]|obr[eę]b|wie[śs]|w|we|gm\.|gmina)\s*[:.]?\s*$',text[:m.start()],re.I)):continue
   if name not in matches:matches.append(name)
  return matches
@@ -259,6 +260,10 @@ def municipal_bip(url,place,path_pattern):
  except requests.RequestException as exc:SOURCE_ERRORS.append("BIP "+place+": "+str(exc)[:85])
 def bip_czestochowa():
  return municipal_bip("https://bip.czestochowa.pl/artykuly/71547/sprzedaz-nieruchomosci-i-lokali","Częstochowa",r'/artykul/')
+def bip_herby():
+ return municipal_bip("https://herby.bipgmina.pl/wiadomosci/311/sprzedaz","Herby",r"/wiadomosci/311/wiadomosc/\d+")
+def bip_kochanowice():
+ return municipal_bip("https://bip.kochanowice.pl/wiadomosci/3/lista/przetargi","Kochanowice",r"/wiadomosci/3/wiadomosc/\d+")
 def bip_lubliniec():
  return municipal_bip("https://lubliniec.bip.info.pl/index,idmp,93,r,r","Lubliniec",r'/dokument(?:[.,?]|/)')
 
@@ -634,8 +639,8 @@ def main():
  offers={o["url"]:o for o in original if o.get("url") and (o.get("verified_at") or o.get("discovered_at")) and not ("/hpr/pl/oferta/" in o["url"])}
  discovered=0; worked=0
  source_diagnostics={}
- source_counts={"komornik_portal":0,"komornik_regionalny":0,"kancelaria_czestochowa":0,"posrednik":0,"otodom":0,"olx":0,"bip_blachownia":0,"gratka":0,"bip_wreczyca":0,"bip_czestochowa":0,"bip_lubliniec":0,"bip_klobuck":0}
- for name,fn in [("komornik_portal",official_notices),("komornik_regionalny",regional_auctions),("kancelaria_czestochowa",bailiff_office),("posrednik",posrednik_listings),("otodom",lambda:otodom_listings(county_urls)),("olx",lambda:olx_listings(extra_places)),("bip_blachownia",bip_blachownia),("gratka",lambda:gratka_listings(extra_places[:3])),("bip_wreczyca",public_bip_wreczyca),("bip_czestochowa",bip_czestochowa),("bip_lubliniec",bip_lubliniec),("bip_klobuck",bip_klobuck)]:
+ source_counts={"komornik_portal":0,"komornik_regionalny":0,"kancelaria_czestochowa":0,"posrednik":0,"otodom":0,"olx":0,"bip_blachownia":0,"gratka":0,"bip_wreczyca":0,"bip_czestochowa":0,"bip_lubliniec":0,"bip_klobuck":0,"bip_herby":0,"bip_kochanowice":0}
+ for name,fn in [("komornik_portal",official_notices),("komornik_regionalny",regional_auctions),("kancelaria_czestochowa",bailiff_office),("posrednik",posrednik_listings),("otodom",lambda:otodom_listings(county_urls)),("olx",lambda:olx_listings(extra_places)),("bip_blachownia",bip_blachownia),("gratka",lambda:gratka_listings(extra_places[:3])),("bip_wreczyca",public_bip_wreczyca),("bip_czestochowa",bip_czestochowa),("bip_lubliniec",bip_lubliniec),("bip_klobuck",bip_klobuck),("bip_herby",bip_herby),("bip_kochanowice",bip_kochanowice)]:
   errors_before=len(SOURCE_ERRORS)
   try:hits=list(fn())
   except Exception as exc:
