@@ -113,7 +113,7 @@ class ScraperTest(unittest.TestCase):
     @patch("scripts.refresh.requests.get")
     def test_geodata_uses_fresh_cache(self,get):
         now=datetime.now(timezone.utc)
-        data={"updated_at":now.isoformat(),"places":{"Blachownia":{"lat":50.78,"lon":18.97,"distance_km":0}}}
+        data={"schema":2,"updated_at":now.isoformat(),"places":{"Blachownia":{"lat":50.78,"lon":18.97,"distance_km":0}}}
         self.assertEqual(refresh.locality_data(data,now),data)
         get.assert_not_called()
 
@@ -148,6 +148,34 @@ class ScraperTest(unittest.TestCase):
         refresh.enrich(b,datetime.now(timezone.utc))
         self.assertEqual(a["area_m2"],50)
         self.assertNotIn("area_m2",b)
+
+
+    def test_village_names_and_variants(self):
+        for name in ("Łojki","Brzózka","Wyrazów","Cisie","Gać","Rększowice","Hutki","Herby","Kochanowice"):
+            self.assertEqual(refresh.resolve_locality({"location_raw":name+" - dzisiaj"}),name)
+        self.assertEqual(refresh.resolve_locality({"title":"Działka Aleksandria II, gmina Konopiska"}),"Aleksandria Druga")
+        self.assertEqual(refresh.resolve_locality({"location_raw":"Aleksandria - dzisiaj","title":"Działka Aleksandria I"}),"Aleksandria Pierwsza")
+        self.assertEqual(refresh.resolve_locality({"location_raw":"Pogodna, Kochcice, Kochanowice, lubliniecki, śląskie"}),"Kochcice")
+        self.assertIsNone(refresh.resolve_locality({"location_raw":"Kędzierzyn-Koźle, Blachownia Śląska","title":"Działka Blachownia"}))
+        self.assertIsNone(refresh.resolve_locality({"location_raw":"Wrocław","title":"Działka Łojki"}))
+
+    def test_dynamic_village_index(self):
+        try:
+            refresh.configure_localities({"places":{"Nowa Testowa":{"distance_km":15}}})
+            self.assertEqual(refresh.resolve_locality({"location_raw":"Nowa Testowa - dzisiaj"}),"Nowa Testowa")
+            self.assertFalse(refresh.LOCAL.search("Wrocław"))
+        finally:
+            refresh.configure_localities({})
+
+    def test_rotation_covers_priority_portal_pages(self):
+        slugs=set()
+        for slot in range(2):
+            extra,urls,queries,villages,counties=refresh.scan_plan({},slot)
+            slugs.update(extra)
+            self.assertTrue(any("lubliniecki" in u for u in urls))
+            self.assertTrue(any("Łojki" in q and "Wyrazów" in q for q in queries))
+            self.assertTrue(any("Herby" in q and "Kochanowice" in q for q in queries))
+        self.assertTrue(set(refresh.OLX_PRIORITY).issubset(slugs))
 
 if __name__ == "__main__":
     unittest.main()
