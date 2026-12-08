@@ -105,7 +105,7 @@ def classify(soup):
  title=soup.title.get_text(" ",strip=True) if soup.title else ""
  text=(title+" "+" ".join(x.get_text(" ",strip=True) for x in soup.select("h1")[:2])).lower()
  if re.search(r'captcha|access denied|just a moment|verify you are human|odmowa dostępu',text):return "blocked"
- if re.search(r'(?:^|\b)(?:nieruchomość|oferta|działka|mieszkanie|dom) (?:zosta[łl][ao]? )?sprzedan[ayeo]\b',text) or text.strip() in ("sprzedane","sprzedana","sprzedany"):return "sold_signal"
+ if re.search(r'(?:^|\b)(?:nieruchomość|oferta|działka|mieszkanie|dom) (?:zosta[łl][ao]? )?sprzedan[ayeo]\b',text) or any(x.get_text(" ",strip=True).lower() in ("sprzedane","sprzedana","sprzedany") for x in soup.select("h1")):return "sold_signal"
  if re.search(r'ogłoszenie (?:jest )?(?:nieaktualne|usunięte|zakończone|wygasło)|oferta (?:jest )?(?:nieaktualna|usunięta|zakończona|wygasła)|strona nie istnieje',text):return "closed_signal"
  return "reachable"
 

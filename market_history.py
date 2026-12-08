@@ -72,6 +72,7 @@ def update_history(previous,offers,now,eligible):
   r.setdefault("status","watching")
   if fresh:
    r["verification_checked_at"]=checked
+   r["verification"]=dict(v)
    status=v.get("status")
    r["last_check_status"]=status
    if status=="reachable":
@@ -85,6 +86,7 @@ def update_history(previous,offers,now,eligible):
      r["status"]="suspect";r.setdefault("first_missing_at",v.get("first_closure_at") or checked)
    elif status=="closed" and v.get("closure_checks",0)>=2:
     r.setdefault("first_missing_at",v.get("first_closure_at") or checked)
+    if r["status"]=="pending_return":r["disappeared_at"]=checked
     r.setdefault("disappeared_at",checked)
     r["status"]="sold_marked" if v.get("sold_label") else "missing"
     r["closure_evidence"]="source_sold_label" if v.get("sold_label") else ("http_"+str(v["http_status"]) if v.get("http_status") in (404,410) else "source_inactive")
@@ -101,6 +103,22 @@ def update_history(previous,offers,now,eligible):
   if event and event>=cutoff or tracked and tracked>=open_cutoff:kept.append(r)
  kept.sort(key=lambda r:r.get("disappeared_at") or r.get("last_tracked_at") or "",reverse=True)
  return {"version":1,"updated_at":now.isoformat(),"retention_days":730,"records":kept[:15000]}
+
+def detached_checks(previous,offers,geo,eligible,now):
+ """Continue checking ledger entries even after eviction from the active cap."""
+ known={o["url"] for o in offers if o.get("url")}
+ queue=[]
+ for r in (previous or {}).get("records",[]):
+  if r.get("url") in known or r.get("status") in ("missing","sold_marked"):continue
+  observed=stamp(r.get("last_observed_at"))
+  if not observed or now-observed>timedelta(days=180):continue
+  try:g,_=eligible(r,geo)
+  except (TypeError,KeyError,ValueError):continue
+  if not g:continue
+  o=dict(r,geo=g,archived=False,discovered_at=r.get("first_observed_at"),last_seen_at=r.get("last_observed_at"),outside_radius=False)
+  if num(r.get("last_price_pln")):o["price_kind"]="asking";o["price_pln"]=r["last_price_pln"]
+  queue.append(o)
+ return queue
 
 def public_history(data,eligible):
  """Reapply 50 km rule even to history. Publish only lifecycle observations."""

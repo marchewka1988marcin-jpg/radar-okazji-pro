@@ -1,6 +1,6 @@
 import unittest
 from datetime import datetime, timezone,timedelta
-from market_history import update_history,public_history
+from market_history import update_history,public_history,detached_checks
 from radius_policy import eligible
 
 class HistoryTests(unittest.TestCase):
@@ -41,3 +41,16 @@ class HistoryTests(unittest.TestCase):
   a=self.step({},"reachable",1)
   r=update_history(a,[],self.now+timedelta(days=20),eligible)
   self.assertEqual(r["records"][0]["status"],"watching")
+
+ def test_detached_history_is_checked(self):
+  a=self.step({},"missing_signal",1,1)
+  detached=detached_checks(a,[],self.geo,eligible,self.now+timedelta(days=2))
+  self.assertEqual(len(detached),1)
+  self.assertEqual(detached[0]["verification"]["status"],"missing_signal")
+ def test_pending_return_closed_again(self):
+  a=self.step({},"closed",8,2)
+  self.o["last_seen_at"]=(self.now+timedelta(hours=10)).isoformat()
+  b=update_history(a,[self.o],self.now+timedelta(hours=10),eligible)
+  self.assertEqual(b["records"][0]["status"],"pending_return")
+  c=self.step(b,"closed",16,2)
+  self.assertEqual(c["records"][0]["status"],"missing")
