@@ -1,6 +1,7 @@
 """Mandatory 50 km geographic gate shared by scanner and HTTP service."""
 import re, unicodedata, math
 from collections import Counter
+from market_history import public_history
 ORIGIN=(50.78015,18.96389)
 RADIUS=50.0
 PROVINCES={"śląskie":"24","opolskie":"16","łódzkie":"10","małopolskie":"12","świętokrzyskie":"26","wielkopolskie":"30","dolnośląskie":"02","mazowieckie":"14","lubelskie":"06","podkarpackie":"18","kujawsko-pomorskie":"04","pomorskie":"22","podlaskie":"20","warmińsko-mazurskie":"28","lubuskie":"08","zachodniopomorskie":"32"}
@@ -58,4 +59,4 @@ def filter_catalog(data):
   except (TypeError,ValueError,KeyError):g,reason=None,"invalid_geometry"
   counts[reason]+=1
   if g is not None:kept.append(dict(o,geo=g,outside_radius=False))
- return dict(data,offers=kept,radius_policy={"radius_km":50,"strict":True,"rejected":sum(v for k,v in counts.items() if k!="accepted"),"reasons":dict(counts)})
+ return dict(data,offers=kept,market_history=public_history(data,eligible),radius_policy={"radius_km":50,"strict":True,"rejected":sum(v for k,v in counts.items() if k!="accepted"),"reasons":dict(counts)})

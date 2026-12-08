@@ -19,6 +19,7 @@ except ModuleNotFoundError:
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from radius_policy import eligible, exact
+from market_history import update_history
 
 OUT=Path("data/verified.json")
 PLACES=["Blachownia","Częstochowa","Kłobuck","Konopiska","Wręczyca Wielka","Poczesna","Myszków","Olsztyn śląskie","Kłomnice","Koniecpol","Herby","Lubliniec","Koziegłowy","Poraj","Mstów","Janów częstochowski","Przyrów","Rędziny","Kamienica Polska"]
@@ -718,6 +719,7 @@ def main():
   if o.get("document_end_date"):o["deadline"]=o["document_end_date"]
  verification_health=extra.verify_batch(final,now)
  mark_duplicates(final)
+ data["market_history"]=update_history(data.get("market_history"),final,now,eligible)
  comparables(final)
  rate_opportunities(final,now)
  data["geography"]=geo

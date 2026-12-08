@@ -2,6 +2,13 @@
 import re,time,urllib.parse
 from datetime import datetime,timedelta
 from collections import Counter
+try:
+ from market_history import market_offer
+except ModuleNotFoundError:
+ import sys
+ from pathlib import Path
+ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+ from market_history import market_offer
 import requests
 from bs4 import BeautifulSoup
 try:
@@ -98,6 +105,7 @@ def classify(soup):
  title=soup.title.get_text(" ",strip=True) if soup.title else ""
  text=(title+" "+" ".join(x.get_text(" ",strip=True) for x in soup.select("h1")[:2])).lower()
  if re.search(r'captcha|access denied|just a moment|verify you are human|odmowa dostępu',text):return "blocked"
+ if re.search(r'(?:^|\b)(?:nieruchomość|oferta|działka|mieszkanie|dom) (?:zosta[łl][ao]? )?sprzedan[ayeo]\b',text) or text.strip() in ("sprzedane","sprzedana","sprzedany"):return "sold_signal"
  if re.search(r'ogłoszenie (?:jest )?(?:nieaktualne|usunięte|zakończone|wygasło)|oferta (?:jest )?(?:nieaktualna|usunięta|zakończona|wygasła)|strona nie istnieje',text):return "closed_signal"
  return "reachable"
 
@@ -118,15 +126,19 @@ def verify_one(o,now,deadline,fetch=None):
   http=e.response.status_code if e.response is not None else None
   status="missing_signal" if http in (404,410) else "blocked" if http in (401,403,429) else "unavailable"
  except (requests.RequestException,ValueError,OSError):status="unavailable"
- terminal=status in ("missing_signal","closed_signal")
+ signal=status
+ terminal=status in ("missing_signal","closed_signal","sold_signal")
  strikes=1 if terminal else 0
- if terminal and old.get("status") in ("missing_signal","closed_signal","closed"):
+ if terminal and old.get("status") in ("missing_signal","closed_signal","sold_signal","closed"):
   strikes=old.get("closure_checks",1)
   try:
    if now-datetime.fromisoformat(old["checked_at"])>=timedelta(hours=6):strikes+=1
   except (KeyError,ValueError,TypeError):pass
  if terminal and strikes>=2:status="closed"
  v={"checked_at":now.isoformat(),"status":status,"closure_checks":strikes,"url":o["url"]}
+ if terminal:
+  v["first_closure_at"]=old.get("first_closure_at",now.isoformat()) if old.get("status") in ("missing_signal","closed_signal","sold_signal","closed") else now.isoformat()
+  v["sold_label"]=signal=="sold_signal"
  if http is not None:v["http_status"]=http
  if price is not None:
   v["observed_asking_price"]=price
@@ -137,17 +149,21 @@ def verify_one(o,now,deadline,fetch=None):
  elif status=="reachable" and o.get("archive_reason")=="source_closed":o["archived"]=False;o.pop("archive_reason",None)
  return status
 
-def verify_batch(offers,now,budget=85,limit=24):
+def verify_batch(offers,now,budget=110,limit=36):
  end=time.monotonic()+budget;queue=[]
  for o in offers:
   if not docs.safe_url(o.get("url","")) or o.get("outside_radius"):continue
-  if o.get("archived") and o.get("archive_reason")!="source_closed":continue
+  if o.get("archived") and o.get("archive_reason")!="source_closed":
+   if not market_offer(o):continue
   v=o.get("verification") or {}
   try:
-   if now-datetime.fromisoformat(v["checked_at"])<timedelta(days=7 if v.get("status")=="closed" else 1):continue
+   elapsed=now-datetime.fromisoformat(v["checked_at"])
+   retry=timedelta(hours=6) if v.get("status") in ("missing_signal","closed_signal","sold_signal") else timedelta(days=7 if v.get("status")=="closed" else 1)
+   if v.get("status")=="closed" and o.get("last_seen_at","")>v.get("checked_at",""):retry=timedelta(hours=6)
+   if elapsed<retry:continue
   except (KeyError,ValueError,TypeError):pass
   queue.append(o)
- queue.sort(key=lambda o:((o.get("verification") or {}).get("checked_at",""),not bool(o.get("deadline")),o.get("discovered_at","")))
+ queue.sort(key=lambda o:((o.get("verification") or {}).get("status") not in ("missing_signal","closed_signal","sold_signal"),(o.get("verification") or {}).get("checked_at",""),not bool(o.get("deadline")),o.get("discovered_at","")))
  counts=Counter()
  for o in queue[:limit]:
   if time.monotonic()>end:break
