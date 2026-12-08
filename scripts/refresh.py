@@ -13,6 +13,10 @@ from bs4 import BeautifulSoup
 
 OUT=Path("data/verified.json")
 PLACES=["Blachownia","Częstochowa","Kłobuck","Konopiska","Wręczyca Wielka","Poczesna","Myszków","Olsztyn śląskie","Kłomnice","Koniecpol","Herby","Lubliniec","Koziegłowy","Poraj","Mstów","Janów częstochowski","Przyrów","Rędziny","Kamienica Polska"]
+PRIORITY_PLACES=["Łojki","Brzózka","Wyrazów","Cisie","Gać","Druga Gać","Konradów","Kolonia Łojki","Stara Gorzelnia","Nowa Gorzelnia","Gorzelnia","Pietrzaki","Ostrowy","Ottonów","Trzepizury","Błaszczyki","Malice","Aleksandria","Aleksandria Pierwsza","Aleksandria Druga","Rększowice","Hutki","Kopalnia","Korzonek","Łaziec","Wąsosz","Wygoda","Walaszczyki","Herby","Kochanowice","Kochcice","Jawornica","Lubecko","Lisów","Olszyna","Kalina","Chwostek","Tanina","Hadra","Boronów","Cieszowa","Droniowice","Harbułtowice","Koszęcin","Sadów","Strzebiń","Borowe","Długi Kąt","Kalej","Szarlejka","Pierzchno","Truskolasy","Kuleje","Grodzisko","Golce","Biała","Kamyk","Libidza","Miedźno","Opatów","Panki","Przystajń","Krzepice","Lipie","Popów","Starcza","Wrzosowa","Huta Stara A","Huta Stara B","Brzeziny Nowe","Słowik","Korwinów","Nierada","Wanaty","Rudnik Wielki","Rędziny","Rudniki","Mykanów","Kruszyna","Żarki","Żarki-Letnisko","Olsztyn","Dobrodzień","Pawonków","Ciasna","Woźniki","Olesno","Gorzów Śląski","Pajęczno","Radomsko","Zawiercie","Kalety","Tworóg","Tarnowskie Góry"]
+PLACES=list(dict.fromkeys(PLACES+PRIORITY_PLACES))
+# Distinct source spellings, including cadastral and colloquial names.
+ALIASES={"Aleksandria I":"Aleksandria Pierwsza","Aleksandria 1":"Aleksandria Pierwsza","Aleksandria-Pierwsza":"Aleksandria Pierwsza","Aleksandria II":"Aleksandria Druga","Aleksandria 2":"Aleksandria Druga","Aleksandria-Druga":"Aleksandria Druga","Kol. Łojki":"Kolonia Łojki","Olsztyn śląskie":"Olsztyn","Janów częstochowski":"Janów","Łojkach":"Łojki","Wyrazowie":"Wyrazów","Cisiu":"Cisie","Herbach":"Herby","Kochanowicach":"Kochanowice","Rększowicach":"Rększowice","Hutkach":"Hutki","Aleksandrii":"Aleksandria","Blachowni":"Blachownia","Konopiskach":"Konopiska","Brzózce":"Brzózka","Gaci":"Gać"}
 QUERIES=[
  '"licytacja nieruchomości" "Częstochowa"',
  '"licytacja nieruchomości" "Kłobuck"',
@@ -59,13 +63,13 @@ def distance_km(a,b):
 def locality_data(previous,now):
  old=previous if isinstance(previous,dict) else {}
  try:
-  if old.get("places") and datetime.fromisoformat(old.get("updated_at",""))>now-timedelta(days=30):return old
+  if old.get("schema")==2 and old.get("places") and datetime.fromisoformat(old.get("updated_at",""))>now-timedelta(days=30):return old
  except (ValueError,TypeError):pass
  try:
   r=requests.get(GEO_URL,headers=HEAD,timeout=(5,25));r.raise_for_status()
   if len(r.content)>40*1024*1024:raise ValueError("GeoNames archive too large")
-  names={norm(p.replace(" śląskie","").replace(" częstochowski","")):p for p in PLACES}
-  candidates={p:[] for p in PLACES};origin=None
+  # Origin already independently identified in earlier GeoNames scan.
+  origin=None;rows=[]
   with ZipFile(BytesIO(r.content)) as z:
    if z.getinfo("PL.txt").file_size>200*1024*1024:raise ValueError("GeoNames data too large")
    with z.open("PL.txt") as stream:
@@ -74,24 +78,97 @@ def locality_data(previous,now):
      if len(x)<15 or x[6]!="P":continue
      xy=(float(x[4]),float(x[5]))
      if x[0]=="3103274":origin=xy
-     p=names.get(norm(x[1]))
-     if p:candidates[p].append(xy)
+     # Bounding box only for memory; distance computed after finding origin.
+     if 49.8<=xy[0]<=51.8 and 17.5<=xy[1]<=20.5:rows.append((x[1],xy,x[10],x[11],x[7]))
   if origin is None:raise ValueError("GeoNames origin missing")
+  candidates={}
+  for name,xy,region,district,feature in rows:
+   dist=distance_km(origin,xy)
+   if dist>100:continue
+   candidates.setdefault(norm(name),[]).append((name,xy,dist,region,district,feature))
   places={"Blachownia":{"lat":origin[0],"lon":origin[1],"distance_km":0}}
-  for p,coords in candidates.items():
-   if p=="Blachownia":continue
-   near=[xy for xy in coords if distance_km(origin,xy)<=120]
-   if not near:continue
-   # Only accept a unique locality, or records of essentially the same centre.
-   if any(distance_km(near[0],xy)>2 for xy in near[1:]):continue
-   xy=near[0];places[p]={"lat":xy[0],"lon":xy[1],"distance_km":round(distance_km(origin,xy),1)}
-  if len(places)<5:raise ValueError("insufficient locality records")
-  return {"updated_at":now.isoformat(),"source":"GeoNames — CC BY 4.0","places":places}
- except (requests.RequestException,ValueError,KeyError,OSError) as exc:
-  SOURCE_ERRORS.append("GeoNames: "+str(exc)[:100]);return old
+  ambiguous=[]
+  preferred={norm(p):p for p in PLACES}
+  for key,records in candidates.items():
+   records.sort(key=lambda r:r[2])
+   name,xy,dist,region,district,feature=records[0]
+   # Do not silently assign one of two same-name towns. Explicitly named local
+   # priority villages may use the unique nearby record within 20 km.
+   competing=[v for v in records[1:] if distance_km(xy,v[1])>2]
+   if competing and not (key in preferred and dist<=20 and all(v[2]>35 for v in competing)):
+    ambiguous.append(preferred.get(key,name));continue
+   name=preferred.get(key,name)
+   places[name]={"lat":xy[0],"lon":xy[1],"distance_km":round(dist,1),"admin1":region,"admin2":district}
+  if len(places)<100:raise ValueError("insufficient locality records")
+  return {"schema":2,"updated_at":now.isoformat(),"source":"GeoNames — CC BY 4.0","places":places,"ambiguous":sorted(ambiguous),"radius_km":100}
  except Exception as exc:
-  SOURCE_ERRORS.append("GeoNames: "+type(exc).__name__);return old
+  SOURCE_ERRORS.append("GeoNames: "+str(exc)[:100]);return old
 
+NAME_INDEX={}
+NAME_PATTERN=None
+def configure_localities(geo):
+ global NAME_INDEX,NAME_PATTERN,LOCAL
+ records=geo.get("places",{}) if isinstance(geo,dict) else {}
+ # Names of known villages remain searchable even when coordinates are missing.
+ names=set(PLACES)|set(records)|set(geo.get("ambiguous",[]))
+ NAME_INDEX={norm(p).replace("-"," "):p for p in names}
+ for alias,canonical in ALIASES.items():NAME_INDEX[norm(alias).replace("-"," ")]=canonical
+ pattern="|".join(re.escape(p) for p in sorted(NAME_INDEX,key=len,reverse=True))
+ NAME_PATTERN=re.compile(r"(?<![\w])(?:"+pattern+r")(?![\w])",re.I)
+ LOCAL=LocalMatcher()
+
+class LocalMatcher:
+ def search(self,text):
+  return locality_matches(text)
+
+def locality_matches(text,free=False):
+ if NAME_PATTERN is None:configure_localities({})
+ text=str(text or "")
+ normalized=norm(text).replace("-"," ")
+ matches=[]
+ for m in NAME_PATTERN.finditer(normalized):
+  name=NAME_INDEX[m.group()]
+  # Avoid dictionary words from generic descriptions: use proper-case or
+  # explicit locality syntax in free text, never arbitrary URL substrings.
+  if free and not (text[m.start():m.end()][:1].isupper() or re.search(r'(?:miejscowo[śs][ćc]|obr[eę]b|wie[śs]|w|we|gm\.|gmina)\s*[:.]?\s*$',text[:m.start()],re.I)):continue
+  if name not in matches:matches.append(name)
+ return matches
+
+def resolve_locality(o):
+ title=o.get("title","");desc=o.get("description","")
+ loc=o.get("location_raw") or (desc.split("·")[-1] if desc.startswith("Sprzedaż ·") else "")
+ # For OLX location-date, the first comma-separated component is the place,
+ # not the street, county or date. Otodom uses an explicit locality field.
+ if loc:
+  loc=re.split(r'\s+-\s+|\s+–\s+',loc,maxsplit=1)[0].strip()
+  # A conflicting explicit outside locality must not be rescued by title text.
+  if re.search(r'Kędzierzyn[- ]Koźle|Wrocław|Warszawa|Kraków|Katowice|Sosnowiec|Gliwice|Łódź|Poznań|Gdańsk',loc,re.I):return None
+  first=loc.split(",")[0]
+  exact=NAME_INDEX.get(norm(first.strip()).replace("-"," "))
+  if exact:
+   specific=locality_matches(title,free=True)
+   if exact=="Aleksandria":
+    variants=[x for x in specific if x in ("Aleksandria Pierwsza","Aleksandria Druga")]
+    if len(variants)==1:return variants[0]
+   return exact
+  found=locality_matches(loc)
+  if len(found)==1:return found[0]
+  if len(found)>1:
+   # Structured county listings may include both village and municipality;
+   # first recognized settlement takes precedence over administrative names.
+   return found[0]
+  return None
+ found=locality_matches(title,free=True)
+ existing=o.get("location")
+ if len(found)==1:return found[0]
+ if len(found)>1:
+  smaller=[x for x in found if x in PRIORITY_PLACES and x not in ("Blachownia","Konopiska","Herby","Kochanowice")]
+  if len(smaller)==1:return smaller[0]
+  return None
+ if existing in NAME_INDEX.values() and not str(o.get("source","")).startswith("BIP"):return existing
+ return None
+
+configure_localities({})
 def mark_duplicates(offers):
  # Cross-portal duplicate candidates; never delete an ad or claim identity.
  groups={}
@@ -136,10 +213,9 @@ def enrich(o,now):
  if len(matches)==1 and not re.search(r'(?:ogrod\w*|ogród\w*|ogródek\w*|taras\w*|balkon\w*|piwnic\w*|garaż\w*|komórk\w*)(?:\s*[:–-])?\s*\d',title,re.I) and not re.search(r'\d\s*[-–]\s*\d',title):
   a=number(matches[0][0])
   if a:o["area_m2"]=a*(10000 if matches[0][1].lower()=="ha" else 1)
- loc=o.get("location") or (desc.split("·")[-1] if desc.startswith("Sprzedaż ·") else title)
- found=[p for p in PLACES if re.search(r'(?<!\w)'+re.escape(p)+r'(?!\w)',loc,re.I)]
- if len(found)==1:o["location"]=found[0]
- elif len(found)>1:o.pop("location",None)
+ resolved=resolve_locality(o)
+ if resolved:o["location"]=resolved
+ else:o.pop("location",None)
  if not o.get("category"):
   t=title.lower()
   if re.search(r'mieszkan|apartament|kawalerka',t):o["category"]="mieszkania"
@@ -267,7 +343,7 @@ def get_items(url):
   summary=re.sub(r"<[^>]+>"," ",item.findtext("description") or "")
   summary=" ".join(summary.split())[:500]
   link=(item.findtext("link") or "").strip()
-  if title and link.startswith("https://") and TRUSTED.search(urllib.parse.urlparse(link).netloc) and PROPERTY.search(title+" "+summary) and LOCAL.search(title+" "+summary+" "+urllib.parse.unquote(link)):
+  if title and link.startswith("https://") and TRUSTED.search(urllib.parse.urlparse(link).netloc) and PROPERTY.search(title+" "+summary) and locality_matches(title+" "+summary,free=True):
    yield {"title":title[:180],"url":link,"description":"Trop z wyszukiwarki — wymaga sprawdzenia u źródła. "+summary[:250],"query":"Automatyczne wyszukiwanie — wymaga weryfikacji","verified_at":None,"discovered_at":datetime.now(timezone.utc).isoformat()}
 def search(q):
  encoded=urllib.parse.quote(q)
@@ -290,7 +366,7 @@ def official_notices():
     title=" ".join(a.stripped_strings)
     link=a.get("href","")
     if not link.startswith("https://licytacje.komornik.pl/"): continue
-    if not LOCAL.search(title): continue
+    if not locality_matches(title,free=True): continue
     stage="Licytacja" if kind=="obwieszczenia-o-licytacji" else "Opis i oszacowanie (przed licytacją)"
     yield {"title":stage+" — "+title[:150],"url":link,"description":"Oficjalny portal komorniczy. "+title[:350],"query":"Komornik — oficjalne obwieszczenie","verified_at":None,"discovered_at":datetime.now(timezone.utc).isoformat()}
   except requests.RequestException as exc:
@@ -330,8 +406,8 @@ def posrednik_listings():
    meta=card.select_one(".listing-meta")
    if not a or not title: continue
    location=meta.get_text(" ",strip=True) if meta else ""
-   if not LOCAL.search(location+" "+title.get_text(" ",strip=True)): continue
-   if re.search(r"radomsko|zawiercie|katowice|sosnowiec|gliwice",location,re.I): continue
+   if not resolve_locality({"location_raw":location,"title":title.get_text(" ",strip=True)}): continue
+   if re.search(r"katowice|sosnowiec|gliwice",location,re.I): continue
    link=urllib.parse.urljoin(url,a["href"])
    desc="Sprzedaż · "+(price.get_text(" ",strip=True) if price else "cena niepodana")+" · "+location
    yield {"title":title.get_text(" ",strip=True)[:180],"url":link,"description":desc[:380],"query":"Pośrednik — ogłoszenie sprzedaży","verified_at":None,"discovered_at":datetime.now(timezone.utc).isoformat()}
@@ -339,13 +415,14 @@ def posrednik_listings():
   SOURCE_ERRORS.append("Pośrednik: "+str(exc)[:90])
   print("posrednik error",str(exc)[:120],file=sys.stderr)
 
-def otodom_listings():
+def otodom_listings(extra_urls=()):
  """Public Otodom sale results; no results reported if access is blocked."""
  urls=[
   "https://www.otodom.pl/pl/wyniki/sprzedaz/mieszkanie/slaskie/czestochowa/czestochowa/czestochowa",
   "https://www.otodom.pl/pl/wyniki/sprzedaz/dom/slaskie/czestochowa/czestochowa/czestochowa",
   "https://www.otodom.pl/pl/wyniki/sprzedaz/dzialka/slaskie/czestochowa/czestochowa/czestochowa",
  ]
+ urls+=list(extra_urls)
  seen=set()
  for url in urls:
   try:
@@ -362,18 +439,21 @@ def otodom_listings():
     if len(title)<8: continue
     card=a.find_parent("article") or a.parent
     details=" ".join(card.stripped_strings)[:500] if card else title
-    if not LOCAL.search(details): continue
-    yield {"title":title[:180],"url":link,"description":"Otodom · oferta sprzedaży · "+details[:300],"query":"Otodom — ogłoszenie sprzedaży","verified_at":None,"discovered_at":datetime.now(timezone.utc).isoformat()}
+    location_el=card.select_one('[data-cy="ad-card-location"],[data-testid="ad-card-location"],[data-testid="location"],[data-cy="listing-item-address"]') if card else None
+    location=location_el.get_text(" ",strip=True) if location_el else ""
+    if not location and not locality_matches(title,free=True):continue
+    if location and not resolve_locality({"location_raw":location,"title":title}):continue
+    yield {"title":title[:180],"url":link,"description":"Otodom · oferta sprzedaży · "+details[:300],"location_raw":location,"query":"Otodom — ogłoszenie sprzedaży","verified_at":None,"discovered_at":datetime.now(timezone.utc).isoformat()}
   except requests.RequestException as exc:
    SOURCE_ERRORS.append("Otodom: "+str(exc)[:90])
    print("otodom unavailable",str(exc)[:140],file=sys.stderr)
 
 
-def olx_listings():
+def olx_listings(extra_places=()):
  """Collect public sale cards from OLX (no account, captcha bypass or paid content).
  Each card must contain a direct OLX sale URL and a matching locality.
  """
- places=("blachownia","czestochowa","klobuck","konopiska","lubliniec","myszkow")
+ places=tuple(dict.fromkeys(("blachownia","czestochowa","klobuck","konopiska","lubliniec","myszkow")+tuple(extra_places)))
  kinds=("mieszkania","domy","dzialki")
  for place in places:
   for kind in kinds:
@@ -398,11 +478,11 @@ def olx_listings():
      title=" ".join((a.get("aria-label") or a.get_text(" ",strip=True)).split())
      loc_el=card.select_one('[data-testid="location-date"]')
      location=loc_el.get_text(" ",strip=True) if loc_el else ""
-     if not title or not LOCAL.search(location): continue
+     if not title or not resolve_locality({"location_raw":location,"title":title}): continue
      price_el=card.select_one('[data-testid="ad-price"]')
      price=price_el.get_text(" ",strip=True) if price_el else "cena do sprawdzenia"
      yield {"title":title[:180],"url":link,"description":f"Sprzedaż · {price} · {location}"[:380],
-            "query":"OLX — ogłoszenie sprzedaży","source":"OLX","category":kind,
+            "query":"OLX — ogłoszenie sprzedaży","source":"OLX","category":kind,"location_raw":location,
             "verified_at":None,"discovered_at":datetime.now(timezone.utc).isoformat()}
    except requests.RequestException as exc:
     SOURCE_ERRORS.append("OLX: "+str(exc).split("for url:")[0][:70])
@@ -439,9 +519,9 @@ def bip_blachownia():
   print("BIP Blachownia unavailable",str(exc)[:110],file=sys.stderr)
 
 
-def gratka_listings():
+def gratka_listings(extra_places=()):
  """Read sale cards with canonical source links from public Gratka category pages."""
- for place in ("blachownia","czestochowa","klobuck","konopiska","lubliniec","myszkow"):
+ for place in tuple(dict.fromkeys(("blachownia","czestochowa","klobuck","konopiska","lubliniec","myszkow")+tuple(extra_places))):
   url="https://gratka.pl/nieruchomosci/"+place
   try:
    r=requests.get(url,headers={**HEAD,"Accept-Language":"pl-PL,pl;q=0.9"},timeout=(5,16))
@@ -461,27 +541,53 @@ def gratka_listings():
     if parsed.hostname not in ("gratka.pl","www.gratka.pl") or not parsed.path.startswith("/nieruchomosci/") or "/oi/" not in parsed.path:continue
     title=title_el.get_text(" ",strip=True)
     location=location_el.get_text(" ",strip=True)
-    if not title or not LOCAL.search(location): continue
+    if not title or not resolve_locality({"location_raw":location,"title":title}): continue
     price=price_el.get_text(" ",strip=True) if price_el else "cena do sprawdzenia"
     slug=parsed.path.lower()
     category="mieszkania" if "mieszkanie-" in slug else "domy" if "dom-" in slug else "dzialki" if "dzialka-" in slug else ""
     yield {"title":title[:180],"url":link,"description":("Sprzedaż · "+price+" · "+location)[:380],
-           "query":"Gratka — ogłoszenie sprzedaży","source":"Gratka","category":category,
+           "query":"Gratka — ogłoszenie sprzedaży","source":"Gratka","category":category,"location_raw":location,
            "verified_at":None,"discovered_at":datetime.now(timezone.utc).isoformat()}
   except requests.RequestException as exc:
    SOURCE_ERRORS.append("Gratka: "+str(exc)[:85])
    print("Gratka unavailable",place,str(exc)[:110],file=sys.stderr)
   time.sleep(0.3)
 
+# Bounded rotating coverage; priority villages and nearby gminy are searched
+# directly, county pages also cover villages without their own portal page.
+OLX_PRIORITY=("herby","kochanowice","aleksandria","lojki_101029","cisie_79685","wyrazow")
+COUNTIES=[("slaskie","lubliniecki"),("slaskie","czestochowski"),("slaskie","klobucki"),("slaskie","myszkowski"),("slaskie","tarnogorski"),("slaskie","zawiercianski"),("opolskie","oleski"),("opolskie","strzelecki"),("lodzkie","radomszczanski"),("lodzkie","pajeczanski"),("lodzkie","wielunski")]
+def rotate(items,slot,size):
+ if not items:return []
+ start=(slot*size)%len(items)
+ return [items[(start+i)%len(items)] for i in range(min(size,len(items)))]
+def slug(name):return re.sub(r"[^a-z0-9]+","-",norm(name)).strip("-")
+def scan_plan(geo,slot):
+ places=geo.get("places",{})
+ nearby=sorted([p for p,g in places.items() if 0<g.get("distance_km",999)<=50 and p not in PRIORITY_PLACES],key=lambda p:(places[p]["distance_km"],p))
+ # Priority first; rotating additional locality searches in a bounded workload.
+ priority=rotate(list(OLX_PRIORITY),slot,3)
+ extra=rotate([slug(p) for p in PRIORITY_PLACES if p not in ("Aleksandria Pierwsza","Aleksandria Druga","Łojki","Cisie","Herby","Kochanowice","Aleksandria","Wyrazów") and (p not in places or places[p]["distance_km"]<=50)],slot,2)
+ counties=rotate(COUNTIES,slot,2)
+ urls=["https://www.otodom.pl/pl/wyniki/sprzedaz/"+kind+"/"+region+"/"+county for region,county in counties for kind in ("mieszkanie","dom","dzialka")]
+ # Search for auctions/syndics by actual villages, not just their gmina.
+ village_names=rotate(PRIORITY_PLACES,slot,8)+rotate(nearby,slot,6)
+ queries=rotate(QUERIES,slot,10)+['"'+p+'" ("licytacja" OR "przetarg" OR "syndyk") nieruchomość' for p in village_names]
+ return priority+extra,urls,queries,village_names,counties
+
 def main():
  data=json.loads(OUT.read_text(encoding="utf-8"))
  now=datetime.now(timezone.utc)
+ geo=locality_data(data.get("geography"),now)
+ configure_localities(geo)
+ slot=int(now.timestamp()//10800)
+ extra_places,county_urls,queries,village_names,counties=scan_plan(geo,slot)
  original=data.get("offers",[])
  offers={o["url"]:o for o in original if o.get("url") and (o.get("verified_at") or o.get("discovered_at")) and not ("/hpr/pl/oferta/" in o["url"])}
  discovered=0; worked=0
  source_diagnostics={}
  source_counts={"komornik_portal":0,"kancelaria_czestochowa":0,"posrednik":0,"otodom":0,"olx":0,"bip_blachownia":0,"gratka":0,"bip_wreczyca":0,"bip_czestochowa":0,"bip_lubliniec":0,"bip_klobuck":0}
- for name,fn in [("komornik_portal",official_notices),("kancelaria_czestochowa",bailiff_office),("posrednik",posrednik_listings),("otodom",otodom_listings),("olx",olx_listings),("bip_blachownia",bip_blachownia),("gratka",gratka_listings),("bip_wreczyca",public_bip_wreczyca),("bip_czestochowa",bip_czestochowa),("bip_lubliniec",bip_lubliniec),("bip_klobuck",bip_klobuck)]:
+ for name,fn in [("komornik_portal",official_notices),("kancelaria_czestochowa",bailiff_office),("posrednik",posrednik_listings),("otodom",lambda:otodom_listings(county_urls)),("olx",lambda:olx_listings(extra_places)),("bip_blachownia",bip_blachownia),("gratka",lambda:gratka_listings(extra_places[:3])),("bip_wreczyca",public_bip_wreczyca),("bip_czestochowa",bip_czestochowa),("bip_lubliniec",bip_lubliniec),("bip_klobuck",bip_klobuck)]:
   errors_before=len(SOURCE_ERRORS)
   try:hits=list(fn())
   except Exception as exc:
@@ -497,7 +603,7 @@ def main():
     offers[o["url"]].update({k:v for k,v in o.items() if k not in ("verified_at","discovered_at")})
    offers[o["url"]]["last_seen_at"]=now.isoformat()
    enrich(offers[o["url"]],now)
- for q in QUERIES:
+ for q in queries:
   hits=search(q)
   if hits: worked+=1
   for o in hits:
@@ -523,15 +629,15 @@ def main():
   if age<180 or o.get("verified_at"):final.append(o)
  final.sort(key=lambda x:(not x.get("archived"),x.get("last_seen_at") or x.get("discovered_at") or x.get("verified_at") or ""),reverse=True)
  final=final[:2000]
- geo=locality_data(data.get("geography"),now)
  for o in final:
   o.pop("geo",None)
   if o.get("location") in geo.get("places",{}):o["geo"]={**geo["places"][o["location"]],"precision":"locality"}
+  o["outside_radius"]=bool(o.get("geo") and o["geo"]["distance_km"]>50)
  mark_duplicates(final)
  comparables(final)
  rate_opportunities(final,now)
  data["geography"]=geo
- data.update({"updated_at":now.isoformat(),"offers":final,"status":f"Bezpośrednie źródła: komornik {source_counts['komornik_portal']}, kancelaria {source_counts['kancelaria_czestochowa']}, Pośrednik {source_counts['posrednik']}. Wyszukiwarki RSS z trafieniami: {worked}/{len(QUERIES)}. Otodom: {source_counts['otodom']}, OLX: {source_counts['olx']}, BIP: {source_counts['bip_blachownia']}, Gratka: {source_counts['gratka']}. Nowych: {discovered}. Weryfikuj u źródła.","source_health":{"diagnostics":source_diagnostics,"queries":len(QUERIES),"responding":worked,"new":discovered,"direct_sources":source_counts,"scan_completed_at":now.isoformat(),"source_errors":sorted(set(SOURCE_ERRORS))[:12]}})
+ data.update({"updated_at":now.isoformat(),"offers":final,"status":f"Bezpośrednie źródła: komornik {source_counts['komornik_portal']}, kancelaria {source_counts['kancelaria_czestochowa']}, Pośrednik {source_counts['posrednik']}. Wyszukiwarki RSS z trafieniami: {worked}/{len(queries)}. Otodom: {source_counts['otodom']}, OLX: {source_counts['olx']}, BIP: {source_counts['bip_blachownia']}, Gratka: {source_counts['gratka']}. Nowych: {discovered}. Weryfikuj u źródła.","source_health":{"diagnostics":source_diagnostics,"queries":len(queries),"coverage":{"radius_km":50,"localities_in_radius":sum(g.get("distance_km",999)<=50 for g in geo.get("places",{}).values()),"named_priority":len(PRIORITY_PLACES),"olx_extra":extra_places,"otodom_counties":[c[1] for c in counties],"village_queries":village_names,"geography_schema":geo.get("schema")},"responding":worked,"new":discovered,"direct_sources":source_counts,"scan_completed_at":now.isoformat(),"source_errors":sorted(set(SOURCE_ERRORS))[:12]}})
  OUT.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  print(data["status"],"Total",len(final))
 if __name__=="__main__":main()
