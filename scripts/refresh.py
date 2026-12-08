@@ -624,17 +624,17 @@ def gratka_listings(extra_places=()):
    cards=soup.select('[data-cy="card"],article.property-card,.property-card')
    if not cards:record_error("Gratka: brak rozpoznanych kart dla "+place)
    for card in cards:
-    link_el=card.select_one("a.property-card__link[href],a[href*='/oi/']")
+    link_el=card.select_one("a.property-card__link[href],a[href*='/oi/'],a[href*='/ob/']")
     title_el=card.select_one('[data-cy="propertyCardTitle"]')
     location_el=card.select_one('[data-cy="propertyCardLocation"]')
     price_el=card.select_one('[data-cy="propertyCardPrice"]')
     if not link_el or not title_el or not location_el: continue
     link=urllib.parse.urljoin(url,link_el.get("href","")).split("?")[0]
     parsed=urllib.parse.urlsplit(link)
-    if parsed.hostname not in ("gratka.pl","www.gratka.pl") or not parsed.path.startswith("/nieruchomosci/") or "/oi/" not in parsed.path:continue
+    if parsed.hostname not in ("gratka.pl","www.gratka.pl") or not parsed.path.startswith("/nieruchomosci/") or not re.search(r"/(?:oi|ob)/\d+/?$",parsed.path):continue
     title=title_el.get_text(" ",strip=True)
     location=location_el.get_text(" ",strip=True)
-    if not title or not resolve_locality({"location_raw":location,"title":title}): continue
+    if not title or re.search(r"na wynajem|do wynajęcia|dzierżawa",title,re.I) or not resolve_locality({"location_raw":location,"title":title}): continue
     price=price_el.get_text(" ",strip=True) if price_el else "cena do sprawdzenia"
     slug=parsed.path.lower()
     category="mieszkania" if "mieszkanie-" in slug else "domy" if "dom-" in slug else "dzialki" if "dzialka-" in slug else ""
