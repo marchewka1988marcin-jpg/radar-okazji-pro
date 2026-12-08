@@ -10,8 +10,8 @@ MAX_BYTES=8*1024*1024
 MAX_HTML=2*1024*1024
 MAX_PAGES=8
 HEAD={"User-Agent":"Mozilla/5.0 (compatible; RadarOkazji/4.0; public notices)"}
-OFFICIAL_HOSTS={"blachownia.bip.net.pl","bip.czestochowa.pl","lubliniec.bip.info.pl","gminaklobuck.pl","herby.bipgmina.pl","bip.kochanowice.pl","www.bip.wreczyca-wielka.akcessnet.net","bip.wreczyca-wielka.akcessnet.net","licytacje.komornik.pl","www.czestochowa-komornik.com.pl","gov.pl","www.gov.pl","krz.ms.gov.pl","amw.com.pl","www.amw.com.pl"}
-MARKET_HOSTS={"www.olx.pl","olx.pl","www.otodom.pl","otodom.pl","posrednik.pl","www.posrednik.pl","gratka.pl","www.gratka.pl"}
+OFFICIAL_HOSTS={"www.bip.konopiska.pl","bip.konopiska.pl","www.otoprzetargi.pl","otoprzetargi.pl","blachownia.bip.net.pl","bip.czestochowa.pl","lubliniec.bip.info.pl","gminaklobuck.pl","herby.bipgmina.pl","bip.kochanowice.pl","www.bip.wreczyca-wielka.akcessnet.net","bip.wreczyca-wielka.akcessnet.net","licytacje.komornik.pl","www.czestochowa-komornik.com.pl","gov.pl","www.gov.pl","krz.ms.gov.pl","amw.com.pl","www.amw.com.pl"}
+MARKET_HOSTS={"morizon.pl","www.morizon.pl","adresowo.pl","www.adresowo.pl","www.olx.pl","olx.pl","www.otodom.pl","otodom.pl","posrednik.pl","www.posrednik.pl","gratka.pl","www.gratka.pl"}
 AMOUNT=r'(?<![\d.,])(?:\d{1,3}(?:[ .\u00a0\u202f]\d{3})+|\d+)(?:[,.]\d{1,2})?(?![\d.,])'
 AREA=r'(?<![\d.,])(?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:[,.]\d{1,4})?(?![\d.,])'
 DATE=r'(?:\d{1,2}[./-]\d{1,2}[./-]20\d{2}|\d{1,2}\s+(?:stycznia|lutego|marca|kwietnia|maja|czerwca|lipca|sierpnia|września|października|listopada|grudnia)\s+20\d{2})'
@@ -38,7 +38,7 @@ def date_value(s):
 def safe_url(url,host=None):
  try:
   p=urllib.parse.urlsplit(url)
-  return p.scheme=="https" and not p.username and not p.password and p.port in (None,443) and p.hostname in OFFICIAL_HOSTS|MARKET_HOSTS and (host is None or p.hostname==host)
+  return p.scheme=="https" and not p.username and not p.password and p.port in (None,443) and (p.hostname in OFFICIAL_HOSTS|MARKET_HOSTS or bool(p.hostname and re.fullmatch(r"[a-z0-9-]+\.nieruchomosci-online\.pl",p.hostname))) and (host is None or p.hostname==host)
  except (ValueError,TypeError):return False
 
 def download(url,deadline,host=None):

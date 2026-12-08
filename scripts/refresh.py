@@ -12,8 +12,10 @@ import requests
 from bs4 import BeautifulSoup
 try:
  from scripts import document_analysis as docs
+ from scripts import source_verification as extra
 except ModuleNotFoundError:
  import document_analysis as docs
+ import source_verification as extra
 
 OUT=Path("data/verified.json")
 PLACES=["Blachownia","Częstochowa","Kłobuck","Konopiska","Wręczyca Wielka","Poczesna","Myszków","Olsztyn śląskie","Kłomnice","Koniecpol","Herby","Lubliniec","Koziegłowy","Poraj","Mstów","Janów częstochowski","Przyrów","Rędziny","Kamienica Polska"]
@@ -662,6 +664,11 @@ def main():
     offers[o["url"]].update({k:v for k,v in o.items() if k not in ("verified_at","discovered_at")})
    offers[o["url"]]["last_seen_at"]=now.isoformat()
    enrich(offers[o["url"]],now)
+ additional,extra_report=extra.scan_sources(geo,resolve_locality,slot,now)
+ for o in additional:
+  if o["url"] not in offers:offers[o["url"]]=o;discovered+=1
+  else:offers[o["url"]].update({k:v for k,v in o.items() if k not in ("verified_at","discovered_at")})
+  offers[o["url"]]["last_seen_at"]=now.isoformat()
  for q in queries:
   hits=search(q)
   if hits: worked+=1
@@ -684,7 +691,7 @@ def main():
   except (ValueError,TypeError):age=999
   deadline=notice_deadline(o)
   if deadline:o["deadline"]=deadline.isoformat()
-  o["archived"]=(deadline<now.date()) if deadline else age>=14
+  o["archived"]=bool(o.get("archive_reason")=="source_closed" or ((deadline<now.date()) if deadline else age>=14))
   if age<180 or o.get("verified_at"):final.append(o)
  final.sort(key=lambda x:(not x.get("archived"),x.get("last_seen_at") or x.get("discovered_at") or x.get("verified_at") or ""),reverse=True)
  final=final[:2000]
@@ -698,11 +705,12 @@ def main():
   if o.get("location") in geo.get("places",{}):o["geo"]={**geo["places"][o["location"]],"precision":"locality"}
   o["location_aliases"]=[alias for alias,canonical in ALIASES.items() if canonical==o.get("location")]
   o["outside_radius"]=bool(o.get("geo") and o["geo"]["distance_km"]>50)
+ verification_health=extra.verify_batch(final,now)
  mark_duplicates(final)
  comparables(final)
  rate_opportunities(final,now)
  data["geography"]=geo
- data.update({"updated_at":now.isoformat(),"offers":final,"status":f"Bezpośrednie źródła: komornik {source_counts['komornik_portal']}, kancelaria {source_counts['kancelaria_czestochowa']}, Pośrednik {source_counts['posrednik']}. Wyszukiwarki RSS z trafieniami: {worked}/{len(queries)}. Otodom: {source_counts['otodom']}, OLX: {source_counts['olx']}, BIP: {source_counts['bip_blachownia']}, Gratka: {source_counts['gratka']}. Nowych: {discovered}. Weryfikuj u źródła.","source_health":{"diagnostics":source_diagnostics,"document_analysis":document_health,"queries":len(queries),"coverage":{"radius_km":50,"localities_in_radius":sum(g.get("distance_km",999)<=50 for g in geo.get("places",{}).values()),"named_priority":len(PRIORITY_PLACES),"olx_extra":extra_places,"otodom_counties":[c[1] for c in counties],"village_queries":village_names,"geography_schema":geo.get("schema")},"responding":worked,"new":discovered,"direct_sources":source_counts,"scan_completed_at":now.isoformat(),"source_errors":sorted(set(SOURCE_ERRORS))[:12]}})
+ data.update({"updated_at":now.isoformat(),"offers":final,"status":f"Bezpośrednie źródła: komornik {source_counts['komornik_portal']}, kancelaria {source_counts['kancelaria_czestochowa']}, Pośrednik {source_counts['posrednik']}. Wyszukiwarki RSS z trafieniami: {worked}/{len(queries)}. Otodom: {source_counts['otodom']}, OLX: {source_counts['olx']}, BIP: {source_counts['bip_blachownia']}, Gratka: {source_counts['gratka']}. Nowych: {discovered}. Weryfikuj u źródła.","source_health":{"diagnostics":source_diagnostics,"document_analysis":document_health,"verification":verification_health,"additional_sources":extra_report,"queries":len(queries),"coverage":{"radius_km":50,"localities_in_radius":sum(g.get("distance_km",999)<=50 for g in geo.get("places",{}).values()),"named_priority":len(PRIORITY_PLACES),"olx_extra":extra_places,"otodom_counties":[c[1] for c in counties],"village_queries":village_names,"geography_schema":geo.get("schema")},"responding":worked,"new":discovered,"direct_sources":source_counts,"scan_completed_at":now.isoformat(),"source_errors":sorted(set(SOURCE_ERRORS))[:12]}})
  OUT.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  print(data["status"],"Total",len(final))
 if __name__=="__main__":main()
