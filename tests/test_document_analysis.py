@@ -9,6 +9,7 @@ class DocumentTests(unittest.TestCase):
         self.assertEqual(f["estimate"][0]["value"],180000)
         self.assertEqual(f["deposit"][0]["value"],12000)
         self.assertEqual(f["parcels"][0]["value"],"44/4")
+        self.assertEqual(f["land_area_m2"][0]["value"],1200)
         self.assertEqual(f["event_date"][0]["value"],"2027-01-12")
         self.assertEqual(f["deposit_deadline"][0]["value"],"2027-01-08")
         self.assertEqual(f["starting_price"][0]["page"],2)

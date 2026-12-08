@@ -13,6 +13,7 @@ HEAD={"User-Agent":"Mozilla/5.0 (compatible; RadarOkazji/4.0; public notices)"}
 OFFICIAL_HOSTS={"blachownia.bip.net.pl","bip.czestochowa.pl","lubliniec.bip.info.pl","gminaklobuck.pl","herby.bipgmina.pl","bip.kochanowice.pl","www.bip.wreczyca-wielka.akcessnet.net","bip.wreczyca-wielka.akcessnet.net","licytacje.komornik.pl","www.czestochowa-komornik.com.pl","gov.pl","www.gov.pl","krz.ms.gov.pl","amw.com.pl","www.amw.com.pl"}
 MARKET_HOSTS={"www.olx.pl","olx.pl","www.otodom.pl","otodom.pl","posrednik.pl","www.posrednik.pl","gratka.pl","www.gratka.pl"}
 AMOUNT=r'(?<![\d.,])(?:\d{1,3}(?:[ .\u00a0\u202f]\d{3})+|\d+)(?:[,.]\d{1,2})?(?![\d.,])'
+AREA=r'(?<![\d.,])(?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:[,.]\d{1,4})?(?![\d.,])'
 DATE=r'(?:\d{1,2}[./-]\d{1,2}[./-]20\d{2}|\d{1,2}\s+(?:stycznia|lutego|marca|kwietnia|maja|czerwca|lipca|sierpnia|września|października|listopada|grudnia)\s+20\d{2})'
 MONTHS=dict(zip("stycznia lutego marca kwietnia maja czerwca lipca sierpnia września października listopada grudnia".split(),range(1,13)))
 
@@ -75,10 +76,10 @@ def extract_text(text,url,method="html",page=None):
   for m in re.finditer(r'\b(?:'+label+r')\s*(?:wynosi|w\s+wysokości|ustalona\s+na\s+kwotę)?\s*[:–-]?\s*('+AMOUNT+r')\s*(?:zł(?:otych)?|PLN)\b(?!\s*/)',text,re.I):
    # Do not treat quoted previous starting prices, rates, VAT, or sums of multiple lots as certain.
    record(out,key,amount(m[1]),url,method,page)
- for m in re.finditer(r'\b(?:powierzchnia\s+(?:użytkowa\s+(?:lokalu|mieszkania)|lokalu|mieszkania)|pow\.\s*użytkowa\s+(?:lokalu|mieszkania))\s*[:–-]?\s*('+AMOUNT+r')\s*(m²|m2)\b',text,re.I):
-  record(out,"unit_area_m2",amount(m[1]),url,method,page)
- for m in re.finditer(r'\b(?:powierzchnia\s+(?:działki|gruntu|nieruchomości\s+gruntowej)|pow\.\s+działki)\s*[:–-]?\s*('+AMOUNT+r')\s*(m²|m2|ha)\b',text,re.I):
-  n=amount(m[1]);record(out,"land_area_m2",round(n*(10000 if m[2].lower()=="ha" else 1),2) if n else None,url,method,page)
+ for m in re.finditer(r'\b(?:powierzchnia\s+(?:użytkowa\s+(?:lokalu|mieszkania)|lokalu|mieszkania)|pow\.\s*użytkowa\s+(?:lokalu|mieszkania))\s*[:–-]?\s*('+AREA+r')\s*(m²|m2)\b',text,re.I):
+  record(out,"unit_area_m2",float(re.sub(r"\s","",m[1]).replace(",",".")),url,method,page)
+ for m in re.finditer(r'\b(?:powierzchnia\s+(?:działki|gruntu|nieruchomości\s+gruntowej)|pow\.\s+działki)\s*[:–-]?\s*('+AREA+r')\s*(m²|m2|ha)\b',text,re.I):
+  n=float(re.sub(r"\s","",m[1]).replace(",","."));record(out,"land_area_m2",round(n*(10000 if m[2].lower()=="ha" else 1),2) if n else None,url,method,page)
  for m in re.finditer(r'\b(?:działk(?:a|i|ę|ek|ami)|dz\.)\s*(?:ewidencyjn\w*\s*)?(?:nr|numer(?:y)?)\.?\s*[: ]?\s*(\d{1,7}(?:/\d{1,5})?(?:\s*(?:,|i|oraz)\s*\d{1,7}(?:/\d{1,5})?){0,12})',text,re.I):
   for p in re.findall(r'\d+(?:/\d+)?',m[1]):record(out,"parcels",p,url,method,page)
  for m in re.finditer(r'\b[A-Z]{2}\d[A-Z]/\d{8}/\d\b',text):record(out,"land_register",m[0],url,method,page)
@@ -216,7 +217,7 @@ def apply_fields(o,now):
  a=o.get("document_analysis") or {}
  # A document may cover several lots, so never merge its price, area or dates
  # into a single listing if the extracted values conflict or several lots appear.
- if a.get("status") in ("unavailable","unreadable") or a.get("limited"):return
+ if a.get("status") in ("unavailable","unreadable") or a.get("limited") or any(d.get("status")!="text" for d in a.get("documents",[])):return
  try:
   if now-datetime.fromisoformat(a["checked_at"])>timedelta(days=7):return
  except (KeyError,ValueError,TypeError):return
