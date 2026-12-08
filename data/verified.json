@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T21:33:54.767430+00:00",
+  "updated_at": "2026-12-08T00:11:05.238984+00:00",
   "offers": [
     {
       "title": "Jasne mieszkanie ZADBANE Bezpośrednio! 61,53 m z piwnica balkonem Umeblowany",
@@ -10,7 +10,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-12-06T18:02:24.737347+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 353000.0,
       "price_kind": "asking",
       "price_history": [
@@ -48,7 +48,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-12-06T18:01:55.415770+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 95000.0,
       "price_kind": "asking",
       "price_history": [
@@ -87,7 +87,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-12-05T12:10:29.071692+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 7400000.0,
       "price_kind": "asking",
       "price_history": [
@@ -126,7 +126,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-12-04T18:17:21.233917+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 799000.0,
       "price_kind": "asking",
       "price_history": [
@@ -164,7 +164,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-12-04T18:17:17.610158+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 120000.0,
       "price_kind": "asking",
       "price_history": [
@@ -203,7 +203,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-12-04T18:17:11.824861+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 229000.0,
       "price_kind": "asking",
       "price_history": [
@@ -242,7 +242,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-12-04T12:24:23.934491+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 599000.0,
       "price_kind": "asking",
       "price_history": [
@@ -279,7 +279,7 @@
       "query": "Licytacja — kancelaria komornicza Częstochowa",
       "verified_at": null,
       "discovered_at": "2026-12-03T19:15:19.391018+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "source": "Komornik",
       "archived": false,
       "opportunity": {
@@ -303,7 +303,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-12-02T13:24:51.735143+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 239000.0,
       "price_kind": "asking",
       "price_history": [
@@ -340,7 +340,7 @@
       "query": "Pośrednik — ogłoszenie sprzedaży",
       "verified_at": null,
       "discovered_at": "2026-12-02T13:24:19.056335+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "source": "Pośrednik",
       "price_pln": 270000.0,
       "price_kind": "asking",
@@ -381,7 +381,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-12-01T13:26:23.417141+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 145000.0,
       "price_kind": "asking",
       "price_history": [
@@ -419,7 +419,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-12-01T07:39:09.372478+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 2200.0,
       "price_kind": "asking",
       "price_history": [
@@ -451,13 +451,13 @@
     {
       "title": "Domy w zabudowie bliźniaczej, Nowe",
       "url": "https://www.olx.pl/d/oferta/domy-w-zabudowie-blizniaczej-nowe-CID3-ID1dvlN9.html",
-      "description": "Sprzedaż · 930 000 zł · Lubliniec - Odświeżono dzisiaj o 19:29",
+      "description": "Sprzedaż · 930 000 zł · Lubliniec - Odświeżono dnia 07 grudnia 2026",
       "query": "OLX — ogłoszenie sprzedaży",
       "source": "OLX",
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-12-01T00:09:23.875216+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 930000.0,
       "price_kind": "asking",
       "price_history": [
@@ -495,7 +495,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-30T18:20:12.745816+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 305000.0,
       "price_kind": "asking",
       "price_history": [
@@ -528,13 +528,13 @@
     {
       "title": "Działka pod dom/ usługi/ inwestycje z potencjałem w spokojnej części Stradomia | Częstochowa",
       "url": "https://www.olx.pl/d/oferta/dzialka-pod-dom-uslugi-inwestycje-z-potencjalem-w-spokojnej-czesci-stradomia-czestochowa-CID3-ID1diB7D.html",
-      "description": "Sprzedaż · 280 000 zł do negocjacji · Częstochowa, Stradom - Odświeżono dnia 30 listopada 2026",
+      "description": "Sprzedaż · 280 000 zł do negocjacji · Częstochowa, Stradom - Odświeżono dnia 07 grudnia 2026",
       "query": "OLX — ogłoszenie sprzedaży",
       "source": "OLX",
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-30T00:04:27.570347+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 280000.0,
       "price_kind": "asking",
       "price_history": [
@@ -572,7 +572,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-29T12:06:17.395166+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 185000.0,
       "price_kind": "asking",
       "price_history": [
@@ -610,7 +610,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-27T18:07:47.473093+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 83200.0,
       "price_kind": "asking",
       "price_history": [
@@ -647,7 +647,7 @@
       "query": "Pośrednik — ogłoszenie sprzedaży",
       "verified_at": null,
       "discovered_at": "2026-11-27T12:16:43.581179+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "source": "Pośrednik",
       "price_pln": 245000.0,
       "price_kind": "asking",
@@ -688,7 +688,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-27T00:13:43.974287+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 1850000.0,
       "price_kind": "asking",
       "price_history": [
@@ -726,7 +726,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-27T00:13:41.973899+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 215000.0,
       "price_kind": "asking",
       "price_history": [
@@ -764,7 +764,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-26T18:09:16.593403+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 527000.0,
       "price_kind": "asking",
       "price_history": [
@@ -801,7 +801,7 @@
       "query": "Pośrednik — ogłoszenie sprzedaży",
       "verified_at": null,
       "discovered_at": "2026-11-25T18:02:28.575955+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "source": "Pośrednik",
       "location": "Częstochowa",
       "category": "dzialki",
@@ -831,7 +831,7 @@
       "query": "Pośrednik — ogłoszenie sprzedaży",
       "verified_at": null,
       "discovered_at": "2026-11-25T18:02:28.575688+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "source": "Pośrednik",
       "location": "Częstochowa",
       "archived": false,
@@ -861,7 +861,7 @@
       "query": "Pośrednik — ogłoszenie sprzedaży",
       "verified_at": null,
       "discovered_at": "2026-11-25T00:02:18.574999+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "source": "Pośrednik",
       "price_pln": 155000.0,
       "price_kind": "asking",
@@ -901,7 +901,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-24T00:06:16.814014+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 259000.0,
       "price_kind": "asking",
       "price_history": [
@@ -939,7 +939,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-23T12:17:45.098115+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 133000.0,
       "price_kind": "asking",
       "price_history": [
@@ -977,7 +977,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-23T12:17:45.097992+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 117000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1015,7 +1015,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-23T12:17:45.097840+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 117000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1053,7 +1053,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-22T17:57:56.842177+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 445000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1091,7 +1091,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-20T18:14:47.070477+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 120000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1128,7 +1128,7 @@
       "query": "Pośrednik — ogłoszenie sprzedaży",
       "verified_at": null,
       "discovered_at": "2026-11-20T12:12:57.372970+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "source": "Pośrednik",
       "price_pln": 410000.0,
       "price_kind": "asking",
@@ -1168,7 +1168,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:45.593968+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 1500000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1206,7 +1206,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:45.593234+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 625000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1245,7 +1245,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.691694+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 4000000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1283,7 +1283,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.691526+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 150000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1321,7 +1321,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.691348+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 185000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1359,7 +1359,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.690448+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 118000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1397,7 +1397,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.690284+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 117000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1435,7 +1435,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.690112+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 118000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1473,7 +1473,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.689934+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 118000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1511,7 +1511,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:35.063194+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 350000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1550,7 +1550,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:17.789510+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 298700.0,
       "price_kind": "asking",
       "price_history": [
@@ -1588,7 +1588,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:12.125197+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 150000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1626,7 +1626,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:12.125546+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 1200000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1664,7 +1664,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:12.125715+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 360000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1702,7 +1702,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:12.126641+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 165000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1733,7 +1733,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:12.127524+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 116000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1771,7 +1771,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-20T12:13:05.353366+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 1390000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1809,7 +1809,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-20T12:13:07.663250+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 890000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1847,7 +1847,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:47.765165+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 110000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1879,13 +1879,13 @@
     {
       "title": "Dzialka budowlana ,ul. Dworska , Myszków ,1200m2",
       "url": "https://www.olx.pl/d/oferta/dzialka-budowlana-ul-dworska-myszkow-1200m2-CID3-ID1cXRcj.html",
-      "description": "Sprzedaż · 144 000 zł · Myszków - Odświeżono dzisiaj o 15:55",
+      "description": "Sprzedaż · 144 000 zł · Myszków - Odświeżono dnia 07 grudnia 2026",
       "query": "OLX — ogłoszenie sprzedaży",
       "source": "OLX",
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:47.764903+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 144000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1924,7 +1924,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-22T11:58:59.477603+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 220000.0,
       "price_kind": "asking",
       "price_history": [
@@ -1962,7 +1962,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:26.014515+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 1250000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2001,7 +2001,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:26.014215+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 95000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2039,7 +2039,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-23T12:16:56.989103+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 349000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2071,13 +2071,13 @@
     {
       "title": "Dom Klobuck z działką",
       "url": "https://www.olx.pl/d/oferta/dom-klobuck-z-dzialka-CID3-ID1dirl3.html",
-      "description": "Sprzedaż · 230 000 zł · Kłobuck - Odświeżono dzisiaj o 19:56",
+      "description": "Sprzedaż · 230 000 zł · Kłobuck - Odświeżono dnia 07 grudnia 2026",
       "query": "OLX — ogłoszenie sprzedaży",
       "source": "OLX",
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-16T23:58:10.479176+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 230000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2115,7 +2115,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:23.338663+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 395000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2154,7 +2154,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-26T12:19:40.144738+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 389000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2192,7 +2192,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-25T18:03:46.249977+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 285000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2230,7 +2230,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-20T18:15:11.280875+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 240000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2268,7 +2268,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-19T18:10:11.713992+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 320000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2312,7 +2312,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-17T18:13:58.536226+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 369000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2350,7 +2350,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:42.638173+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 405000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2388,7 +2388,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:42.638003+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 220000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2420,13 +2420,13 @@
     {
       "title": "Mieszkanie na sprzedaż - Myszków Leśna - 48m w pełni wyposażone mieszkanie z dużą kuchnią",
       "url": "https://www.olx.pl/d/oferta/mieszkanie-na-sprzedaz-myszkow-lesna-48m-w-pelni-wyposazone-mieszkanie-z-duza-kuchnia-CID3-ID1dhf5y.html",
-      "description": "Sprzedaż · 365 000 zł · Myszków - Odświeżono dzisiaj o 10:24",
+      "description": "Sprzedaż · 365 000 zł · Myszków - Odświeżono dnia 07 grudnia 2026",
       "query": "OLX — ogłoszenie sprzedaży",
       "source": "OLX",
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:42.637154+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 365000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2464,7 +2464,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:42.635782+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 299000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2508,7 +2508,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:37.155120+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 759000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2546,7 +2546,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:37.154483+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 350000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2584,7 +2584,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.691181+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 500000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2622,7 +2622,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:17.788467+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 285000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2660,7 +2660,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-23T18:14:16.789716+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 395000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2698,7 +2698,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-22T11:59:24.718519+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 405000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2736,7 +2736,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-20T12:13:29.117092+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 325000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2774,7 +2774,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:35.064174+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 159000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2812,7 +2812,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:42.635977+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 330000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2851,7 +2851,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-29T18:03:06.043882+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 32000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2890,7 +2890,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-29T18:03:10.795873+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 680000.0,
       "price_kind": "asking",
       "price_history": [
@@ -2927,7 +2927,7 @@
       "query": "Licytacja — kancelaria komornicza Częstochowa",
       "verified_at": null,
       "discovered_at": "2026-11-26T12:19:02.204817+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "source": "Komornik",
       "archived": false,
       "opportunity": {
@@ -2950,7 +2950,7 @@
       "query": "Licytacja — kancelaria komornicza Częstochowa",
       "verified_at": null,
       "discovered_at": "2026-11-07T22:04:00.345385+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "source": "Komornik",
       "archived": false,
       "opportunity": {
@@ -2972,7 +2972,7 @@
       "query": "Licytacja — kancelaria komornicza Częstochowa",
       "verified_at": null,
       "discovered_at": "2026-11-07T22:04:00.345486+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "source": "Komornik",
       "archived": false,
       "opportunity": {
@@ -2994,7 +2994,7 @@
       "query": "Licytacja — kancelaria komornicza Częstochowa",
       "verified_at": null,
       "discovered_at": "2026-11-07T22:04:00.345565+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "source": "Komornik",
       "category": "domy",
       "archived": false,
@@ -3020,7 +3020,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-21T12:00:18.469047+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 54000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3059,7 +3059,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:39.690991+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 1400000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3098,7 +3098,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-17T18:13:28.342792+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 352000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3136,7 +3136,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:14:53.154933+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 530000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3180,7 +3180,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:17.790613+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 3500000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3219,7 +3219,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:17.788902+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 175000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3251,13 +3251,13 @@
     {
       "title": "Działka inwestycyjna",
       "url": "https://www.olx.pl/d/oferta/dzialka-inwestycyjna-CID3-ID1bVO8z.html",
-      "description": "Sprzedaż · 4 000 000 zł · Częstochowa, Raków - Odświeżono dzisiaj o 17:39",
+      "description": "Sprzedaż · 4 000 000 zł · Częstochowa, Raków - Odświeżono dnia 07 grudnia 2026",
       "query": "OLX — ogłoszenie sprzedaży",
       "source": "OLX",
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:17.787840+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 4000000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3295,7 +3295,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-30T18:19:56.127792+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 470000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3333,7 +3333,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-12-03T19:15:30.278021+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 55000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3371,7 +3371,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:35.063747+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 250000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3408,7 +3408,7 @@
       "source": "BIP Blachownia",
       "verified_at": null,
       "discovered_at": "2026-11-19T12:16:57.323202+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "archived": false,
       "opportunity": {
         "score": null,
@@ -3431,7 +3431,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:47.766314+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 100000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3469,7 +3469,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:42.636373+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 245000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3505,7 +3505,7 @@
       "query": "Pośrednik — ogłoszenie sprzedaży",
       "verified_at": null,
       "discovered_at": "2026-11-25T18:02:28.576171+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "source": "Pośrednik",
       "price_pln": 65000.0,
       "price_kind": "asking",
@@ -3546,7 +3546,7 @@
       "category": "domy",
       "verified_at": null,
       "discovered_at": "2026-11-30T18:19:47.989221+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 1450000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3584,7 +3584,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:47.766710+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 120000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3622,7 +3622,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-12-02T13:24:38.576063+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 260000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3660,7 +3660,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T23:58:08.210474+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 277300.0,
       "price_kind": "asking",
       "price_history": [
@@ -3699,7 +3699,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:20.924817+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 330000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3737,7 +3737,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-18T00:04:47.371551+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 380000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3775,7 +3775,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-20T06:22:02.868121+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 50000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3813,7 +3813,7 @@
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-12-07T00:00:40.946596+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 169000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3845,13 +3845,13 @@
     {
       "title": "Mieszkanie 2P | 47,5m² | Brylantowe Osiedle | Garaż podziemny | Parkitka | Bezpośrednio",
       "url": "https://www.olx.pl/d/oferta/mieszkanie-2p-47-5m-brylantowe-osiedle-garaz-podziemny-parkitka-bezposrednio-CID3-ID1bmKEm.html",
-      "description": "Sprzedaż · 385 000 zł · Częstochowa, Parkitka - Odświeżono dzisiaj o 08:59",
+      "description": "Sprzedaż · 385 000 zł · Częstochowa, Parkitka - Odświeżono dnia 07 grudnia 2026",
       "query": "OLX — ogłoszenie sprzedaży",
       "source": "OLX",
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:14:53.153339+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 385000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3889,13 +3889,13 @@
     {
       "title": "OSTATNIA z 3 niezabudowana działka . W całości budowlana , uzbrojona w przyłącze wody i prądu w Myszkowie ul. Żarecka 10 M z MPZT .",
       "url": "https://www.olx.pl/d/oferta/ostatnia-z-3-niezabudowana-dzialka-w-calosci-budowlana-uzbrojona-w-przylacze-wody-i-pradu-w-myszkowie-ul-zarecka-10-m-z-mpzt-CID3-ID19Tx9J.html",
-      "description": "Sprzedaż · 210 000 zł do negocjacji · Myszków - Dzisiaj o 11:07",
+      "description": "Sprzedaż · 210 000 zł do negocjacji · Myszków - 07 grudnia 2026",
       "query": "OLX — ogłoszenie sprzedaży",
       "source": "OLX",
       "category": "dzialki",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:47.766487+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 210000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3927,13 +3927,13 @@
     {
       "title": "Przestronne 3-pokojowe mieszkanie 54 m² z balkonem i piwnicą – spokojna okolica, do własnej aranżacji",
       "url": "https://www.olx.pl/d/oferta/przestronne-3-pokojowe-mieszkanie-54-m-z-balkonem-i-piwnica-spokojna-okolica-do-wlasnej-aranzacji-CID3-ID1bhL0Y.html",
-      "description": "Sprzedaż · 300 000 zł · Myszków - Dzisiaj o 13:40",
+      "description": "Sprzedaż · 300 000 zł · Myszków - 07 grudnia 2026",
       "query": "OLX — ogłoszenie sprzedaży",
       "source": "OLX",
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:15:42.637830+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 300000.0,
       "price_kind": "asking",
       "price_history": [
@@ -3972,7 +3972,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-27T00:13:08.184159+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 640000.0,
       "price_kind": "asking",
       "price_history": [
@@ -4011,7 +4011,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-25T12:21:32.800696+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 480000.0,
       "price_kind": "asking",
       "price_history": [
@@ -4055,7 +4055,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-16T18:14:53.153173+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 504000.0,
       "price_kind": "asking",
       "price_history": [
@@ -4099,7 +4099,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-19T23:59:10.592888+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 459000.0,
       "price_kind": "asking",
       "price_history": [
@@ -4138,7 +4138,7 @@
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-11-22T23:57:49.704807+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 640000.0,
       "price_kind": "asking",
       "price_history": [
@@ -4176,13 +4176,13 @@
     {
       "title": "Sprzedam Mieszkanie",
       "url": "https://www.olx.pl/d/oferta/sprzedam-mieszkanie-CID3-ID1dCBhS.html",
-      "description": "Sprzedaż · 115 430 zł do negocjacji · Lubliniec - Dzisiaj o 19:18",
+      "description": "Sprzedaż · 115 430 zł do negocjacji · Lubliniec - 07 grudnia 2026",
       "query": "OLX — ogłoszenie sprzedaży",
       "source": "OLX",
       "category": "mieszkania",
       "verified_at": null,
       "discovered_at": "2026-12-07T21:14:25.320801+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
       "price_pln": 115430.0,
       "price_kind": "asking",
       "price_history": [
@@ -4208,6 +4208,1868 @@
         ],
         "checks": [
           "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "Wykaz nieruchomości lokalowej przeznaczonej do zbycia, stanowiący załącznik do zarządzenia nr 1406.2026 Prezydenta Miasta Częstochowy z 26 listopada 2026 r., Częstochowa: ul. Nadrzeczna 51.",
+      "url": "https://bip.czestochowa.pl/artykul/71547/1192721/wykaz-nieruchomosci-lokalowej-przeznaczonej-do-zbycia-stanowiacy-zalacznik-do-zarzadzenia-nr-1406-2026-prezydenta-miasta-czestochowy-z-26-listopada-2026-r-czestochowa-ul-nadrzeczna-51",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Częstochowa",
+      "location": "Częstochowa",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:48.204289+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "archived": false,
+      "geo": {
+        "lat": 50.79646,
+        "lon": 19.12409,
+        "distance_km": 11.4,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "Przetargi w dniu 4 lutego 2027 r. na sprzedaż prawa użytkowania wieczystego nieruchomości przysługującego Gminie Miasto Częstochowa na gruncie stanowiącym własność Skarbu Państwa wraz z prawem własności budynków i urządzeń, Częstochowa: ul.",
+      "url": "https://bip.czestochowa.pl/artykul/71547/1192720/przetargi-w-dniu-4-lutego-2027-r-na-sprzedaz-prawa-uzytkowania-wieczystego-nieruchomosci-przyslugujacego-gminie-miasto-czestochowa-na-gruncie-stanowiacym-wlasnosc-skarbu-panstwa-wraz-z-prawem-wlasnosci-budynkow-i-urzadzen-czestochowa-ul-przejazdowa-oraz-sprzedaz-nieruchomosci-gminy-miasto-czestochowa-czestochowa-ul-marszalka-jozefa-pilsudskiego-3-ul-boleslawa-limanowskiego-ul-podmiejska",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Częstochowa",
+      "location": "Częstochowa",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:48.205004+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "deadline": "2027-02-04",
+      "archived": false,
+      "geo": {
+        "lat": 50.79646,
+        "lon": 19.12409,
+        "distance_km": 11.4,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "Wykaz nieruchomości przeznaczonej do zbycia, stanowiącej własność Skarbu Państwa oddanej w użytkowanie wieczyste, stanowiący załącznik do zarządzenia nr 1399.2026 Prezydenta Miasta Częstochowy z 23 listopada 2026 r., Częstochowa: ul. Bór 67",
+      "url": "https://bip.czestochowa.pl/artykul/71547/1192696/wykaz-nieruchomosci-przeznaczonej-do-zbycia-stanowiacej-wlasnosc-skarbu-panstwa-oddanej-w-uzytkowanie-wieczyste-stanowiacy-zalacznik-do-zarzadzenia-nr-1399-2026-prezydenta-miasta-czestochowy-z-23-listopada-2026-r-czestochowa-ul-bor-67-69-dzialki-nr-nr-1-37-6-9-6-11-w-obrebie-315",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Częstochowa",
+      "location": "Częstochowa",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:48.205083+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "archived": false,
+      "geo": {
+        "lat": 50.79646,
+        "lon": 19.12409,
+        "distance_km": 11.4,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "Wykaz nieruchomości przeznaczonej do zbycia, stanowiącej własność Gminy Miasto Częstochowa, stanowiący załącznik do zarządzenia nr 930.2026 Prezydenta Miasta Częstochowy z dnia 6 lutego 2026 r., Częstochowa: ul. gen. Władysława Sikorskiego,",
+      "url": "https://bip.czestochowa.pl/artykul/71547/1192689/wykaz-nieruchomosci-przeznaczonej-do-zbycia-stanowiacej-wlasnosc-gminy-miasto-czestochowa-stanowiacy-zalacznik-do-zarzadzenia-nr-930-2026-prezydenta-miasta-czestochowy-z-dnia-6-lutego-2026-r-czestochowa-ul-gen-wladyslawa-sikorskiego-dzialka-nr-3-20-w-obrebie-82",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Częstochowa",
+      "location": "Częstochowa",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:48.205150+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "archived": false,
+      "geo": {
+        "lat": 50.79646,
+        "lon": 19.12409,
+        "distance_km": 11.4,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "Wykaz nieruchomości stanowiącej własność Skarbu Państwa, przeznaczonej do zbycia, stanowiący załącznik do zarządzenia nr 1284.2026 Prezydenta Miasta Częstochowy z dnia 4 września 2026 r., Częstochowa: ul. Strefowa, działka nr 42 w obrębie 1",
+      "url": "https://bip.czestochowa.pl/artykul/71547/1191842/wykaz-nieruchomosci-stanowiacej-wlasnosc-skarbu-panstwa-przeznaczonej-do-zbycia-stanowiacy-zalacznik-do-zarzadzenia-nr-1284-2026-prezydenta-miasta-czestochowy-z-dnia-4-wrzesnia-2026-r-czestochowa-ul-strefowa-dzialka-nr-42-w-obrebie-143-ul-strefowa-dzialka-nr-43-w-obrebie-143-ul-strefowa-dzialka-nr-51-w-obrebie-143-dzialka-nr-1-17-w-obrebie-194-oraz-dzialka-nr-4-40-w-obrebie-195",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Częstochowa",
+      "location": "Częstochowa",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:48.205304+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.79646,
+        "lon": 19.12409,
+        "distance_km": 11.4,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "Wykaz nieruchomości przeznaczonej do zbycia, stanowiącej własność Gminy Miasto Częstochowa, stanowiący załącznik do zarządzenia nr 838.2025 Prezydenta Miasta Częstochowy z dnia 9 grudnia 2025 r., Częstochowa: ul. Podmiejska, działka nr 44/2",
+      "url": "https://bip.czestochowa.pl/artykul/71547/1191579/wykaz-nieruchomosci-przeznaczonej-do-zbycia-stanowiacej-wlasnosc-gminy-miasto-czestochowa-stanowiacy-zalacznik-do-zarzadzenia-nr-838-2025-prezydenta-miasta-czestochowy-z-dnia-9-grudnia-2025-r-czestochowa-ul-podmiejska-dzialka-nr-44-2-w-obrebie-329",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Częstochowa",
+      "location": "Częstochowa",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:48.205380+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.79646,
+        "lon": 19.12409,
+        "distance_km": 11.4,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "Wykaz nieruchomości przeznaczonej do zbycia w udziale wynoszącym 1/32 części, stanowiącym własność Gminy Miasto Częstochowa, stanowiący załącznik do zarządzenia nr 1240.2026 Prezydenta Miasta Częstochowy z 3 sierpnia 2026 r., Częstochowa: u",
+      "url": "https://bip.czestochowa.pl/artykul/71547/1191457/wykaz-nieruchomosci-przeznaczonej-do-zbycia-w-udziale-wynoszacym-1-32-czesci-stanowiacym-wlasnosc-gminy-miasto-czestochowa-stanowiacy-zalacznik-do-zarzadzenia-nr-1240-2026-prezydenta-miasta-czestochowy-z-3-sierpnia-2026-r-czestochowa-ul-drzewna-5-dzialka-nr-104-w-obrebie-427-gnaszyn-dolny",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Częstochowa",
+      "location": "Częstochowa",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:48.205458+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "archived": false,
+      "geo": {
+        "lat": 50.79646,
+        "lon": 19.12409,
+        "distance_km": 11.4,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Udział / współwłasność",
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "Burmistrz  Miasta  Lublińca ogłasza  I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu u zbiegu ul. Marii Curie Skłodowskiej i Zachodniej Obwodnicy Mi",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=27675&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.491686+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu w rejonie ul. KLONOWEJ",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=27494&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.491780+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy ul. Marii Curie Skłodowskiej (1809/51)",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=27241&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.491846+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy ul. JAWOROWEJ",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=27155&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.491906+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "I przetarg ustny nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy ul. płk. Wacława Wilniewczyca.",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=27061&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.491961+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy ul. Marii Curie Skłodowskiej (dz.1808/51)",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=26836&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.492036+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowych, stanowiących własność Gminy Lubliniec, położonych w Lublińcu przy ul. Wojciecha KILARA",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=26826&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.492092+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "IV przetarg ustny nieograniczony (licytacja) na sprzedaż nieruchomości lokalowej przy ul. Mickiewicza 9/6 w Lublińcu, stanowiącej własność Gminy Lubliniec",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=26798&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.492148+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "Burmistrz  Miasta  Lublińca ogłasza  I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy ul. LISOWICKIEJ",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=26778&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.492206+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "Burmistrz Miasta Lublińca ogłasza I przetarg ustny nieograniczony na sprzedaż nieruchomości, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy ul. TARGOWEJ",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=26699&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.492263+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości zabudowanej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy ul. ROBOTNICZEJ (dz. 1550/4)",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=26688&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.492317+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "III przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowych, stanowiących własność Gminy Lubliniec, położonych w Lublińcu przy ul. Czesława Niemena",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=26579&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.492383+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "III przetarg ustny nieograniczony (licytacja) na sprzedaż nieruchomości lokalowej przy ul. Mickiewicza 9/6 w Lublińcu, stanowiącej własność Gminy Lubliniec",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=26562&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.492436+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "III przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowej,  stanowiącej własność Gminy Lubliniec,  położonej w Lublińcu w rejonie ul. KLONOWEJ",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=26365&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.492490+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "Lista osób  (podmiotów) zakwalifikowanych do I przetargu  ustnego ograniczonego na sprzedaż   nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec,  położonej w Lublińcu  przy ul. Rolniczej, wyznaczonego na dzień 10 grudnia 2025r.",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=26362&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.492554+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "II przetarg ustny nieograniczony (licytacja) na sprzedaż nieruchomości lokalowej przy ul. Mickiewicza 9/6 w Lublińcu, stanowiącej własność Gminy Lubliniec",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=26300&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.492609+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "II przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowych, stanowiących własność Gminy Lubliniec, położonych w Lublińcu przy ul. Czesława Niemena",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=26282&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.492662+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "I przetarg ustny nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec,  położonej w Lublińcu w rejonie ul. OLESKIEJ",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=26179&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.492713+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "III przetarg ustny ograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy ul. ROLNICZEJ",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=26153&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.492762+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "II przetarg ustny nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy ul. Władysława SZPILMANA.",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25984&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.492811+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "I przetarg ustny nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec,  położonej w Lublińcu w rejonie ul. ROBOTNICZEJ.",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25879&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.492861+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowych, stanowiących własność Gminy Lubliniec,  położonych w Lublińcu przy ul. Czesława Niemena.",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25878&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.492912+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "I przetarg ustny nieograniczony (licytacja) na sprzedaż nieruchomości lokalowej przy ul. Mickiewicza 9/6 w Lublińcu, stanowiącej własność Gminy Lubliniec",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25872&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.492963+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "Burmistrz Miasta Lublińca ogłasza I przetarg ustny nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec,  położonej w Lublińcu przy ul. KOKOTEK.",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25794&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.493026+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "I przetarg ustny nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec,  położonej w Lublińcu przy ul. Kazimierza i Wiktorii Niegolewskich.",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25793&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.493078+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "II przetarg ustny ograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy ul. ROLNICZEJ",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25726&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.493127+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "II przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowej,  stanowiącej własność Gminy Lubliniec,  położonej w Lublińcu w rejonie ul. KLONOWEJ",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25725&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.493180+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "I przetarg ustny nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy ul. Władysława Szpilmana",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25621&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.493231+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "Burmistrz  Miasta  Lublińca ogłasza I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości zabudowanej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy Pl. K. MAŃKI 10",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25515&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.493297+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowych, stanowiących własność Gminy Lubliniec, położonych w Lublińcu przy ul. PUSTA KUŹNICA",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25488&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.493360+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowej,  stanowiącej własność Gminy Lubliniec, położonej w Lublińcu w rejonie ul. KLONOWEJ",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25445&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.493428+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "Lista podmiotów zakwalifikowanych do I przetargu  ustnego ograniczonego na sprzedaż   nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec,  położonej w Lublińcu  przy ul. OLESKIEJ",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25271&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.493484+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "I przetarg ustny ograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy ul. ROLNICZEJ",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25181&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.493535+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "I przetarg ustny nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy ul. OLESKIEJ",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25097&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.493584+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "I przetarg ustny ograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu w rejonie ul. OLESKIEJ",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25096&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.493630+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "Burmistrz  Miasta  Lublińca ogłasza I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowych, stanowiących własność Gminy Lubliniec, położonych w Lublińcu przy ul. ROBOTNICZEJ",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25007&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.493686+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "IV przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowych, stanowiących własność Gminy Lubliniec, położonych w Lublińcu przy ul. Czesława Niemena",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=24977&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.493739+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec,  położonej w Lublińcu  przy ul.  Pustej",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=24976&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.493793+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "II przetarg pisemny nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy ul. Władysława Szpilmana",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=24787&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.493843+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "II przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowych, stanowiących własność Gminy Lubliniec,  położonych w Lublińcu przy ul. STEFANA KISIELEWSKIEGO",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=24772&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.493895+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowych, stanowiących własność Gminy Lubliniec,  położonych w Lublińcu   przy ul.  Pustej",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=24687&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.493946+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "III prztarg ustny nieograniczony(licytacja) na sprzedaż nieruchomości lokalowej przy ul. Paderewskiego 12/16 w Lublińcu",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=24601&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.493994+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "III prztarg ustny nieograniczony(licytacja) na sprzedaż nieruchomości lokalowej przy ul. Oświęcimskiej 19/12 w Lublińcu",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=24600&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.494039+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "III przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowych, stanowiących własność Gminy Lubliniec,  położonych w Lublińcu   przy ul.  Czesława Niemena",
+      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=24532&idmp=93&r=r",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Lubliniec",
+      "location": "Lubliniec",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:14:49.494089+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.66897,
+        "lon": 18.6844,
+        "distance_km": 23.2,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "BURMISTRZ KŁOBUCKA OGŁASZA czwarty przetarg ustny nieograniczony na sprzedaż nieruchomości gruntowej niezabudowanej, położonej w Kłobucku przy ul. Srebrnej /Nr sprawy /GPN.6840.003.2025/",
+      "url": "https://gminaklobuck.pl/ogloszenie/burmistrz-klobucka-oglasza-czwarty-przetarg-ustny-nieograniczony-na-sprzedaz-nieruchomosci-gruntowej-niezabudowanej-polozonej-w-klobucku-przy-ul-srebrnej-nr-sprawy-gpn68400032025-742",
+      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
+      "query": "BIP — sprzedaż nieruchomości",
+      "source": "BIP Kłobuck",
+      "location": "Kłobuck",
+      "verified_at": null,
+      "discovered_at": "2026-12-07T21:24:17.211891+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "category": "dzialki",
+      "archived": false,
+      "geo": {
+        "lat": 50.90081,
+        "lon": 18.93674,
+        "distance_km": 13.6,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "Kawalerka po generalnym remoncie – nowe instalacje, wysoki standard - Częstochowa, ul Skrzyneckiego",
+      "url": "https://www.olx.pl/d/oferta/kawalerka-po-generalnym-remoncie-nowe-instalacje-wysoki-standard-czestochowa-ul-skrzyneckiego-CID3-ID1c99ET.html",
+      "description": "Sprzedaż · 218 000 zł · Częstochowa, Tysiąclecie - 19 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-12-04T01:27:58.449925+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "price_pln": 218000.0,
+      "price_kind": "asking",
+      "price_history": [
+        {
+          "at": "2026-12-07T21:13:32.900099+00:00",
+          "price_pln": 218000.0
+        }
+      ],
+      "location": "Częstochowa",
+      "archived": false,
+      "geo": {
+        "lat": 50.79646,
+        "lon": 19.12409,
+        "distance_km": 11.4,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "Mieszkanie na sprzedaż - tysiąclecie, blisko uczelni",
+      "url": "https://www.olx.pl/d/oferta/mieszkanie-na-sprzedaz-tysiaclecie-blisko-uczelni-CID3-ID1dxN9R.html",
+      "description": "Sprzedaż · 190 000 zł · Częstochowa, Tysiąclecie - Odświeżono dnia 06 grudnia 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-12-02T13:24:31.815123+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "price_pln": 190000.0,
+      "price_kind": "asking",
+      "price_history": [
+        {
+          "at": "2026-12-07T21:13:32.900099+00:00",
+          "price_pln": 190000.0
+        }
+      ],
+      "location": "Częstochowa",
+      "archived": false,
+      "geo": {
+        "lat": 50.79646,
+        "lon": 19.12409,
+        "distance_km": 11.4,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "Mieszkanie M4 3 pokojowe tysiaclecie",
+      "url": "https://www.olx.pl/d/oferta/mieszkanie-m4-3-pokojowe-tysiaclecie-CID3-ID1cMjrC.html",
+      "description": "Sprzedaż · 430 000 zł do negocjacji · Częstochowa, Tysiąclecie - 14 listopada 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-16T18:15:13.859107+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "price_pln": 430000.0,
+      "price_kind": "asking",
+      "price_history": [
+        {
+          "at": "2026-12-07T21:13:32.900099+00:00",
+          "price_pln": 430000.0
+        }
+      ],
+      "location": "Częstochowa",
+      "archived": false,
+      "geo": {
+        "lat": 50.79646,
+        "lon": 19.12409,
+        "distance_km": 11.4,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "Mieszkanie 35,6 m² z windą – Częstochowa centrum – idealne pod wynajem + projekt",
+      "url": "https://www.olx.pl/d/oferta/mieszkanie-35-6-m-z-winda-czestochowa-centrum-idealne-pod-wynajem-projekt-CID3-ID1dmT4b.html",
+      "description": "Sprzedaż · 183 900 zł do negocjacji · Częstochowa, Stare Miasto - Odświeżono dnia 07 grudnia 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-11-20T18:14:43.342168+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "price_pln": 183900.0,
+      "price_kind": "asking",
+      "price_history": [
+        {
+          "at": "2026-12-07T21:13:32.900099+00:00",
+          "price_pln": 183900.0
+        }
+      ],
+      "location": "Częstochowa",
+      "archived": false,
+      "area_m2": 35.6,
+      "geo": {
+        "lat": 50.79646,
+        "lon": 19.12409,
+        "distance_km": 11.4,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Sprawdź etap inwestycji i zakres ceny",
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "NOWE 60m / NISKI czynsz / parking / do wydzielenia pokój M4",
+      "url": "https://www.olx.pl/d/oferta/nowe-60m-niski-czynsz-parking-do-wydzielenia-pokoj-m4-CID3-ID1dBbxf.html",
+      "description": "Sprzedaż · 300 000 zł · Częstochowa, Śródmieście - 06 grudnia 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-12-06T12:05:55.221499+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "price_pln": 300000.0,
+      "price_kind": "asking",
+      "price_history": [
+        {
+          "at": "2026-12-07T21:13:32.900099+00:00",
+          "price_pln": 300000.0
+        }
+      ],
+      "location": "Częstochowa",
+      "archived": false,
+      "geo": {
+        "lat": 50.79646,
+        "lon": 19.12409,
+        "distance_km": 11.4,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "2- pokojowe mieszkanie w Częstochowie",
+      "url": "https://www.olx.pl/d/oferta/2-pokojowe-mieszkanie-w-czestochowie-CID3-ID1dyLgt.html",
+      "description": "Sprzedaż · 291 954 zł · Częstochowa, Śródmieście - Odświeżono dnia 07 grudnia 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-12-03T13:31:35.143728+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "price_pln": 291954.0,
+      "price_kind": "asking",
+      "price_history": [
+        {
+          "at": "2026-12-07T21:13:32.900099+00:00",
+          "price_pln": 291954.0
+        }
+      ],
+      "location": "Częstochowa",
+      "archived": false,
+      "geo": {
+        "lat": 50.79646,
+        "lon": 19.12409,
+        "distance_km": 11.4,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "Mieszkanie 42,21 m² z windą – centrum Częstochowy, Garibaldiego – projekt",
+      "url": "https://www.olx.pl/d/oferta/mieszkanie-42-21-m-z-winda-centrum-czestochowy-garibaldiego-projekt-CID3-ID1dmTor.html",
+      "description": "Sprzedaż · 219 900 zł do negocjacji · Częstochowa, Stare Miasto - Odświeżono dnia 07 grudnia 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-12-01T19:08:25.523242+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "price_pln": 219900.0,
+      "price_kind": "asking",
+      "price_history": [
+        {
+          "at": "2026-12-07T21:13:32.900099+00:00",
+          "price_pln": 219900.0
+        }
+      ],
+      "location": "Częstochowa",
+      "archived": false,
+      "area_m2": 42.21,
+      "geo": {
+        "lat": 50.79646,
+        "lon": 19.12409,
+        "distance_km": 11.4,
+        "precision": "locality"
+      },
+      "opportunity": {
+        "score": null,
+        "basis": "insufficient",
+        "confidence": "brak danych",
+        "reasons": [
+          "Za mało porównywalnych danych do punktowej oceny."
+        ],
+        "checks": [
+          "Sprawdź etap inwestycji i zakres ceny",
+          "Potwierdź aktualność, stan prawny i techniczny u źródła."
+        ]
+      }
+    },
+    {
+      "title": "Mieszkanie 72 m2 Osiedle Kameralna Lwowska Częstochowa",
+      "url": "https://www.olx.pl/d/oferta/mieszkanie-72-m2-osiedle-kameralna-lwowska-czestochowa-CID3-ID1cynBC.html",
+      "description": "Sprzedaż · 586 845 zł · Częstochowa, Lisiniec - 06 grudnia 2026",
+      "query": "OLX — ogłoszenie sprzedaży",
+      "source": "OLX",
+      "category": "mieszkania",
+      "verified_at": null,
+      "discovered_at": "2026-12-06T12:05:55.218780+00:00",
+      "last_seen_at": "2026-12-08T00:11:05.238984+00:00",
+      "price_pln": 586845.0,
+      "price_kind": "asking",
+      "price_history": [
+        {
+          "at": "2026-12-07T21:13:32.900099+00:00",
+          "price_pln": 586845.0
+        }
+      ],
+      "location": "Częstochowa",
+      "archived": false,
+      "area_m2": 72.0,
+      "geo": {
+        "lat": 50.79646,
+        "lon": 19.12409,
+        "distance_km": 11.4,
+        "precision": "locality"
+      },
+      "relative_price_pct": -4.5,
+      "comparable_count": 5,
+      "comparable_basis": "mieszkania",
+      "opportunity": {
+        "score": 56,
+        "basis": "comparable",
+        "confidence": "ograniczona",
+        "reasons": [
+          "Grupa porównawcza: mieszkania.",
+          "Cena za m² poniżej mediany o 4.5% (n=5, ceny ofertowe)."
+        ],
+        "checks": [
+          "Potwierdź aktualność, stan prawny i techniczny u źródła.",
+          "Brak pełnej korekty za stan, standard, mikrolokalizację i warunki sprzedaży."
         ]
       }
     },
@@ -4988,1868 +6850,6 @@
         ],
         "checks": [
           "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "Wykaz nieruchomości lokalowej przeznaczonej do zbycia, stanowiący załącznik do zarządzenia nr 1406.2026 Prezydenta Miasta Częstochowy z 26 listopada 2026 r., Częstochowa: ul. Nadrzeczna 51.",
-      "url": "https://bip.czestochowa.pl/artykul/71547/1192721/wykaz-nieruchomosci-lokalowej-przeznaczonej-do-zbycia-stanowiacy-zalacznik-do-zarzadzenia-nr-1406-2026-prezydenta-miasta-czestochowy-z-26-listopada-2026-r-czestochowa-ul-nadrzeczna-51",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Częstochowa",
-      "location": "Częstochowa",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:48.204289+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "archived": false,
-      "geo": {
-        "lat": 50.79646,
-        "lon": 19.12409,
-        "distance_km": 11.4,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "Przetargi w dniu 4 lutego 2027 r. na sprzedaż prawa użytkowania wieczystego nieruchomości przysługującego Gminie Miasto Częstochowa na gruncie stanowiącym własność Skarbu Państwa wraz z prawem własności budynków i urządzeń, Częstochowa: ul.",
-      "url": "https://bip.czestochowa.pl/artykul/71547/1192720/przetargi-w-dniu-4-lutego-2027-r-na-sprzedaz-prawa-uzytkowania-wieczystego-nieruchomosci-przyslugujacego-gminie-miasto-czestochowa-na-gruncie-stanowiacym-wlasnosc-skarbu-panstwa-wraz-z-prawem-wlasnosci-budynkow-i-urzadzen-czestochowa-ul-przejazdowa-oraz-sprzedaz-nieruchomosci-gminy-miasto-czestochowa-czestochowa-ul-marszalka-jozefa-pilsudskiego-3-ul-boleslawa-limanowskiego-ul-podmiejska",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Częstochowa",
-      "location": "Częstochowa",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:48.205004+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "deadline": "2027-02-04",
-      "archived": false,
-      "geo": {
-        "lat": 50.79646,
-        "lon": 19.12409,
-        "distance_km": 11.4,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "Wykaz nieruchomości przeznaczonej do zbycia, stanowiącej własność Skarbu Państwa oddanej w użytkowanie wieczyste, stanowiący załącznik do zarządzenia nr 1399.2026 Prezydenta Miasta Częstochowy z 23 listopada 2026 r., Częstochowa: ul. Bór 67",
-      "url": "https://bip.czestochowa.pl/artykul/71547/1192696/wykaz-nieruchomosci-przeznaczonej-do-zbycia-stanowiacej-wlasnosc-skarbu-panstwa-oddanej-w-uzytkowanie-wieczyste-stanowiacy-zalacznik-do-zarzadzenia-nr-1399-2026-prezydenta-miasta-czestochowy-z-23-listopada-2026-r-czestochowa-ul-bor-67-69-dzialki-nr-nr-1-37-6-9-6-11-w-obrebie-315",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Częstochowa",
-      "location": "Częstochowa",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:48.205083+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "archived": false,
-      "geo": {
-        "lat": 50.79646,
-        "lon": 19.12409,
-        "distance_km": 11.4,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "Wykaz nieruchomości przeznaczonej do zbycia, stanowiącej własność Gminy Miasto Częstochowa, stanowiący załącznik do zarządzenia nr 930.2026 Prezydenta Miasta Częstochowy z dnia 6 lutego 2026 r., Częstochowa: ul. gen. Władysława Sikorskiego,",
-      "url": "https://bip.czestochowa.pl/artykul/71547/1192689/wykaz-nieruchomosci-przeznaczonej-do-zbycia-stanowiacej-wlasnosc-gminy-miasto-czestochowa-stanowiacy-zalacznik-do-zarzadzenia-nr-930-2026-prezydenta-miasta-czestochowy-z-dnia-6-lutego-2026-r-czestochowa-ul-gen-wladyslawa-sikorskiego-dzialka-nr-3-20-w-obrebie-82",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Częstochowa",
-      "location": "Częstochowa",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:48.205150+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "archived": false,
-      "geo": {
-        "lat": 50.79646,
-        "lon": 19.12409,
-        "distance_km": 11.4,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "Wykaz nieruchomości stanowiącej własność Skarbu Państwa, przeznaczonej do zbycia, stanowiący załącznik do zarządzenia nr 1284.2026 Prezydenta Miasta Częstochowy z dnia 4 września 2026 r., Częstochowa: ul. Strefowa, działka nr 42 w obrębie 1",
-      "url": "https://bip.czestochowa.pl/artykul/71547/1191842/wykaz-nieruchomosci-stanowiacej-wlasnosc-skarbu-panstwa-przeznaczonej-do-zbycia-stanowiacy-zalacznik-do-zarzadzenia-nr-1284-2026-prezydenta-miasta-czestochowy-z-dnia-4-wrzesnia-2026-r-czestochowa-ul-strefowa-dzialka-nr-42-w-obrebie-143-ul-strefowa-dzialka-nr-43-w-obrebie-143-ul-strefowa-dzialka-nr-51-w-obrebie-143-dzialka-nr-1-17-w-obrebie-194-oraz-dzialka-nr-4-40-w-obrebie-195",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Częstochowa",
-      "location": "Częstochowa",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:48.205304+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.79646,
-        "lon": 19.12409,
-        "distance_km": 11.4,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "Wykaz nieruchomości przeznaczonej do zbycia, stanowiącej własność Gminy Miasto Częstochowa, stanowiący załącznik do zarządzenia nr 838.2025 Prezydenta Miasta Częstochowy z dnia 9 grudnia 2025 r., Częstochowa: ul. Podmiejska, działka nr 44/2",
-      "url": "https://bip.czestochowa.pl/artykul/71547/1191579/wykaz-nieruchomosci-przeznaczonej-do-zbycia-stanowiacej-wlasnosc-gminy-miasto-czestochowa-stanowiacy-zalacznik-do-zarzadzenia-nr-838-2025-prezydenta-miasta-czestochowy-z-dnia-9-grudnia-2025-r-czestochowa-ul-podmiejska-dzialka-nr-44-2-w-obrebie-329",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Częstochowa",
-      "location": "Częstochowa",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:48.205380+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.79646,
-        "lon": 19.12409,
-        "distance_km": 11.4,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "Wykaz nieruchomości przeznaczonej do zbycia w udziale wynoszącym 1/32 części, stanowiącym własność Gminy Miasto Częstochowa, stanowiący załącznik do zarządzenia nr 1240.2026 Prezydenta Miasta Częstochowy z 3 sierpnia 2026 r., Częstochowa: u",
-      "url": "https://bip.czestochowa.pl/artykul/71547/1191457/wykaz-nieruchomosci-przeznaczonej-do-zbycia-w-udziale-wynoszacym-1-32-czesci-stanowiacym-wlasnosc-gminy-miasto-czestochowa-stanowiacy-zalacznik-do-zarzadzenia-nr-1240-2026-prezydenta-miasta-czestochowy-z-3-sierpnia-2026-r-czestochowa-ul-drzewna-5-dzialka-nr-104-w-obrebie-427-gnaszyn-dolny",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Częstochowa",
-      "location": "Częstochowa",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:48.205458+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "archived": false,
-      "geo": {
-        "lat": 50.79646,
-        "lon": 19.12409,
-        "distance_km": 11.4,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Udział / współwłasność",
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "Burmistrz  Miasta  Lublińca ogłasza  I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu u zbiegu ul. Marii Curie Skłodowskiej i Zachodniej Obwodnicy Mi",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=27675&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.491686+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu w rejonie ul. KLONOWEJ",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=27494&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.491780+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy ul. Marii Curie Skłodowskiej (1809/51)",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=27241&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.491846+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy ul. JAWOROWEJ",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=27155&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.491906+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "I przetarg ustny nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy ul. płk. Wacława Wilniewczyca.",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=27061&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.491961+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy ul. Marii Curie Skłodowskiej (dz.1808/51)",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=26836&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.492036+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowych, stanowiących własność Gminy Lubliniec, położonych w Lublińcu przy ul. Wojciecha KILARA",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=26826&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.492092+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "IV przetarg ustny nieograniczony (licytacja) na sprzedaż nieruchomości lokalowej przy ul. Mickiewicza 9/6 w Lublińcu, stanowiącej własność Gminy Lubliniec",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=26798&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.492148+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "Burmistrz  Miasta  Lublińca ogłasza  I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy ul. LISOWICKIEJ",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=26778&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.492206+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "Burmistrz Miasta Lublińca ogłasza I przetarg ustny nieograniczony na sprzedaż nieruchomości, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy ul. TARGOWEJ",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=26699&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.492263+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości zabudowanej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy ul. ROBOTNICZEJ (dz. 1550/4)",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=26688&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.492317+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "III przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowych, stanowiących własność Gminy Lubliniec, położonych w Lublińcu przy ul. Czesława Niemena",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=26579&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.492383+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "III przetarg ustny nieograniczony (licytacja) na sprzedaż nieruchomości lokalowej przy ul. Mickiewicza 9/6 w Lublińcu, stanowiącej własność Gminy Lubliniec",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=26562&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.492436+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "III przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowej,  stanowiącej własność Gminy Lubliniec,  położonej w Lublińcu w rejonie ul. KLONOWEJ",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=26365&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.492490+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "Lista osób  (podmiotów) zakwalifikowanych do I przetargu  ustnego ograniczonego na sprzedaż   nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec,  położonej w Lublińcu  przy ul. Rolniczej, wyznaczonego na dzień 10 grudnia 2025r.",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=26362&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.492554+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "II przetarg ustny nieograniczony (licytacja) na sprzedaż nieruchomości lokalowej przy ul. Mickiewicza 9/6 w Lublińcu, stanowiącej własność Gminy Lubliniec",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=26300&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.492609+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "II przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowych, stanowiących własność Gminy Lubliniec, położonych w Lublińcu przy ul. Czesława Niemena",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=26282&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.492662+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "I przetarg ustny nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec,  położonej w Lublińcu w rejonie ul. OLESKIEJ",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=26179&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.492713+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "III przetarg ustny ograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy ul. ROLNICZEJ",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=26153&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.492762+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "II przetarg ustny nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy ul. Władysława SZPILMANA.",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25984&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.492811+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "I przetarg ustny nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec,  położonej w Lublińcu w rejonie ul. ROBOTNICZEJ.",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25879&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.492861+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowych, stanowiących własność Gminy Lubliniec,  położonych w Lublińcu przy ul. Czesława Niemena.",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25878&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.492912+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "I przetarg ustny nieograniczony (licytacja) na sprzedaż nieruchomości lokalowej przy ul. Mickiewicza 9/6 w Lublińcu, stanowiącej własność Gminy Lubliniec",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25872&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.492963+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "Burmistrz Miasta Lublińca ogłasza I przetarg ustny nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec,  położonej w Lublińcu przy ul. KOKOTEK.",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25794&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.493026+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "I przetarg ustny nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec,  położonej w Lublińcu przy ul. Kazimierza i Wiktorii Niegolewskich.",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25793&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.493078+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "II przetarg ustny ograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy ul. ROLNICZEJ",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25726&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.493127+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "II przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowej,  stanowiącej własność Gminy Lubliniec,  położonej w Lublińcu w rejonie ul. KLONOWEJ",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25725&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.493180+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "I przetarg ustny nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy ul. Władysława Szpilmana",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25621&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.493231+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "Burmistrz  Miasta  Lublińca ogłasza I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości zabudowanej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy Pl. K. MAŃKI 10",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25515&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.493297+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowych, stanowiących własność Gminy Lubliniec, położonych w Lublińcu przy ul. PUSTA KUŹNICA",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25488&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.493360+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowej,  stanowiącej własność Gminy Lubliniec, położonej w Lublińcu w rejonie ul. KLONOWEJ",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25445&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.493428+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "Lista podmiotów zakwalifikowanych do I przetargu  ustnego ograniczonego na sprzedaż   nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec,  położonej w Lublińcu  przy ul. OLESKIEJ",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25271&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.493484+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "I przetarg ustny ograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy ul. ROLNICZEJ",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25181&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.493535+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "I przetarg ustny nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy ul. OLESKIEJ",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25097&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.493584+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "I przetarg ustny ograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu w rejonie ul. OLESKIEJ",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25096&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.493630+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "Burmistrz  Miasta  Lublińca ogłasza I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowych, stanowiących własność Gminy Lubliniec, położonych w Lublińcu przy ul. ROBOTNICZEJ",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=25007&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.493686+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "IV przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowych, stanowiących własność Gminy Lubliniec, położonych w Lublińcu przy ul. Czesława Niemena",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=24977&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.493739+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec,  położonej w Lublińcu  przy ul.  Pustej",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=24976&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.493793+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "II przetarg pisemny nieograniczony na sprzedaż nieruchomości gruntowej, stanowiącej własność Gminy Lubliniec, położonej w Lublińcu przy ul. Władysława Szpilmana",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=24787&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.493843+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "II przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowych, stanowiących własność Gminy Lubliniec,  położonych w Lublińcu przy ul. STEFANA KISIELEWSKIEGO",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=24772&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.493895+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "I przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowych, stanowiących własność Gminy Lubliniec,  położonych w Lublińcu   przy ul.  Pustej",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=24687&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.493946+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "III prztarg ustny nieograniczony(licytacja) na sprzedaż nieruchomości lokalowej przy ul. Paderewskiego 12/16 w Lublińcu",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=24601&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.493994+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "III prztarg ustny nieograniczony(licytacja) na sprzedaż nieruchomości lokalowej przy ul. Oświęcimskiej 19/12 w Lublińcu",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=24600&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.494039+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "III przetarg ustny (licytacja) nieograniczony na sprzedaż nieruchomości gruntowych, stanowiących własność Gminy Lubliniec,  położonych w Lublińcu   przy ul.  Czesława Niemena",
-      "url": "https://lubliniec.bip.info.pl/dokument.php?iddok=24532&idmp=93&r=r",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Lubliniec",
-      "location": "Lubliniec",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:14:49.494089+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.66897,
-        "lon": 18.6844,
-        "distance_km": 23.2,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "BURMISTRZ KŁOBUCKA OGŁASZA czwarty przetarg ustny nieograniczony na sprzedaż nieruchomości gruntowej niezabudowanej, położonej w Kłobucku przy ul. Srebrnej /Nr sprawy /GPN.6840.003.2025/",
-      "url": "https://gminaklobuck.pl/ogloszenie/burmistrz-klobucka-oglasza-czwarty-przetarg-ustny-nieograniczony-na-sprzedaz-nieruchomosci-gruntowej-niezabudowanej-polozonej-w-klobucku-przy-ul-srebrnej-nr-sprawy-gpn68400032025-742",
-      "description": "Oficjalny BIP — dokument sprzedaży; termin i aktualność sprawdź u źródła.",
-      "query": "BIP — sprzedaż nieruchomości",
-      "source": "BIP Kłobuck",
-      "location": "Kłobuck",
-      "verified_at": null,
-      "discovered_at": "2026-12-07T21:24:17.211891+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "category": "dzialki",
-      "archived": false,
-      "geo": {
-        "lat": 50.90081,
-        "lon": 18.93674,
-        "distance_km": 13.6,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "Kawalerka po generalnym remoncie – nowe instalacje, wysoki standard - Częstochowa, ul Skrzyneckiego",
-      "url": "https://www.olx.pl/d/oferta/kawalerka-po-generalnym-remoncie-nowe-instalacje-wysoki-standard-czestochowa-ul-skrzyneckiego-CID3-ID1c99ET.html",
-      "description": "Sprzedaż · 218 000 zł · Częstochowa, Tysiąclecie - 19 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-12-04T01:27:58.449925+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "price_pln": 218000.0,
-      "price_kind": "asking",
-      "price_history": [
-        {
-          "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 218000.0
-        }
-      ],
-      "location": "Częstochowa",
-      "archived": false,
-      "geo": {
-        "lat": 50.79646,
-        "lon": 19.12409,
-        "distance_km": 11.4,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "Mieszkanie na sprzedaż - tysiąclecie, blisko uczelni",
-      "url": "https://www.olx.pl/d/oferta/mieszkanie-na-sprzedaz-tysiaclecie-blisko-uczelni-CID3-ID1dxN9R.html",
-      "description": "Sprzedaż · 190 000 zł · Częstochowa, Tysiąclecie - Odświeżono dnia 06 grudnia 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-12-02T13:24:31.815123+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "price_pln": 190000.0,
-      "price_kind": "asking",
-      "price_history": [
-        {
-          "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 190000.0
-        }
-      ],
-      "location": "Częstochowa",
-      "archived": false,
-      "geo": {
-        "lat": 50.79646,
-        "lon": 19.12409,
-        "distance_km": 11.4,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "Mieszkanie M4 3 pokojowe tysiaclecie",
-      "url": "https://www.olx.pl/d/oferta/mieszkanie-m4-3-pokojowe-tysiaclecie-CID3-ID1cMjrC.html",
-      "description": "Sprzedaż · 430 000 zł do negocjacji · Częstochowa, Tysiąclecie - 14 listopada 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-16T18:15:13.859107+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "price_pln": 430000.0,
-      "price_kind": "asking",
-      "price_history": [
-        {
-          "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 430000.0
-        }
-      ],
-      "location": "Częstochowa",
-      "archived": false,
-      "geo": {
-        "lat": 50.79646,
-        "lon": 19.12409,
-        "distance_km": 11.4,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "Mieszkanie 35,6 m² z windą – Częstochowa centrum – idealne pod wynajem + projekt",
-      "url": "https://www.olx.pl/d/oferta/mieszkanie-35-6-m-z-winda-czestochowa-centrum-idealne-pod-wynajem-projekt-CID3-ID1dmT4b.html",
-      "description": "Sprzedaż · 183 900 zł do negocjacji · Częstochowa, Stare Miasto - Odświeżono dzisiaj o 17:20",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-11-20T18:14:43.342168+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "price_pln": 183900.0,
-      "price_kind": "asking",
-      "price_history": [
-        {
-          "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 183900.0
-        }
-      ],
-      "location": "Częstochowa",
-      "archived": false,
-      "area_m2": 35.6,
-      "geo": {
-        "lat": 50.79646,
-        "lon": 19.12409,
-        "distance_km": 11.4,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Sprawdź etap inwestycji i zakres ceny",
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "NOWE 60m / NISKI czynsz / parking / do wydzielenia pokój M4",
-      "url": "https://www.olx.pl/d/oferta/nowe-60m-niski-czynsz-parking-do-wydzielenia-pokoj-m4-CID3-ID1dBbxf.html",
-      "description": "Sprzedaż · 300 000 zł · Częstochowa, Śródmieście - 06 grudnia 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-12-06T12:05:55.221499+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "price_pln": 300000.0,
-      "price_kind": "asking",
-      "price_history": [
-        {
-          "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 300000.0
-        }
-      ],
-      "location": "Częstochowa",
-      "archived": false,
-      "geo": {
-        "lat": 50.79646,
-        "lon": 19.12409,
-        "distance_km": 11.4,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "2- pokojowe mieszkanie w Częstochowie",
-      "url": "https://www.olx.pl/d/oferta/2-pokojowe-mieszkanie-w-czestochowie-CID3-ID1dyLgt.html",
-      "description": "Sprzedaż · 291 954 zł · Częstochowa, Śródmieście - Odświeżono dzisiaj o 10:19",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-12-03T13:31:35.143728+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "price_pln": 291954.0,
-      "price_kind": "asking",
-      "price_history": [
-        {
-          "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 291954.0
-        }
-      ],
-      "location": "Częstochowa",
-      "archived": false,
-      "geo": {
-        "lat": 50.79646,
-        "lon": 19.12409,
-        "distance_km": 11.4,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "Mieszkanie 42,21 m² z windą – centrum Częstochowy, Garibaldiego – projekt",
-      "url": "https://www.olx.pl/d/oferta/mieszkanie-42-21-m-z-winda-centrum-czestochowy-garibaldiego-projekt-CID3-ID1dmTor.html",
-      "description": "Sprzedaż · 219 900 zł do negocjacji · Częstochowa, Stare Miasto - Odświeżono dzisiaj o 16:01",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-12-01T19:08:25.523242+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "price_pln": 219900.0,
-      "price_kind": "asking",
-      "price_history": [
-        {
-          "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 219900.0
-        }
-      ],
-      "location": "Częstochowa",
-      "archived": false,
-      "area_m2": 42.21,
-      "geo": {
-        "lat": 50.79646,
-        "lon": 19.12409,
-        "distance_km": 11.4,
-        "precision": "locality"
-      },
-      "opportunity": {
-        "score": null,
-        "basis": "insufficient",
-        "confidence": "brak danych",
-        "reasons": [
-          "Za mało porównywalnych danych do punktowej oceny."
-        ],
-        "checks": [
-          "Sprawdź etap inwestycji i zakres ceny",
-          "Potwierdź aktualność, stan prawny i techniczny u źródła."
-        ]
-      }
-    },
-    {
-      "title": "Mieszkanie 72 m2 Osiedle Kameralna Lwowska Częstochowa",
-      "url": "https://www.olx.pl/d/oferta/mieszkanie-72-m2-osiedle-kameralna-lwowska-czestochowa-CID3-ID1cynBC.html",
-      "description": "Sprzedaż · 586 845 zł · Częstochowa, Lisiniec - 06 grudnia 2026",
-      "query": "OLX — ogłoszenie sprzedaży",
-      "source": "OLX",
-      "category": "mieszkania",
-      "verified_at": null,
-      "discovered_at": "2026-12-06T12:05:55.218780+00:00",
-      "last_seen_at": "2026-12-07T21:33:54.767430+00:00",
-      "price_pln": 586845.0,
-      "price_kind": "asking",
-      "price_history": [
-        {
-          "at": "2026-12-07T21:13:32.900099+00:00",
-          "price_pln": 586845.0
-        }
-      ],
-      "location": "Częstochowa",
-      "archived": false,
-      "area_m2": 72.0,
-      "geo": {
-        "lat": 50.79646,
-        "lon": 19.12409,
-        "distance_km": 11.4,
-        "precision": "locality"
-      },
-      "relative_price_pct": -4.5,
-      "comparable_count": 5,
-      "comparable_basis": "mieszkania",
-      "opportunity": {
-        "score": 56,
-        "basis": "comparable",
-        "confidence": "ograniczona",
-        "reasons": [
-          "Grupa porównawcza: mieszkania.",
-          "Cena za m² poniżej mediany o 4.5% (n=5, ceny ofertowe)."
-        ],
-        "checks": [
-          "Potwierdź aktualność, stan prawny i techniczny u źródła.",
-          "Brak pełnej korekty za stan, standard, mikrolokalizację i warunki sprzedaży."
         ]
       }
     },
@@ -10968,8 +10968,10 @@
       },
       "olx": {
         "count": 106,
-        "status": "hits",
-        "errors": []
+        "status": "partial",
+        "errors": [
+          "OLX: HTTPSConnectionPool(host='www.olx.pl', port=443): Read timed out. (rea"
+        ]
       },
       "bip_blachownia": {
         "count": 1,
@@ -10982,9 +10984,11 @@
         "errors": []
       },
       "bip_wreczyca": {
-        "count": 26,
-        "status": "hits",
-        "errors": []
+        "count": 0,
+        "status": "error",
+        "errors": [
+          "BIP Wręczyca Wielka: 500 Server Error: Internal Server Error for url: https://www.bip.wreczyca-wielka.akce"
+        ]
       },
       "bip_czestochowa": {
         "count": 7,
@@ -11013,13 +11017,16 @@
       "olx": 106,
       "bip_blachownia": 1,
       "gratka": 1,
-      "bip_wreczyca": 26,
+      "bip_wreczyca": 0,
       "bip_czestochowa": 7,
       "bip_lubliniec": 44,
       "bip_klobuck": 1
     },
-    "scan_completed_at": "2026-12-07T21:33:54.767430+00:00",
-    "source_errors": []
+    "scan_completed_at": "2026-12-08T00:11:05.238984+00:00",
+    "source_errors": [
+      "BIP Wręczyca Wielka: 500 Server Error: Internal Server Error for url: https://www.bip.wreczyca-wielka.akce",
+      "OLX: HTTPSConnectionPool(host='www.olx.pl', port=443): Read timed out. (rea"
+    ]
   },
   "geography": {
     "updated_at": "2026-12-07T21:22:56.150373+00:00",
