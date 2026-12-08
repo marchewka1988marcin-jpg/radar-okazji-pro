@@ -227,6 +227,9 @@ def enrich(o,now):
 
 MONTHS={"stycznia":1,"lutego":2,"marca":3,"kwietnia":4,"maja":5,"czerwca":6,"lipca":7,"sierpnia":8,"września":9,"października":10,"listopada":11,"grudnia":12}
 def notice_deadline(o):
+ if o.get("auction_deadline"):
+  try:return datetime.fromisoformat(o["auction_deadline"]).date()
+  except (ValueError,TypeError):pass
  text=o.get("title","")+" · "+o.get("description","")
  # Only explicit auction dates, never publication, deposit, or valuation dates.
  m=re.search(r'(?:przetarg(?:i)?\s+w dniu|licytacja\s*[:–-]?)\s*(?:\d{1,2}\s*[-–]\s*)?(\d{1,2})[.](\d{1,2})[.](20\d{2})',text,re.I)
@@ -355,6 +358,47 @@ def search(q):
    if items: return items
   except (requests.RequestException, ET.ParseError) as e: print("source unavailable",type(e).__name__,file=sys.stderr)
  return []
+def regional_auctions():
+ """Public KRK regional real-estate lists, match locality after postal code."""
+ base="https://licytacje.komornik.pl/wyszukiwarka-licytacji"
+ seen=set()
+ for province in ("śląskie","opolskie","łódzkie"):
+  url=base+"?"+urllib.parse.urlencode({"mainCategory":"REAL_ESTATE","province":province})
+  try:
+   r=requests.get(url,headers=HEAD,timeout=(5,18));r.raise_for_status()
+   soup=BeautifulSoup(r.text,"html.parser")
+   cards=0
+   for a in soup.select('a[href*="/licytacje/"]'):
+    link=urllib.parse.urljoin(base,a["href"])
+    if urllib.parse.urlsplit(link).hostname!="licytacje.komornik.pl" or not re.search(r'/licytacje/\d+/',link):continue
+    text=" ".join(a.stripped_strings)
+    if "Cena wywołania" not in text:continue
+    cards+=1
+    if link in seen:continue
+    seen.add(link)
+    # Address follows province; postal code is immediately before settlement.
+    locs=re.findall(r'\b\d{2}-\d{3}\s+(.+?)(?=Termin licytacji|Początek|Zakończenie|Cena wywołania|$)',text,re.I)
+    place=None
+    for loc in reversed(locs):
+     normalized=norm(loc).replace("-"," ")
+     if NAME_PATTERN:
+      m=NAME_PATTERN.match(normalized)
+      if m:place=NAME_INDEX[m.group()];break
+    if not place:continue
+    finish=re.search(r'(?:Zakończenie|Termin licytacji)\s*:\s*(\d{1,2}\.\d{1,2}\.20\d{2})',text)
+    begin=re.search(r'Początek\s*:\s*(\d{1,2}\.\d{1,2}\.20\d{2})',text)
+    def iso(m):
+     try:return datetime.strptime(m[1],"%d.%m.%Y").date().isoformat() if m else None
+     except ValueError:return None
+    deadline=iso(finish)
+    if deadline and deadline<datetime.now(timezone.utc).date().isoformat():continue
+    desc=text.replace("Cena wywołania","Cena wywoławcza")
+    # Keep useful price/date fields even if a long title precedes them.
+    price_pos=desc.find("Cena wywoławcza")
+    yield {"title":place+" — licytacja nieruchomości","url":link,"description":desc[:400]+" · "+desc[price_pos:price_pos+180],"query":"Komornik — regionalna lista licytacji","source":"Komornik KRK","location_raw":place,"auction_start":iso(begin),"auction_deadline":deadline,"verified_at":None,"discovered_at":datetime.now(timezone.utc).isoformat()}
+   if not cards:SOURCE_ERRORS.append("KRK "+province+": brak odczytanych kart (sprawdź format)")
+  except requests.RequestException as exc:SOURCE_ERRORS.append("KRK "+province+": "+str(exc)[:85])
+
 def official_notices():
  """Read public cards from the National Bailiffs Council website, no paywall."""
  for kind in ["obwieszczenia-o-licytacji","obwieszczenia-o-terminie-opisu-i-oszacowania"]:
@@ -590,8 +634,8 @@ def main():
  offers={o["url"]:o for o in original if o.get("url") and (o.get("verified_at") or o.get("discovered_at")) and not ("/hpr/pl/oferta/" in o["url"])}
  discovered=0; worked=0
  source_diagnostics={}
- source_counts={"komornik_portal":0,"kancelaria_czestochowa":0,"posrednik":0,"otodom":0,"olx":0,"bip_blachownia":0,"gratka":0,"bip_wreczyca":0,"bip_czestochowa":0,"bip_lubliniec":0,"bip_klobuck":0}
- for name,fn in [("komornik_portal",official_notices),("kancelaria_czestochowa",bailiff_office),("posrednik",posrednik_listings),("otodom",lambda:otodom_listings(county_urls)),("olx",lambda:olx_listings(extra_places)),("bip_blachownia",bip_blachownia),("gratka",lambda:gratka_listings(extra_places[:3])),("bip_wreczyca",public_bip_wreczyca),("bip_czestochowa",bip_czestochowa),("bip_lubliniec",bip_lubliniec),("bip_klobuck",bip_klobuck)]:
+ source_counts={"komornik_portal":0,"komornik_regionalny":0,"kancelaria_czestochowa":0,"posrednik":0,"otodom":0,"olx":0,"bip_blachownia":0,"gratka":0,"bip_wreczyca":0,"bip_czestochowa":0,"bip_lubliniec":0,"bip_klobuck":0}
+ for name,fn in [("komornik_portal",official_notices),("komornik_regionalny",regional_auctions),("kancelaria_czestochowa",bailiff_office),("posrednik",posrednik_listings),("otodom",lambda:otodom_listings(county_urls)),("olx",lambda:olx_listings(extra_places)),("bip_blachownia",bip_blachownia),("gratka",lambda:gratka_listings(extra_places[:3])),("bip_wreczyca",public_bip_wreczyca),("bip_czestochowa",bip_czestochowa),("bip_lubliniec",bip_lubliniec),("bip_klobuck",bip_klobuck)]:
   errors_before=len(SOURCE_ERRORS)
   try:hits=list(fn())
   except Exception as exc:
