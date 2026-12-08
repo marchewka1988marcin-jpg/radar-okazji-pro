@@ -576,7 +576,8 @@ def scan_plan(geo,slot):
  village_names=rotate(PRIORITY_PLACES,slot,8)+rotate(nearby,slot,6)
  focus=['("Łojki" OR "Brzózka" OR "Wyrazów" OR "Cisie" OR "Gać") ("licytacja" OR "przetarg" OR "syndyk") nieruchomość','("Aleksandria" OR "Rększowice" OR "Hutki") ("licytacja" OR "przetarg" OR "syndyk") nieruchomość','("Herby" OR "Kochanowice" OR "Kochcice" OR "Lisów") ("licytacja" OR "przetarg" OR "syndyk") nieruchomość']
  queries=rotate(QUERIES,slot,7)+focus+['"'+p+'" ("licytacja" OR "przetarg" OR "syndyk") nieruchomość' for p in village_names]
- return priority+extra,urls,queries,village_names,counties
+ dynamic=rotate([slug(p) for p in nearby if len(p)>=4],slot,2)
+ return list(dict.fromkeys(priority+extra+dynamic)),urls,queries,village_names,counties
 
 def main():
  data=json.loads(OUT.read_text(encoding="utf-8"))
@@ -635,6 +636,7 @@ def main():
  for o in final:
   o.pop("geo",None)
   if o.get("location") in geo.get("places",{}):o["geo"]={**geo["places"][o["location"]],"precision":"locality"}
+  o["location_aliases"]=[alias for alias,canonical in ALIASES.items() if canonical==o.get("location")]
   o["outside_radius"]=bool(o.get("geo") and o["geo"]["distance_km"]>50)
  mark_duplicates(final)
  comparables(final)
