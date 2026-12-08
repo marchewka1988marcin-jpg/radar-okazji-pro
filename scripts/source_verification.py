@@ -56,7 +56,7 @@ def cards(soup,source,url,resolve,geo,now):
   link=urllib.parse.urlunsplit((p.scheme,p.netloc,p.path,"",""))
   if link in seen or not docs.safe_url(link) or not detail(source,link):continue
   title=" ".join(a.stripped_strings)
-  if len(title)<8:continue
+  if len(title)<(2 if source=="AMW" else 8):continue
   card=a
   for parent in list(a.parents)[:4]:
    if parent.name in ("body","html","main","ul"):break
@@ -68,6 +68,15 @@ def cards(soup,source,url,resolve,geo,now):
   if re.search(r'\b(?:wynajem|na wynajem|najem|dzierżawa|odwołanie|unieważnienie|wynik przetargu)\b',title,re.I):continue
   if source.startswith(("IAS","BIP","Gmina")) and not (re.search(r'licytac|przetarg|sprzedaż|zbyci',title,re.I) and re.search(r'nieruchom|działk|grunt|lokal',title,re.I)):continue
   location=resolve({"title":title})
+  # Prefer explicit region and locality evidence from a compact public card.
+  address=None
+  if source=="Otoprzetargi":
+   m=re.search(r"(?:Sprzedaż|Zbycie)\s+(?:Działka|Grunt|Mieszkanie|Dom|Lokal użytkowy|garaż|Inne)\s+([^,]{2,45}),\s*(śląskie|opolskie|łódzkie)\b",text,re.I)
+   if m:address=m[1].strip()+", "+m[2];location=resolve({"location_raw":address,"title":title})
+  elif source=="AMW":
+   m=re.search(r"\bWoj\.?\s*:\s*(śląskie|opolskie|łódzkie)\b",text,re.I)
+   if m:address=title+", "+m[1];location=resolve({"location_raw":address,"title":title})
+   else:continue
   if not location:
    m=re.search(r'(?:Miejscowość|Gmina)\s*:\s*([^,;·]{2,45})',text,re.I)
    if m:location=resolve({"location_raw":m[1].strip(),"title":title})
@@ -78,20 +87,21 @@ def cards(soup,source,url,resolve,geo,now):
      location=resolve({"title":text[:500]});break
   # A municipality heading alone does not establish a specific property address.
   if source=="AMW" and not re.search(r"\bSprzedaż\b",text,re.I):continue
+  if source=="Gmina Konopiska" and (not re.search(r"przetarg|wykaz nieruchomości",title,re.I) or re.search(r"sesj|uchwał|projekt|wynik|odwoł|unieważ",title,re.I)):continue
   if not location:continue
   g=geo.get("places",{}).get(location)
   if g and g.get("distance_km",999)>50:continue
   seen.add(link)
   kind="mieszkania" if re.search(r'mieszkan|apartament|kawalerka',title,re.I) else "domy" if re.search(r'\bdom\b|domy|domu',title,re.I) else "dzialki" if re.search(r'działk|grunt',title,re.I) else ""
-  yield {"title":title[:220],"url":link,"description":text[:500],"source":source,"query":"Publiczna lista — "+source,"category":kind,"location_raw":location,"verified_at":None,"discovered_at":now.isoformat()}
+  if source=="AMW":title=location+" — przetarg AMW: "+text[:130]
+  yield {"title":title[:220],"url":link,"description":text[:500],"source":source,"query":"Publiczna lista — "+source,"category":kind,"location_raw":address or location,"verified_at":None,"discovered_at":now.isoformat()}
 
 def scan_sources(geo,resolve,slot,now,budget=65,market=True):
  end=time.monotonic()+budget;hits=[];report=[]
- selected=[]
+ selected=list(LISTS[-4:])
  for name in (("Nieruchomosci-online","Morizon","Adresowo") if market else ()):
   family=[x for x in LISTS if x[0]==name]
   selected+=[family[0],family[1+slot%(len(family)-1)]]
- selected += LISTS[-4:]
  for name,url in selected:
   if time.monotonic()>end:
    report.append({"name":name,"url":url,"status":"deferred","count":0});continue

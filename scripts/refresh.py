@@ -714,9 +714,9 @@ def main(mode="all"):
    for o in hits:merge_hit(o)
   additional,report=extra.scan_sources(geo,resolve_locality,slot,now,market=market)
   for o in additional:merge_hit(o)
-  keys={(x["name"],x["url"]) for x in report}
-  extra_report=[x for x in extra_report if (x["name"],x["url"]) not in keys and x["name"]!="BIP Konopiska"]+report
-  rss_streak=int(pipeline.get("rss_empty_streak",0) or 0)
+  names={x["name"] for x in report}
+  extra_report=[x for x in extra_report if x["name"] not in names and x["name"]!="BIP Konopiska"]+report
+  rss_streak=int(pipeline.get("rss_empty_streak",2 if health.get("queries") and health.get("responding")==0 else 0) or 0)
   rss_due=due("rss_at",6 if rss_streak>=2 else 2)
   if rss_due:
    selected=queries if rss_streak<2 else queries[:6]
