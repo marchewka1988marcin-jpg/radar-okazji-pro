@@ -177,5 +177,17 @@ class ScraperTest(unittest.TestCase):
             self.assertTrue(any("Herby" in q and "Kochanowice" in q for q in queries))
         self.assertTrue(set(refresh.OLX_PRIORITY).issubset(slugs))
 
+
+    @patch("scripts.refresh.requests.get")
+    def test_regional_auction_uses_address_not_generic_title(self,get):
+        get.return_value=FakeResponse('<a href="/licytacje/123/nieruchomosc">e-licytacja grunty Nieruchomość gruntowa śląskie 42-290 Łojki Początek: 10.01.2099 10:00 Cena wywołania 120 000 zł Suma oszacowania 180 000 zł</a>')
+        results=list(refresh.regional_auctions())
+        self.assertEqual(len(results),1)
+        self.assertEqual(results[0]["location_raw"],"Łojki")
+        self.assertEqual(results[0]["auction_start"],"2099-01-10")
+        self.assertIsNone(results[0]["auction_deadline"])
+        refresh.enrich(results[0],datetime.now(timezone.utc))
+        self.assertEqual(results[0]["price_pln"],120000)
+
 if __name__ == "__main__":
     unittest.main()
