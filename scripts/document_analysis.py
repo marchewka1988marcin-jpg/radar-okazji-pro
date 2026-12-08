@@ -10,7 +10,7 @@ MAX_BYTES=8*1024*1024
 MAX_HTML=2*1024*1024
 MAX_PAGES=8
 HEAD={"User-Agent":"Mozilla/5.0 (compatible; RadarOkazji/4.0; public notices)"}
-OFFICIAL_HOSTS={"www.bip.konopiska.pl","bip.konopiska.pl","www.otoprzetargi.pl","otoprzetargi.pl","blachownia.bip.net.pl","bip.czestochowa.pl","lubliniec.bip.info.pl","gminaklobuck.pl","herby.bipgmina.pl","bip.kochanowice.pl","www.bip.wreczyca-wielka.akcessnet.net","bip.wreczyca-wielka.akcessnet.net","licytacje.komornik.pl","www.czestochowa-komornik.com.pl","gov.pl","www.gov.pl","krz.ms.gov.pl","amw.com.pl","www.amw.com.pl"}
+OFFICIAL_HOSTS={"konopiska.pl","www.konopiska.pl","www.bip.konopiska.akcessnet.net","www.bip.konopiska.pl","bip.konopiska.pl","www.otoprzetargi.pl","otoprzetargi.pl","blachownia.bip.net.pl","bip.czestochowa.pl","lubliniec.bip.info.pl","gminaklobuck.pl","herby.bipgmina.pl","bip.kochanowice.pl","www.bip.wreczyca-wielka.akcessnet.net","bip.wreczyca-wielka.akcessnet.net","licytacje.komornik.pl","www.czestochowa-komornik.com.pl","gov.pl","www.gov.pl","krz.ms.gov.pl","amw.com.pl","www.amw.com.pl"}
 MARKET_HOSTS={"morizon.pl","www.morizon.pl","adresowo.pl","www.adresowo.pl","www.olx.pl","olx.pl","www.otodom.pl","otodom.pl","posrednik.pl","www.posrednik.pl","gratka.pl","www.gratka.pl"}
 AMOUNT=r'(?<![\d.,])(?:\d{1,3}(?:[ .\u00a0\u202f]\d{3})+|\d+)(?:[,.]\d{1,2})?(?![\d.,])'
 AREA=r'(?<![\d.,])(?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:[,.]\d{1,4})?(?![\d.,])'
@@ -236,25 +236,33 @@ def apply_fields(o,now):
   end=trusted_value(a,"end_date")
   if end:o["document_end_date"]=end
 
-def process_batch(offers,now,budget_seconds=100,limit=15):
+def process_batch(offers,now,budget_seconds=145,limit=30,blocked_hosts=None):
  deadline=time.monotonic()+budget_seconds;ocr=[3]
+ blocked=set(blocked_hosts or {});deferred=0
  official=[];market=[]
  for o in offers:
   if not safe_url(o.get("url","")) or o.get("archived") or o.get("outside_radius"):continue
+  host=(urllib.parse.urlsplit(o["url"]).hostname or "").lower().removeprefix("www.")
+  if host.endswith(".nieruchomosci-online.pl"):host="nieruchomosci-online.pl"
+  if host in blocked:deferred+=1;continue
   a=o.get("document_analysis") or {}
   stamp=a.get("checked_at")
   try:
    age=now-datetime.fromisoformat(stamp)
-   if a.get("version")==1 and age<timedelta(days=1 if a.get("status") in ("unavailable","unreadable","no_fields","review") else 7):continue
+   if a.get("version")==1 and age<timedelta(days=1 if a.get("status") in ("unavailable","unreadable") else 3 if a.get("status")=="review" else 7):continue
   except (TypeError,ValueError):pass
   (official if urllib.parse.urlsplit(o["url"]).hostname in OFFICIAL_HOSTS else market).append(o)
  def priority(o):return ((o.get("document_analysis") or {}).get("checked_at") or "",not bool(o.get("deadline")),o.get("discovered_at",""))
  official.sort(key=priority);market.sort(key=priority)
  # Reserve some capacity for commercial cards and prioritise public notices.
- queue=official[:max(1,limit-4)]+market[:4]
+ queue=[]
+ while (official or market) and len(queue)<limit:
+  if official:queue.append(official.pop(0))
+  if market and len(queue)<limit:queue.append(market.pop(0))
+ pending_total=len(queue)+len(official)+len(market)+deferred
  done=0
  for o in queue:
   if time.monotonic()>deadline:break
   o["document_analysis"]=analyze_offer(o,deadline,ocr)
   done+=1
- return {"processed":done,"ocr_pages":3-ocr[0],"pending":max(0,len(official)+len(market)-done)}
+ return {"processed":done,"ocr_pages":3-ocr[0],"pending":max(0,pending_total-done),"checked_at":now.isoformat(),"limit":limit}

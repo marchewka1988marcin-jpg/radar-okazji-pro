@@ -16,9 +16,10 @@ on:
       - 'static/index.html'
       - 'static/manifest.webmanifest'
       - 'tests/test_scraper.py'
+      - 'tests/test_pipeline.py'
   workflow_dispatch:
   schedule:
-    - cron: '23 2,5,8,11,14,17,20,23 * * *'
+    - cron: '23 * * * *'
 permissions:
   contents: write
 concurrency:
@@ -34,8 +35,6 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install requests==2.32.3 beautifulsoup4==4.12.3
-      - name: Install public PDF text reader and Polish OCR
-        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-pol tesseract-ocr-eng
       - name: Verify scraper and application code
         run: |
           python -m py_compile app.py radius_policy.py market_history.py scripts/refresh.py scripts/document_analysis.py scripts/source_verification.py
@@ -50,24 +49,31 @@ jobs:
           Path("/tmp/radar-browser.js").write_text("\n".join(matches), encoding="utf-8")
           PY
           node --check /tmp/radar-browser.js
-      - name: Scan public listings
-        run: python scripts/refresh.py
-      - name: Commit fresh results
+      - name: Discover and publish new offers
         run: |
+          python scripts/refresh.py --mode scheduled
           git config user.name "radar-okazji-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/verified.json
           if ! git diff --cached --quiet; then
             git commit -m "Update public property leads [skip ci]"
             if ! git push; then
-              echo "Repository changed during scan; re-running against newest data"
               git fetch origin main
-              git reset --hard origin/main
-              python scripts/refresh.py
-              git add data/verified.json
-              if ! git diff --cached --quiet; then
-                git commit -m "Update public property leads after sync [skip ci]"
-                git push
-              fi
+              git rebase origin/main
+              git push
+            fi
+          fi
+      - name: Install public PDF text reader and Polish OCR
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-pol tesseract-ocr-eng
+      - name: Verify and enrich existing offers
+        run: |
+          python scripts/refresh.py --mode maintenance
+          git add data/verified.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update offer verification and market history [skip ci]"
+            if ! git push; then
+              git fetch origin main
+              git rebase origin/main
+              git push
             fi
           fi
