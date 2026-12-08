@@ -17,6 +17,9 @@ except ModuleNotFoundError:
  import document_analysis as docs
  import source_verification as extra
 
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from radius_policy import eligible, exact
+
 OUT=Path("data/verified.json")
 PLACES=["Blachownia","Częstochowa","Kłobuck","Konopiska","Wręczyca Wielka","Poczesna","Myszków","Olsztyn śląskie","Kłomnice","Koniecpol","Herby","Lubliniec","Koziegłowy","Poraj","Mstów","Janów częstochowski","Przyrów","Rędziny","Kamienica Polska"]
 PRIORITY_PLACES=["Łojki","Brzózka","Wyrazów","Cisie","Gać","Druga Gać","Konradów","Kolonia Łojki","Stara Gorzelnia","Nowa Gorzelnia","Gorzelnia","Pietrzaki","Ostrowy","Ottonów","Trzepizury","Błaszczyki","Malice","Aleksandria","Aleksandria Pierwsza","Aleksandria Druga","Rększowice","Hutki","Kopalnia","Korzonek","Łaziec","Wąsosz","Wygoda","Walaszczyki","Herby","Kochanowice","Kochcice","Jawornica","Lubecko","Lisów","Olszyna","Kalina","Chwostek","Mochala","Tanina","Hadra","Boronów","Cieszowa","Droniowice","Harbułtowice","Koszęcin","Sadów","Strzebiń","Borowe","Długi Kąt","Kalej","Szarlejka","Pierzchno","Truskolasy","Kuleje","Grodzisko","Golce","Biała","Kamyk","Libidza","Miedźno","Opatów","Panki","Przystajń","Krzepice","Lipie","Popów","Starcza","Wrzosowa","Huta Stara A","Huta Stara B","Brzeziny Nowe","Słowik","Korwinów","Nierada","Wanaty","Rudnik Wielki","Rędziny","Rudniki","Mykanów","Kruszyna","Żarki","Żarki-Letnisko","Olsztyn","Dobrodzień","Pawonków","Ciasna","Woźniki","Olesno","Gorzów Śląski","Pajęczno","Radomsko","Zawiercie","Kalety","Tworóg","Tarnowskie Góry"]
@@ -69,7 +72,7 @@ def distance_km(a,b):
 def locality_data(previous,now):
  old=previous if isinstance(previous,dict) else {}
  try:
-  if old.get("schema")==2 and old.get("places") and datetime.fromisoformat(old.get("updated_at",""))>now-timedelta(days=30):return old
+  if old.get("schema")==3 and old.get("national_matches") and old.get("places") and datetime.fromisoformat(old.get("updated_at",""))>now-timedelta(days=30):return old
  except (ValueError,TypeError):pass
  try:
   r=requests.get(GEO_URL,headers=HEAD,timeout=(5,25));r.raise_for_status()
@@ -84,14 +87,20 @@ def locality_data(previous,now):
      if len(x)<15 or x[6]!="P":continue
      xy=(float(x[4]),float(x[5]))
      if x[0]=="3103274":origin=xy
-     # Bounding box only for memory; distance computed after finding origin.
-     if 49.8<=xy[0]<=51.8 and 17.5<=xy[1]<=20.5:rows.append((x[1],xy,x[10],x[11],x[7]))
+     # Nationwide records distinguish same-name settlements outside the circle.
+     rows.append((x[1],xy,x[10],x[11],x[7]))
   if origin is None:raise ValueError("GeoNames origin missing")
   candidates={}
   for name,xy,region,district,feature in rows:
    dist=distance_km(origin,xy)
    if dist>100:continue
    candidates.setdefault(norm(name),[]).append((name,xy,dist,region,district,feature))
+  national_keys={exact(name) for name,xy,region,district,feature in rows if distance_km(origin,xy)<=100}
+  national={}
+  for name,xy,region,district,feature in rows:
+   key=exact(name)
+   if key not in national_keys:continue
+   national.setdefault(key,[]).append({"lat":xy[0],"lon":xy[1],"distance_km":round(distance_km(origin,xy),2),"admin1":region,"admin2":district})
   places={"Blachownia":{"lat":origin[0],"lon":origin[1],"distance_km":0}}
   ambiguous=[]
   preferred={norm(p):p for p in PLACES}
@@ -106,7 +115,7 @@ def locality_data(previous,now):
    name=preferred.get(key,name)
    places[name]={"lat":xy[0],"lon":xy[1],"distance_km":round(dist,1),"admin1":region,"admin2":district}
   if len(places)<100:raise ValueError("insufficient locality records")
-  return {"schema":2,"updated_at":now.isoformat(),"source":"GeoNames — CC BY 4.0","places":places,"ambiguous":sorted(ambiguous),"radius_km":100}
+  return {"schema":3,"updated_at":now.isoformat(),"source":"GeoNames — CC BY 4.0","places":places,"national_matches":national,"ambiguous":sorted(ambiguous),"radius_km":50}
  except Exception as exc:
   SOURCE_ERRORS.append("GeoNames: "+str(exc)[:100]);return old
 
@@ -630,7 +639,7 @@ def scan_plan(geo,slot):
  counties=[COUNTIES[0]]+rotate(COUNTIES[1:],slot,2)
  urls=["https://www.otodom.pl/pl/wyniki/sprzedaz/"+kind+"/"+region+"/"+county for region,county in counties for kind in ("mieszkanie","dom","dzialka")]
  # Search for auctions/syndics by actual villages, not just their gmina.
- village_names=rotate(PRIORITY_PLACES,slot,8)+rotate(nearby,slot,6)
+ village_names=rotate([p for p in PRIORITY_PLACES if p in places and places[p].get("distance_km",999)<=50],slot,8)+rotate(nearby,slot,6)
  focus=['("Łojki" OR "Brzózka" OR "Wyrazów" OR "Cisie" OR "Gać") ("licytacja" OR "przetarg" OR "syndyk") nieruchomość','("Aleksandria" OR "Rększowice" OR "Hutki") ("licytacja" OR "przetarg" OR "syndyk") nieruchomość','("Herby" OR "Kochanowice" OR "Kochcice" OR "Lisów") ("licytacja" OR "przetarg" OR "syndyk") nieruchomość']
  queries=rotate(QUERIES,slot,7)+focus+['"'+p+'" ("licytacja" OR "przetarg" OR "syndyk") nieruchomość' for p in village_names]
  dynamic=rotate([slug(p) for p in nearby if len(p)>=4],slot,2)
@@ -681,8 +690,15 @@ def main():
   time.sleep(0.4)
  # Preserve history, flag old leads without claiming they are sold.
  final=[]
+ rejected_radius={}
  for o in offers.values():
   enrich(o,now)
+  o["location_aliases"]=[alias for alias,canonical in ALIASES.items() if canonical==o.get("location")]
+  g,why=eligible(o,geo)
+  if g is None:
+   rejected_radius[why]=rejected_radius.get(why,0)+1
+   continue
+  o["geo"]=g;o["outside_radius"]=False
   stamp=o.get("last_seen_at") or o.get("discovered_at") or o.get("verified_at")
   try:
    dt=datetime.fromisoformat(stamp)
@@ -700,16 +716,12 @@ def main():
   docs.apply_fields(o,now)
   if o.get("document_end_date") and o["document_end_date"]<now.date().isoformat():o["archived"]=True
   if o.get("document_end_date"):o["deadline"]=o["document_end_date"]
- for o in final:
-  o.pop("geo",None)
-  if o.get("location") in geo.get("places",{}):o["geo"]={**geo["places"][o["location"]],"precision":"locality"}
-  o["location_aliases"]=[alias for alias,canonical in ALIASES.items() if canonical==o.get("location")]
-  o["outside_radius"]=bool(o.get("geo") and o["geo"]["distance_km"]>50)
  verification_health=extra.verify_batch(final,now)
  mark_duplicates(final)
  comparables(final)
  rate_opportunities(final,now)
  data["geography"]=geo
+ data["radius_policy"]={"radius_km":50,"strict":True,"rejected":sum(rejected_radius.values()),"reasons":rejected_radius}
  data.update({"updated_at":now.isoformat(),"offers":final,"status":f"Bezpośrednie źródła: komornik {source_counts['komornik_portal']}, kancelaria {source_counts['kancelaria_czestochowa']}, Pośrednik {source_counts['posrednik']}. Wyszukiwarki RSS z trafieniami: {worked}/{len(queries)}. Otodom: {source_counts['otodom']}, OLX: {source_counts['olx']}, BIP: {source_counts['bip_blachownia']}, Gratka: {source_counts['gratka']}. Nowych: {discovered}. Weryfikuj u źródła.","source_health":{"diagnostics":source_diagnostics,"document_analysis":document_health,"verification":verification_health,"additional_sources":extra_report,"queries":len(queries),"coverage":{"radius_km":50,"localities_in_radius":sum(g.get("distance_km",999)<=50 for g in geo.get("places",{}).values()),"named_priority":len(PRIORITY_PLACES),"olx_extra":extra_places,"otodom_counties":[c[1] for c in counties],"village_queries":village_names,"geography_schema":geo.get("schema")},"responding":worked,"new":discovered,"direct_sources":source_counts,"scan_completed_at":now.isoformat(),"source_errors":sorted(set(SOURCE_ERRORS))[:12]}})
  OUT.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  print(data["status"],"Total",len(final))
