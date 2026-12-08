@@ -16,7 +16,7 @@ PLACES=["Blachownia","Częstochowa","Kłobuck","Konopiska","Wręczyca Wielka","P
 PRIORITY_PLACES=["Łojki","Brzózka","Wyrazów","Cisie","Gać","Druga Gać","Konradów","Kolonia Łojki","Stara Gorzelnia","Nowa Gorzelnia","Gorzelnia","Pietrzaki","Ostrowy","Ottonów","Trzepizury","Błaszczyki","Malice","Aleksandria","Aleksandria Pierwsza","Aleksandria Druga","Rększowice","Hutki","Kopalnia","Korzonek","Łaziec","Wąsosz","Wygoda","Walaszczyki","Herby","Kochanowice","Kochcice","Jawornica","Lubecko","Lisów","Olszyna","Kalina","Chwostek","Tanina","Hadra","Boronów","Cieszowa","Droniowice","Harbułtowice","Koszęcin","Sadów","Strzebiń","Borowe","Długi Kąt","Kalej","Szarlejka","Pierzchno","Truskolasy","Kuleje","Grodzisko","Golce","Biała","Kamyk","Libidza","Miedźno","Opatów","Panki","Przystajń","Krzepice","Lipie","Popów","Starcza","Wrzosowa","Huta Stara A","Huta Stara B","Brzeziny Nowe","Słowik","Korwinów","Nierada","Wanaty","Rudnik Wielki","Rędziny","Rudniki","Mykanów","Kruszyna","Żarki","Żarki-Letnisko","Olsztyn","Dobrodzień","Pawonków","Ciasna","Woźniki","Olesno","Gorzów Śląski","Pajęczno","Radomsko","Zawiercie","Kalety","Tworóg","Tarnowskie Góry"]
 PLACES=list(dict.fromkeys(PLACES+PRIORITY_PLACES))
 # Distinct source spellings, including cadastral and colloquial names.
-ALIASES={"Aleksandria I":"Aleksandria Pierwsza","Aleksandria 1":"Aleksandria Pierwsza","Aleksandria-Pierwsza":"Aleksandria Pierwsza","Aleksandria II":"Aleksandria Druga","Aleksandria 2":"Aleksandria Druga","Aleksandria-Druga":"Aleksandria Druga","Kol. Łojki":"Kolonia Łojki","Olsztyn śląskie":"Olsztyn","Janów częstochowski":"Janów","Łojkach":"Łojki","Wyrazowie":"Wyrazów","Cisiu":"Cisie","Herbach":"Herby","Kochanowicach":"Kochanowice","Rększowicach":"Rększowice","Hutkach":"Hutki","Aleksandrii":"Aleksandria","Blachowni":"Blachownia","Konopiskach":"Konopiska","Brzózce":"Brzózka","Gaci":"Gać"}
+ALIASES={"Aleksandria I":"Aleksandria Pierwsza","Aleksandria 1":"Aleksandria Pierwsza","Aleksandria-Pierwsza":"Aleksandria Pierwsza","Aleksandria II":"Aleksandria Druga","Aleksandria 2":"Aleksandria Druga","Aleksandria-Druga":"Aleksandria Druga","Kol. Łojki":"Kolonia Łojki","Olsztyn śląskie":"Olsztyn","Janów częstochowski":"Janów","Łojkach":"Łojki","Wyrazowie":"Wyrazów","Cisiu":"Cisie","Herbach":"Herby","Kochanowicach":"Kochanowice","Rększowicach":"Rększowice","Hutkach":"Hutki","Aleksandrii":"Aleksandria","Blachowni":"Blachownia","Konopiskach":"Konopiska","Brzózce":"Brzózka","Gaci":"Gać","Częstochowie":"Częstochowa","Kłobucku":"Kłobuck","Lublińcu":"Lubliniec","Myszkowie":"Myszków","Wręczycy Wielkiej":"Wręczyca Wielka","Boronowie":"Boronów","Kochcicach":"Kochcice","Konradowie":"Konradów","Kopalni":"Kopalnia","Łaźcu":"Łaziec"}
 QUERIES=[
  '"licytacja nieruchomości" "Częstochowa"',
  '"licytacja nieruchomości" "Kłobuck"',
@@ -111,7 +111,7 @@ def configure_localities(geo):
  records=geo.get("places",{}) if isinstance(geo,dict) else {}
  # Names of known villages remain searchable even when coordinates are missing.
  names=set(PLACES)|set(records)|set(geo.get("ambiguous",[]))
- NAME_INDEX={norm(p).replace("-"," "):p for p in names}
+ NAME_INDEX={norm(p).replace("-"," "):p for p in sorted(names)}
  for alias,canonical in ALIASES.items():NAME_INDEX[norm(alias).replace("-"," ")]=canonical
  pattern="|".join(re.escape(p) for p in sorted(NAME_INDEX,key=len,reverse=True))
  NAME_PATTERN=re.compile(r"(?<![\w])(?:"+pattern+r")(?![\w])",re.I)
@@ -151,19 +151,21 @@ def resolve_locality(o):
     variants=[x for x in specific if x in ("Aleksandria Pierwsza","Aleksandria Druga")]
     if len(variants)==1:return variants[0]
    return exact
-  found=locality_matches(loc)
-  if len(found)==1:return found[0]
-  if len(found)>1:
-   # Structured county listings may include both village and municipality;
-   # first recognized settlement takes precedence over administrative names.
-   return found[0]
+  # Otodom structured fields often contain street, village, gmina, powiat.
+  segments=[x.strip() for x in loc.split(",")]
+  found=[NAME_INDEX[norm(x).replace("-"," ")] for x in segments if norm(x).replace("-"," ") in NAME_INDEX]
+  if found:return found[0]
+  if len(segments)==1:
+   found=locality_matches(loc,free=True)
+   if len(found)==1 and re.search(r'(?:miejscowość|wieś|obręb|gm\.)\s*[:.]?',loc,re.I):return found[0]
   return None
  found=locality_matches(title,free=True)
  existing=o.get("location")
  if len(found)==1:return found[0]
  if len(found)>1:
-  smaller=[x for x in found if x in PRIORITY_PLACES and x not in ("Blachownia","Konopiska","Herby","Kochanowice")]
-  if len(smaller)==1:return smaller[0]
+  municipalities={"Blachownia","Konopiska","Herby","Kochanowice","Wręczyca Wielka","Częstochowa","Kłobuck","Lubliniec","Poczesna","Boronów"}
+  smaller=[x for x in found if x not in municipalities]
+  if len(smaller)==1 and re.search(r'gmin[ayieę]|gm\.',title,re.I):return smaller[0]
   return None
  if existing in NAME_INDEX.values() and not str(o.get("source","")).startswith("BIP"):return existing
  return None
@@ -568,11 +570,12 @@ def scan_plan(geo,slot):
  # Priority first; rotating additional locality searches in a bounded workload.
  priority=rotate(list(OLX_PRIORITY),slot,3)
  extra=rotate([slug(p) for p in PRIORITY_PLACES if p not in ("Aleksandria Pierwsza","Aleksandria Druga","Łojki","Cisie","Herby","Kochanowice","Aleksandria","Wyrazów") and (p not in places or places[p]["distance_km"]<=50)],slot,2)
- counties=rotate(COUNTIES,slot,2)
+ counties=[COUNTIES[0]]+rotate(COUNTIES[1:],slot,2)
  urls=["https://www.otodom.pl/pl/wyniki/sprzedaz/"+kind+"/"+region+"/"+county for region,county in counties for kind in ("mieszkanie","dom","dzialka")]
  # Search for auctions/syndics by actual villages, not just their gmina.
  village_names=rotate(PRIORITY_PLACES,slot,8)+rotate(nearby,slot,6)
- queries=rotate(QUERIES,slot,10)+['"'+p+'" ("licytacja" OR "przetarg" OR "syndyk") nieruchomość' for p in village_names]
+ focus=['("Łojki" OR "Brzózka" OR "Wyrazów" OR "Cisie" OR "Gać") ("licytacja" OR "przetarg" OR "syndyk") nieruchomość','("Aleksandria" OR "Rększowice" OR "Hutki") ("licytacja" OR "przetarg" OR "syndyk") nieruchomość','("Herby" OR "Kochanowice" OR "Kochcice" OR "Lisów") ("licytacja" OR "przetarg" OR "syndyk") nieruchomość']
+ queries=rotate(QUERIES,slot,7)+focus+['"'+p+'" ("licytacja" OR "przetarg" OR "syndyk") nieruchomość' for p in village_names]
  return priority+extra,urls,queries,village_names,counties
 
 def main():
