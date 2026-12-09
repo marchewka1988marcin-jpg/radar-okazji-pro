@@ -23,9 +23,40 @@ def segment(o):
  k=o.get("category") or "inne"
  if k=="dzialki":
   if re.search(r'\broln\w*|\bleśn\w*',t):return "grunty_rolne"
+  if re.search(r'\brekreacyjn\w*',t):return "dzialki_rekreacyjne"
+  if re.search(r'\b(?:inwestycyjn|usługow|przemysłow)\w*',t):return "dzialki_inwestycyjne"
   if re.search(r'\bbudowlan\w*',t) and not re.search(r'roln\w*|leśn\w*|rekreacyjn\w*|inwestycyjn\w*|usługow\w*|przemysłow\w*',t):return "dzialki_budowlane"
   return "dzialki_inne"
+ if re.search(r'\blokal\w*\s+(?:użytkow\w*|usługow\w*|handlow\w*|biurow\w*)',t):return "lokale_uzytkowe"
  return k if k in ("mieszkania","domy") else "inne"
+
+def comparison_features(o,kind):
+ """Keep only explicitly labelled features; generic area is unsafe for houses."""
+ t=str(o.get("title") or "")+" "+str(o.get("description") or "")
+ result={}
+ def unique(pattern):
+  values={float(x.replace(",",".")) for x in re.findall(pattern,t,re.I)}
+  return next(iter(values)) if len(values)==1 else None
+ n=r'(\d{1,6}(?:[.,]\d{1,2})?)\s*(?:m²|m2|m\^2)(?!\w)'
+ for key,pattern in (
+  ("land_area_m2",r'(?:pow(?:ierzchnia)?\.?\s+(?:działki|gruntu)|działka\s+o\s+powierzchni)\s*[:=-]?\s*'+n),
+  ("building_area_m2",r'(?:pow(?:ierzchnia)?\.?\s+użytkowa\s+(?:domu|budynku)|powierzchnia\s+(?:domu|budynku))\s*[:=-]?\s*'+n),
+  ("unit_area_m2",r'(?:pow(?:ierzchnia)?\.?\s+(?:użytkowa\s+)?(?:mieszkania|lokalu))\s*[:=-]?\s*'+n)):
+  v=unique(pattern)
+  if num(v):result[key]=v
+ a=o.get("document_analysis") or {}
+ if a.get("status") not in ("unavailable","unreadable") and not a.get("limited"):
+  for key in ("land_area_m2","unit_area_m2"):
+   if key in a.get("conflicts",[]):continue
+   if key=="unit_area_m2" and kind not in ("mieszkania","lokale_uzytkowe"):continue
+   if key=="land_area_m2" and not (kind.startswith("dzialki_") or kind in ("grunty_rolne","domy")):continue
+   vals={x["value"] for x in a.get("fields",{}).get(key,[]) if x.get("method")!="ocr" and num(x.get("value"))}
+   if len(vals)==1:result[key]=next(iter(vals))
+ rooms=unique(r'\b(\d{1,2})\s*(?:pokoje|pokoi|pokój|pokojowe)\b')
+ if num(rooms) and rooms<=30:result["rooms"]=int(rooms)
+ year=unique(r'\b(?:rok budowy|wybudowan[oy])\s*[:=-]?\s*((?:18|19|20)\d{2})\b')
+ if num(year):result["year_built"]=int(year)
+ return result
 
 def update_history(previous,offers,now,eligible):
  """Maintain a compact independent ledger, including confirmed removals.
@@ -40,8 +71,10 @@ def update_history(previous,offers,now,eligible):
   for k in ("url","title","source","category","location","location_raw","location_aliases","geo","duplicate_group"):
    if o.get(k) is not None:r[k]=o[k]
   # Retain short address evidence needed by the geographic gate, no full ad text.
-  r["description"]=str(o.get("description",""))[:400]
+  desc=str(o.get("description") or "")[:1200]
+  if desc:r["description"]=desc
   r["segment"]=segment(o)
+  r["comparison_features"]={**(r.get("comparison_features") or {}),**comparison_features(o,r["segment"])}
   r.setdefault("first_observed_at",o.get("discovered_at") or now.isoformat())
   r["last_observed_at"]=max(filter(None,[r.get("last_observed_at"),o.get("last_seen_at"),o.get("discovered_at")]),default=now.isoformat())
   r["last_tracked_at"]=now.isoformat()

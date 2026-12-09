@@ -54,3 +54,15 @@ class HistoryTests(unittest.TestCase):
   self.assertEqual(b["records"][0]["status"],"pending_return")
   c=self.step(b,"closed",16,2)
   self.assertEqual(c["records"][0]["status"],"missing")
+
+ def test_history_comparison_features_house(self):
+  self.o.update(category="domy",title="Dom w Blachowni",description="Powierzchnia domu: 120 m². Powierzchnia działki: 900 m². 4 pokoje. Rok budowy: 1998",area_m2=900)
+  r=self.step({},"closed",8,2)["records"][0]
+  self.assertEqual(r["comparison_features"]["building_area_m2"],120)
+  self.assertEqual(r["comparison_features"]["land_area_m2"],900)
+  self.assertEqual(r["comparison_features"]["rooms"],4)
+  self.assertEqual(r["comparison_features"]["year_built"],1998)
+ def test_ambiguous_house_area_is_not_building_area(self):
+  self.o.update(category="domy",title="Dom w Blachowni",area_m2=900)
+  r=self.step({},"closed",8,2)["records"][0]
+  self.assertNotIn("building_area_m2",r["comparison_features"])
