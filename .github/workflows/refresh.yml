@@ -38,10 +38,27 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install requests==2.32.3 beautifulsoup4==4.12.3
-      - name: Verify scraper and application code
+      - name: Verify scraper and backend code
         run: |
           python -m py_compile app.py radius_policy.py market_history.py scripts/refresh.py scripts/document_analysis.py scripts/source_verification.py
           python -m unittest discover -s tests -v
+      - name: Discover and publish new offers
+        run: bash scripts/publish_phase.sh scheduled "Update public property leads"
+      - name: Install public PDF text reader and Polish OCR
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-pol tesseract-ocr-eng
+      - name: Verify and enrich existing offers
+        run: bash scripts/publish_phase.sh maintenance "Update offer verification and market history"
+  frontend-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify browser JavaScript independently
+        run: |
           python - <<'PY'
           from pathlib import Path
           import re
@@ -52,9 +69,3 @@ jobs:
           Path("/tmp/radar-browser.js").write_text("\n".join(matches), encoding="utf-8")
           PY
           node --check /tmp/radar-browser.js
-      - name: Discover and publish new offers
-        run: bash scripts/publish_phase.sh scheduled "Update public property leads"
-      - name: Install public PDF text reader and Polish OCR
-        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-pol tesseract-ocr-eng
-      - name: Verify and enrich existing offers
-        run: bash scripts/publish_phase.sh maintenance "Update offer verification and market history"
