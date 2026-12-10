@@ -36,6 +36,12 @@ def extract_price(o):
   vals=[number(m[1]) for m in re.finditer(pattern,d,re.I)]
   if len(vals)==1 and positive(vals[0]) and vals[0]>=1000:return vals[0],typ
  if market(o):
+  if o.get('source')=='Adresowo' and re.search(r'^\s*\d{1,2}\s+',d):
+   # Adresowo prefix is a separate image count; the rest of the price must match the area field.
+   m=re.match(r'^\s*\d{1,2}\s+('+NUM+r')\s*zł\s+'+AREA,d,re.I)
+   if m:
+    p=number(m[1])
+    if p and p>=1000:return p,'asking'
   # Compact market result card or explicit label; not the entire detail page.
   if re.search(r'\b(?:od|do)\s+'+AMT,d,re.I) or re.search(r'\d\s*[-–]\s*\d[\d ]*\s*zł',d,re.I):return None,None
   vals=[number(m[1]) for m in re.finditer(AMT,d,re.I) if not re.search(r'(?:czynsz|wadium|kaucja|opłaty|oszacowanie|prowizja|rata)\s*[:–-]?\s*$',d[max(0,m.start()-40):m.start()],re.I)]
@@ -43,8 +49,21 @@ def extract_price(o):
   p=single(v for v in vals if v and v>=1000)
   if p:return p,'asking'
  return None,None
+def area_number(value,unit):
+ if unit.lower()=='ha':
+  try:
+   n=float(re.sub(r'\s+','',value).replace(',','.'))
+   return n*10000 if positive(n) else None
+  except (TypeError,ValueError):return None
+ return number(value)
 def area_candidates(text):
- return [number(m[1])*(10000 if m[2].lower()=='ha' else 1) for m in re.finditer(AREA,text,re.I) if number(m[1])]
+ return [v for m in re.finditer(AREA,text,re.I) if (v:=area_number(m[1],m[2]))]
+def card_area(text):
+ # A portal's dedicated area field, optionally followed by its per-m² rate.
+ m=re.match(r'^\s*'+AREA,text,re.I)
+ return area_number(m[1],m[2]) if m else None
+def area_label(category):
+ return {'mieszkania':'Powierzchnia mieszkania','domy':'Powierzchnia domu','dzialki':'Powierzchnia działki'}.get(category)
 def labelled_area(text,k):
  labels={'building':r'pow(?:ierzchnia)?\.?\s+(?:użytkowa\s+)?(?:domu|budynku)|powierzchnia\s+użytkowa|metraż\s+domu',
  'unit':r'pow(?:ierzchnia)?\.?\s+(?:użytkowa\s+)?(?:mieszkania|lokalu)|metraż(?:\s+mieszkania)?|powierzchnia\s+użytkowa',
@@ -52,8 +71,8 @@ def labelled_area(text,k):
  if k not in labels:return None
  vals=[]
  for m in re.finditer(r'(?:'+labels[k]+r')\s*[:–-]?\s*'+AREA,text,re.I):
-  v=number(m[1])
-  if v and not (k!='land' and m[2].lower()=='ha'):vals.append(v*(10000 if m[2].lower()=='ha' else 1))
+  v=area_number(m[1],m[2])
+  if v and not (k!='land' and m[2].lower()=='ha'):vals.append(v)
  return single(vals)
 def area_from_text(o):
  t=o.get('title') or '';d=o.get('description') or '';k=kind(o)
@@ -67,7 +86,7 @@ def area_from_text(o):
   if re.search(r'(?:ogrod\w*|ogród\w*|ogródek\w*|taras\w*|balkon\w*|piwnic\w*|garaż\w*|komórk\w*)\s*[:–-]?\s*\d|\d\s*[-–]\s*\d',s,re.I):return None
   s=re.sub(r'\bM[-–]\d+\s+(?=\d)','',s,flags=re.I)
   vals=area_candidates(s)
-  return vals[0] if len(vals)==1 else None
+  return single(vals)
  v=safe_generic(t)
  if v:return v
  if market(o):
@@ -87,7 +106,7 @@ def recover(o):
   if not p or str(v.get('checked_at') or '')>=str(o.get('last_seen_at') or ''):p,typ=v['observed_asking_price'],'asking'
  if not p and not positive(o.get('price_pln')):
   p=doc_value(o,'asking_price' if market(o) else 'starting_price');typ='asking' if market(o) else 'starting'
- if p and not positive(o.get('price_pln')):
+ if p and (not positive(o.get('price_pln')) or (o.get('source')=='Adresowo' and extract_price(o)[0]==p and o.get('price_pln')!=p)):
   o['price_pln']=p;o['price_kind']=typ;o['price_recovered']=True
  key={'building':'building_area_m2','unit':'unit_area_m2','land':'land_area_m2'}.get(k)
  a=area_from_text(o)
@@ -96,7 +115,8 @@ def recover(o):
   explicit=labelled_area((o.get('title') or '')+' · '+(o.get('description') or ''),k)
   a=explicit or (v.get('observed_'+key) if v.get('status')=='reachable' else None) or f.get(key) or doc_value(o,key) or a
  if positive(a):
-  if not positive(o.get('area_m2')):o['area_m2']=a;o['area_recovered']=True
+  if not positive(o.get('area_m2')) or (key and (explicit or v.get('observed_'+key) or f.get(key) or doc_value(o,key))):
+   if o.get('area_m2')!=a:o['area_m2']=a;o['area_recovered']=True
   if key:
    o['comparison_features']={**f,key:a}
  return o

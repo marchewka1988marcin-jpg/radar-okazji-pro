@@ -143,29 +143,67 @@ def structured_market(soup,url):
     items.append(x)
    for k in ("@graph","mainEntity","itemOffered"):
     if k in x:visit(x[k])
+   offer=x.get("offers")
+   if isinstance(offer,dict) and isinstance(offer.get("itemOffered"),dict):visit(offer["itemOffered"])
  for el in soup.select('script[type="application/ld+json"]'):
   try:visit(json.loads(el.string or el.get_text()))
   except (ValueError,TypeError):pass
  # RealEstateListing may wrap its one property. Prefer a unique leaf.
- leaves=[x for x in items if not any(k in x for k in ("mainEntity","itemOffered"))]
- if len(leaves)!=1:return out
- item=leaves[0];offer=item.get("offers")
- if not offer:
-  parents=[x.get("offers") for x in items if x is not item and isinstance(x.get("offers"),dict)]
-  if len(parents)==1:offer=parents[0]
+ def same_url(a,b):
+  if not a or not b:return False
+  p=urllib.parse.urlsplit(a);q=urllib.parse.urlsplit(b)
+  return (p.hostname or "").removeprefix("www.")==(q.hostname or "").removeprefix("www.") and p.path.rstrip("/")==q.path.rstrip("/")
+ # Exact URL match permits extracting one item from a structured list/detail graph.
+ matched=[x for x in items if same_url(x.get("url"),url) or (isinstance(x.get("offers"),dict) and same_url(x["offers"].get("url"),url))]
+ if len(matched)==1:
+  root=matched[0];offer=root.get("offers")
+  nested=offer.get("itemOffered") if isinstance(offer,dict) else None
+  item=nested if isinstance(nested,dict) else root
+ else:
+  leaves=[x for x in items if not any(k in x for k in ("mainEntity","itemOffered")) and not (isinstance(x.get("offers"),dict) and isinstance(x["offers"].get("itemOffered"),dict))]
+  if len(leaves)!=1:return out
+  item=leaves[0];offer=item.get("offers")
+  if not offer:
+   parents=[x.get("offers") for x in items if x is not item and isinstance(x.get("offers"),dict)]
+   if len(parents)==1:offer=parents[0]
  if isinstance(offer,dict) and offer.get("@type")!="AggregateOffer" and offer.get("priceCurrency")=="PLN":
   try:
    p=float(offer.get("price"))
    if 1000<=p<1e10:record(out,"asking_price",p,url,"structured")
   except (ValueError,TypeError):pass
  size=item.get("floorSize")
+ if not size:
+  props=item.get("additionalProperty") or []
+  props=[props] if isinstance(props,dict) else props
+  matches=[p for p in props if isinstance(p,dict) and p.get("name")=="Powierzchnia" and p.get("unitCode") in ("MTK","m2","m²")]
+  if len(matches)==1:size=matches[0]
  if isinstance(size,dict) and size.get("unitCode") in ("MTK","m2","m²"):
   try:
    n=float(size.get("value"))
    types=item.get("@type","");types=types if isinstance(types,list) else [types]
-   key="building_area_m2" if any(t in ("House","SingleFamilyResidence") for t in types) else "land_area_m2" if any(t in ("Land","Plot") for t in types) else "unit_area_m2"
+   key="building_area_m2" if any(t in ("House","SingleFamilyResidence") for t in types) else "land_area_m2" if any(t in ("Land","Plot","Place","LandParcel") for t in types) or (size is not item.get("floorSize") and re.search(r"/(?:dzialka|grunt)-",url)) else "unit_area_m2"
    if 1<=n<(1e8 if key=="land_area_m2" else 10000):record(out,key,n,url,"structured")
   except (ValueError,TypeError):pass
+ return out
+
+def detail_market_fields(soup,url,o):
+ from offer_values import kind, card_area, single
+ out=structured_market(soup,url)
+ if urllib.parse.urlsplit(url).hostname in ("olx.pl","www.olx.pl"):
+  p=soup.select_one('[data-testid="ad-price-container"],[data-testid="ad-price"]')
+  if p:
+   txt=p.get_text(" ",strip=True)
+   m=re.fullmatch(r'\s*('+AMOUNT+r')\s*(?:zł|PLN)(?:\s*do negocjacji)?\s*',txt,re.I)
+   if m:record(out,"asking_price",amount(m[1]),url,"html")
+  sizes=[]
+  for p in soup.select('[data-testid="ad-parameters-container"] p,[data-testid="ad-parameters"] p,[data-testid="ad-params"] p'):
+   txt=p.get_text(" ",strip=True)
+   m=re.match(r'^\s*Powierzchnia\s*:\s*(.+)$',txt,re.I)
+   if m:sizes.append(card_area(m[1]))
+   merge(out,extract_text(txt,url))
+  size=single(sizes)
+  key={"unit":"unit_area_m2","building":"building_area_m2","land":"land_area_m2"}.get(kind(o))
+  if key and size:record(out,key,size,url,"html")
  return out
 
 def analyze_offer(o,deadline,ocr_budget):
@@ -203,16 +241,7 @@ def analyze_offer(o,deadline,ocr_budget):
      except (requests.RequestException,ValueError,OSError) as exc:result["documents"].append({"url":href,"type":"PDF","status":"unreadable"})
     if len(links)>3:result["limited"]=True
    else:
-    merge(all_fields,structured_market(soup,actual))
-    # Exact detail page: site-specific primary price and labelled parameters, never recommendation cards.
-    if urllib.parse.urlsplit(actual).hostname in ("olx.pl","www.olx.pl"):
-     p=soup.select_one('[data-testid="ad-price-container"],[data-testid="ad-price"]')
-     if p:
-      txt=p.get_text(" ",strip=True)
-      m=re.fullmatch(r'\s*('+AMOUNT+r')\s*(?:zł|PLN)(?:\s*do negocjacji)?\s*',txt,re.I)
-      if m:record(all_fields,"asking_price",amount(m[1]),actual,"html")
-     for p in soup.select('[data-testid="ad-parameters"] p,[data-testid="ad-parameters"] li,[data-testid="ad-params"] p,[data-testid="ad-params"] li'):
-      merge(all_fields,extract_text(p.get_text(" ",strip=True),actual))
+    merge(all_fields,detail_market_fields(soup,actual,o))
     # Do not scrape generic prices from suggested ads or surrounding site content.
   result["status"]="read" if all_fields else "no_fields"
   if any(d.get("status")!="text" for d in result["documents"]):result["status"]="review"
@@ -267,7 +296,7 @@ def process_batch(offers,now,budget_seconds=145,limit=30,blocked_hosts=None):
   stamp=a.get("checked_at")
   try:
    age=now-datetime.fromisoformat(stamp)
-   if a.get("version")==1 and age<timedelta(days=1 if a.get("status") in ("unavailable","unreadable") else 3 if a.get("status")=="review" else 7):continue
+   if a.get("version")==1 and age<timedelta(days=1 if a.get("status") in ("unavailable","unreadable") or not (o.get("price_pln") and o.get("area_m2")) else 3 if a.get("status")=="review" else 7):continue
   except (TypeError,ValueError):pass
   (official if urllib.parse.urlsplit(o["url"]).hostname in OFFICIAL_HOSTS else market).append(o)
  def priority(o):return (bool(o.get("price_pln") and o.get("area_m2")),(o.get("document_analysis") or {}).get("checked_at") or "",not bool(o.get("deadline")),o.get("discovered_at",""))

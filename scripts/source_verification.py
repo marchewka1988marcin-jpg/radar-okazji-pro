@@ -133,7 +133,7 @@ def verify_one(o,now,deadline,fetch=None):
    if len(data)>docs.MAX_HTML:raise ValueError("HTML too large")
    soup=BeautifulSoup(data,"html.parser");status=classify(soup)
    if status=="reachable":
-    fields=docs.structured_market(soup,actual)
+    fields=docs.detail_market_fields(soup,actual,o)
     values={r["value"] for r in fields.get("asking_price",[])}
     for key in ("unit_area_m2","land_area_m2","building_area_m2"):
      sizes={r["value"] for r in fields.get(key,[])}

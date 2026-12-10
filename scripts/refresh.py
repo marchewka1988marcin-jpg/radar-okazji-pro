@@ -22,7 +22,7 @@ except ModuleNotFoundError:
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from radius_policy import eligible, exact
 from market_history import update_history, detached_checks
-from offer_values import recover, area_from_text, extract_price, kind as area_kind
+from offer_values import recover, area_from_text, extract_price, kind as area_kind, card_area, area_label, single
 
 OUT=Path("data/verified.json")
 PLACES=["Blachownia","Częstochowa","Kłobuck","Konopiska","Wręczyca Wielka","Poczesna","Myszków","Olsztyn śląskie","Kłomnice","Koniecpol","Herby","Lubliniec","Koziegłowy","Poraj","Mstów","Janów częstochowski","Przyrów","Rędziny","Kamienica Polska"]
@@ -245,7 +245,7 @@ def enrich(o,now):
  start=re.search(r'cena (?:wywoławcza|wywołania)\s*[:–-]?\s*('+NUM+r')\s*zł(?!\s*/)',desc,re.I)
  p=number((start or m).group(1)) if start or m else None
  recovered_price,recovered_kind=extract_price(o)
- if not p:p=recovered_price
+ if not p or o.get("source")=="Adresowo":p=recovered_price or p
  if p and p>=1000:
   o["price_pln"]=p;o["price_kind"]="starting" if start or recovered_kind=="starting" else "asking"
   h=o.setdefault("price_history",[])
@@ -589,8 +589,14 @@ def olx_listings(extra_places=()):
      if not title or not resolve_locality({"location_raw":location,"title":title}): continue
      price_el=card.select_one('[data-testid="ad-price"]')
      price=price_el.get_text(" ",strip=True) if price_el else "cena do sprawdzenia"
+     # The public listing has a dedicated parameter icon inside the area/rate span.
+     areas=[]
+     for icon in card.select('[data-testid="blueprint-card-param-icon"]'):
+      if icon.parent:areas.append(card_area(icon.parent.get_text(" ",strip=True)))
+     size=single(areas)
      params=card.select_one('[data-testid="ad-params"],[data-testid="ad-parameters"]')
-     param_text=(" · "+params.get_text(" ",strip=True)) if params else ""
+     label=area_label(kind)
+     param_text=(" · "+label+": "+str(size)+" m²") if size and label else ((" · "+params.get_text(" ",strip=True)) if params else "")
      yield {"title":title[:180],"url":link,"description":f"Sprzedaż · {price} · {location}{param_text}"[:650],
             "query":"OLX — ogłoszenie sprzedaży","source":"OLX","category":kind,"location_raw":location,
             "verified_at":None,"discovered_at":datetime.now(timezone.utc).isoformat()}
@@ -655,10 +661,13 @@ def gratka_listings(extra_places=()):
     location=location_el.get_text(" ",strip=True)
     if not title or re.search(r"na wynajem|do wynajęcia|dzierżawa",title,re.I) or not resolve_locality({"location_raw":location,"title":title}): continue
     price=price_el.get_text(" ",strip=True) if price_el else "cena do sprawdzenia"
-    params=card.select_one('[data-cy="propertyCardParameters"],[data-cy="propertyCardArea"],.property-card__parameters')
-    param_text=(" · "+params.get_text(" ",strip=True)) if params else ""
     slug=parsed.path.lower()
     category="mieszkania" if "mieszkanie-" in slug else "domy" if "dom-" in slug else "dzialki" if "dzialka-" in slug else ""
+    # Actual public field verified on Gratka cards.
+    params=card.select_one('[data-cy="cardPropertyInfoArea"],[data-cy="propertyCardArea"]')
+    size=card_area(params.get_text(" ",strip=True)) if params else None
+    label=area_label(category)
+    param_text=(" · "+label+": "+str(size)+" m²") if size and label else ""
     yield {"title":title[:180],"url":link,"description":("Sprzedaż · "+price+" · "+location+param_text)[:650],
            "query":"Gratka — ogłoszenie sprzedaży","source":"Gratka","category":category,"location_raw":location,
            "verified_at":None,"discovered_at":datetime.now(timezone.utc).isoformat()}

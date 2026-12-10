@@ -31,3 +31,19 @@ class OfferValuesTest(unittest.TestCase):
  def test_explicit_building_area(self):
   f=docs.extract_text("Powierzchnia użytkowa domu 150 m².","https://blachownia.bip.net.pl/test")
   self.assertEqual(f["building_area_m2"][0]["value"],150)
+
+ def test_olx_primary_card_area(self):
+  from offer_values import card_area
+  self.assertEqual(card_area("61,53 m² - 5737.04 zł/m²"),61.53)
+ def test_olx_detail_parameter(self):
+  s=BeautifulSoup('<div data-testid="ad-parameters-container"><p>Powierzchnia: 61,53 m²</p><p>Rodzaj zabudowy: Blok</p></div>',"html.parser")
+  self.assertEqual(docs.detail_market_fields(s,"https://www.olx.pl/d/oferta/test.html",{"title":"Mieszkanie","category":"mieszkania"})["unit_area_m2"][0]["value"],61.53)
+ def test_gratka_nested_product(self):
+  s=BeautifulSoup('<script type="application/ld+json">{"@graph":[{"@type":"Product","url":"https://gratka.pl/nieruchomosci/mieszkanie-test/ob/123","offers":{"price":399000,"priceCurrency":"PLN","itemOffered":{"@type":"Apartment","floorSize":{"value":66,"unitCode":"MTK"}}}}]}</script>',"html.parser")
+  f=docs.structured_market(s,"https://gratka.pl/nieruchomosci/mieszkanie-test/ob/123")
+  self.assertEqual(f["asking_price"][0]["value"],399000)
+  self.assertEqual(f["unit_area_m2"][0]["value"],66)
+ def test_adresowo_image_count_not_price(self):
+  o={"title":"Dom na sprzedaż","source":"Adresowo","url":"https://adresowo.pl/o/dom-test","description":"6 690 000 zł 80 m² 4 pok.","price_pln":6690000}
+  recover(o)
+  self.assertEqual(o["price_pln"],690000)
