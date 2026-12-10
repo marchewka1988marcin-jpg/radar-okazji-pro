@@ -249,7 +249,9 @@ def enrich(o,now):
   if not h or h[-1].get("price_pln")!=p:h.append({"at":now.isoformat(),"price_pln":p})
   o["price_history"]=h[-100:]
  else:o.pop("price_pln",None);o.pop("price_kind",None)
- matches=re.findall(r'('+NUM+r')\s*(m²|m2|ha)(?![\w])',title,re.I)
+ area_title=re.sub(r'\bM[-–]\d+\s+(?=\d)', '', title, flags=re.I)
+ area_num=r'(?<![\d.,])(?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:[,.]\d{1,4})?'
+ matches=re.findall(r'('+area_num+r')\s*(m²|m2|ha)(?![\w])',area_title,re.I)
  # A balcony mentioned later is not the measured area; reject only ancillary-area labels immediately before the number.
  o.pop("area_m2",None)
  if len(matches)==1 and not re.search(r'(?:ogrod\w*|ogród\w*|ogródek\w*|taras\w*|balkon\w*|piwnic\w*|garaż\w*|komórk\w*)(?:\s*[:–-])?\s*\d',title,re.I) and not re.search(r'\d\s*[-–]\s*\d',title):
