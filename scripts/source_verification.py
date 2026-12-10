@@ -34,8 +34,6 @@ LISTS=[
  ("Gmina Konopiska","https://www.konopiska.pl/aktualnosci"),
 ]
 MANUAL=[
- {"name":"eLicytacje KAS","url":"https://elicytacje.mf.gov.pl/","status":"manual","note":"Nowy portal od 1.07.2026; brak potwierdzonego odczytu listy."},
- {"name":"KOWR","url":"https://www.nieruchomoscikowr.gov.pl/","status":"manual","note":"Potrzebny dedykowany adapter."},
  {"name":"KRZ","url":"https://krz.ms.gov.pl/","status":"manual","note":"Brak potwierdzonego odczytu automatycznego."},
 ]
 def detail(source,link):
@@ -96,9 +94,55 @@ def cards(soup,source,url,resolve,geo,now):
   if source=="AMW":title=location+" — przetarg AMW: "+text[:130]
   yield {"title":title[:220],"url":link,"description":text[:500],"source":source,"query":"Publiczna lista — "+source,"category":kind,"location_raw":address or location,"verified_at":None,"discovered_at":now.isoformat()}
 
+KOWR_URL="https://www.nieruchomoscikowr.gov.pl/nieruchomosci/oferty?advanced=1&distribution_type_id=4&local_branch_id=18"
+def kowr_cards(soup,resolve,now):
+ from offer_values import card_area
+ for card in soup.select("ul.offers-list > li"):
+  a=card.select_one("h3 a[href]")
+  if not a:continue
+  url=urllib.parse.urljoin(KOWR_URL,a["href"])
+  if not docs.safe_url(url,"www.nieruchomoscikowr.gov.pl") or not re.fullmatch(r"/nieruchomosci/oferty/\d+",urllib.parse.urlsplit(url).path):continue
+  title=a.get_text(" ",strip=True)
+  fields={}
+  for dt in card.select("dt"):
+   dd=dt.find_next_sibling("dd")
+   if dd:fields[dt.get_text(" ",strip=True).strip(":")]=dd.get_text(" ",strip=True)
+  if fields.get("Typ rozdysponowania","").lower() not in ("sprzedaz","sprzedaż"):continue
+  loc=re.search(r"\bobr[eę]b\s+([^,]+),\s*(?:gm\.|gmina)\s+([^,]+)",title,re.I)
+  if not loc:continue
+  village=re.sub(r"\s+(?:pow\.|dzia[łl]k).*$","",loc[1]).strip()
+  # Ignore the office's city; resolve only the cadastral locality.
+  place=resolve({"title":village,"location_raw":village})
+  if not place:continue
+  price=fields.get("Cena wywoławcza","")
+  size=fields.get("Powierzchnia","")
+  if not re.fullmatch(r"\s*"+docs.AMOUNT+r"\s*zł",price,re.I):continue
+  area=card_area(size)
+  if not area:continue
+  desc="Cena wywoławcza "+price+" · Powierzchnia działki: "+str(area)+" m² · "+title
+  yield {"title":village+" — KOWR sprzedaż działki "+title[:150],"url":url,"description":desc[:500],"source":"KOWR","query":"KOWR — publiczna lista sprzedaży","category":"dzialki","location":place,"location_raw":village,"discovered_at":now.isoformat(),"verified_at":None}
+def kas_cards(soup,resolve,now):
+ for a in soup.select('a[href*="/auction/announcements/"]'):
+  url=urllib.parse.urljoin("https://elicytacje.mf.gov.pl/",a["href"])
+  if not docs.safe_url(url,"elicytacje.mf.gov.pl") or not re.fullmatch(r"/auction/announcements/[0-9a-f-]{36}",urllib.parse.urlsplit(url).path):continue
+  text=a.get_text(" ",strip=True)
+  if not re.search(r"\b(?:nieruchomoś|działk|grunt|mieszkan|lokal|budyn|dom\b)",text,re.I) or re.search(r"opis(?:u)? i oszacowani|zakończon|odwołan",text,re.I):continue
+  loc=re.search(r"([A-ZŁŚŻŹĆŃÓĘĄ][\wąęłóśżźćń -]{1,45}),\s*woj\.\s*(śląskie|opolskie|łódzkie)\b",text)
+  if not loc:continue
+  place=resolve({"title":loc[1].strip(),"location_raw":loc[1].strip()})
+  if not place:continue
+  yield {"title":place+" — licytacja skarbowa nieruchomości","url":url,"description":text[:700],"source":"eLicytacje KAS","query":"KAS — publiczne ogłoszenie","location":place,"location_raw":place+", "+loc[2],"discovered_at":now.isoformat(),"verified_at":None}
+
 def scan_sources(geo,resolve,slot,now,budget=65,market=True):
  end=time.monotonic()+budget;hits=[];report=[]
  selected=list(LISTS[-4:])
+ # Bounded regional KOWR search, and public KAS page without bypassing restrictions.
+ for name,url,parser in [("KOWR",KOWR_URL,kowr_cards),("KOWR",KOWR_URL+"&page=2",kowr_cards),("eLicytacje KAS","https://elicytacje.mf.gov.pl/auction/",kas_cards)]:
+  try:
+   data,actual,_=docs.download(url,end);soup=BeautifulSoup(data,"html.parser");found=list(parser(soup,resolve,now));hits+=found
+   recognizable=bool(soup.select("ul.offers-list") if name=="KOWR" else soup.select('a[href*="/auction/announcements/"]'))
+   report.append({"name":name,"url":url,"status":"hits" if found else "empty" if recognizable else "review","count":len(found),"note":"Publiczna lista; brak trafień nie oznacza braku ofert w całym portalu." if recognizable else "Brak rozpoznanej listy — możliwa strona dynamiczna."})
+  except (requests.RequestException,ValueError,OSError) as exc:report.append({"name":name,"url":url,"status":"error","count":0,"note":type(exc).__name__})
  for name in (("Nieruchomosci-online","Morizon","Adresowo") if market else ()):
   family=[x for x in LISTS if x[0]==name]
   selected+=[family[0],family[1+slot%(len(family)-1)]]

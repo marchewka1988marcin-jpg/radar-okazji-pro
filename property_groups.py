@@ -37,6 +37,11 @@ def subtype(o):
 def candidate(o):
  t=norm(o.get('title'))
  return (not o.get('archived') and o.get('price_kind')=='asking' and market(o) and kind(o) in ('building','unit','land') and bool(o.get('location')) and positive(o.get('price_pln')) and positive(o.get('area_m2')) and not re.search(r'\budzial|wspolwlasn|inwestycja deweloperska|w budowie|pakiet|kilka dzialek|dwie dzialki|licytac|przetarg|syndyk|\brod\b',t))
+def description_tokens(o):
+ # Ignore card boilerplate; use only substantive longer text.
+ t=norm(o.get('description'))
+ if len(t)<150:return set()
+ return {x for x in re.findall(r'[a-z]{5,}',t) if x not in {'sprzedaz','powierzchnia','nieruchomosc','mieszkanie','dzialka','ogloszenie','posrednikow','czestochowski','slaskie','blachownia','zobacz','oferta','ulubionych'}}
 def compatible(a,b):
  if norm(a['location'])!=norm(b['location']) or kind(a)!=kind(b):return False
  x,y=address(a),address(b)
@@ -52,14 +57,16 @@ def compatible(a,b):
  distinctive=len(common)>=2 and len(common)/max(1,min(len(ta),len(tb)))>=.75
  same_street=bool(x[0] and x[0]==y[0])
  same_title=title(a)==title(b) and len(ta)>=2
+ da,db=description_tokens(a),description_tokens(b)
+ similar_description=len(da&db)>=8 and len(da&db)/max(1,min(len(da),len(db)))>=.8
  price_equal=abs(ap-bp)<=1
  if host(a)==host(b):
   # Same portal often contains several units of one development; require
   # strong additional evidence, not just an identical price and size.
-  return price_equal and same_title and (same_street or len(ta)>=4)
+  return (price_equal and same_title and (same_street or len(ta)>=4)) or (similar_description and (same_street or distinctive) and abs(ap-bp)/max(ap,bp)<=.15)
  if price_equal:return True
  # Different prices only with a street and distinctive matching title.
- return same_street and distinctive and abs(ap-bp)/max(ap,bp)<=.15
+ return ((same_street and distinctive) or (similar_description and (same_street or distinctive))) and abs(ap-bp)/max(ap,bp)<=.15
 
 def mark_duplicates(offers):
  buckets=defaultdict(list)
@@ -72,6 +79,7 @@ def mark_duplicates(offers):
   n=len(bucket);adj=[set() for _ in bucket]
   for i in range(n):
    for j in range(i+1,n):
+    if abs(bucket[i]["area_m2"]-bucket[j]["area_m2"])>max(.1,min(bucket[i]["area_m2"],bucket[j]["area_m2"])*.001):continue
     if compatible(bucket[i],bucket[j]):adj[i].add(j);adj[j].add(i)
   seen=set()
   for i in range(n):

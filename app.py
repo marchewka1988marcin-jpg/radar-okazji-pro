@@ -13,33 +13,44 @@ from flask import Flask, jsonify, Response
 from radius_policy import filter_catalog
 from offer_values import recover
 from property_groups import mark_duplicates
+from market_intelligence import comparables, quality_summary
 
 BASE = Path(__file__).resolve().parent
 app = Flask(__name__, static_folder=str(BASE / "static"))
 DATA_URL = "https://raw.githubusercontent.com/marchewka1988marcin-jpg/radar-okazji-pro/main/data/verified.json"
-cache = {"value": None, "checked": 0, "last_error": None, "source": "unknown"}
+cache = {"value": None, "checked": 0, "last_error": None, "source": "unknown", "etag": None}
 lock = threading.Lock()
 
 def recover_catalog(data):
     data = filter_catalog(data)
     for o in data.get('offers', []): recover(o)
     mark_duplicates(data.get('offers', []))
+    comparables(data.get('offers', []))
+    for o in data.get('offers', []):
+        if o.get('market_comparison') and (o.get('opportunity') or {}).get('basis') not in ('auction',):
+            c=o['market_comparison'];old=o.get('opportunity') or {};o['opportunity']={**old,'score':round(min(100,max(0,50-c['relative_pct']*1.25))),'basis':'comparable','confidence':c['confidence'],'reasons':['Porównanie z medianą ofertową: '+o['comparable_basis']],'checks':old.get('checks',[])}
+        elif (o.get('opportunity') or {}).get('basis')=='comparable':o['opportunity']={'score':None,'basis':'insufficient','confidence':'brak danych','reasons':['Brak odpowiedniej próby lub dane wymagają sprawdzenia.'],'checks':[]}
+    data['source_health']={**(data.get('source_health') or {}),'data_quality':quality_summary(data.get('offers', []))}
     return data
 
 def read_offers():
     with lock:
-        if cache["value"] is not None and time.monotonic() - cache["checked"] < 30:
+        if cache["value"] is not None and time.monotonic() - cache["checked"] < 60:
             return cache["value"]
         try:
-            r = requests.get(DATA_URL, params={"cache": int(time.time() // 60)}, timeout=(3, 8),
-                              headers={"User-Agent": "RadarOkazji/2.0"})
+            headers={"User-Agent":"RadarOkazji/2.0"}
+            if cache.get("etag"):headers["If-None-Match"]=cache["etag"]
+            r=requests.get(DATA_URL,timeout=(3,8),headers=headers)
+            if r.status_code==304 and cache["value"] is not None:
+                cache.update(checked=time.monotonic(),last_error=None,source="github_raw")
+                return cache["value"]
             r.raise_for_status()
             data = r.json()
             if not isinstance(data, dict) or not isinstance(data.get("offers"), list):
                 raise ValueError("Invalid JSON catalog")
             data = recover_catalog(data)
             cache.update({"value": data, "checked": time.monotonic(),
-                          "last_error": None, "source": "github_raw"})
+                          "last_error": None, "source": "github_raw", "etag":r.headers.get("ETag")})
             return data
         except Exception as exc:
             cache["last_error"] = str(exc)[:240]

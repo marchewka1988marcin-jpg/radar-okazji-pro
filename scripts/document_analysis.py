@@ -8,9 +8,9 @@ from bs4 import BeautifulSoup
 
 MAX_BYTES=8*1024*1024
 MAX_HTML=2*1024*1024
-MAX_PAGES=8
+MAX_PAGES=16
 HEAD={"User-Agent":"Mozilla/5.0 (compatible; RadarOkazji/4.0; public notices)"}
-OFFICIAL_HOSTS={"konopiska.pl","www.konopiska.pl","www.bip.konopiska.akcessnet.net","www.bip.konopiska.pl","bip.konopiska.pl","www.otoprzetargi.pl","otoprzetargi.pl","blachownia.bip.net.pl","bip.czestochowa.pl","lubliniec.bip.info.pl","gminaklobuck.pl","herby.bipgmina.pl","bip.kochanowice.pl","www.bip.wreczyca-wielka.akcessnet.net","bip.wreczyca-wielka.akcessnet.net","licytacje.komornik.pl","www.czestochowa-komornik.com.pl","gov.pl","www.gov.pl","krz.ms.gov.pl","amw.com.pl","www.amw.com.pl"}
+OFFICIAL_HOSTS={"www.nieruchomoscikowr.gov.pl","nieruchomoscikowr.gov.pl","elicytacje.mf.gov.pl","konopiska.pl","www.konopiska.pl","www.bip.konopiska.akcessnet.net","www.bip.konopiska.pl","bip.konopiska.pl","www.otoprzetargi.pl","otoprzetargi.pl","blachownia.bip.net.pl","bip.czestochowa.pl","lubliniec.bip.info.pl","gminaklobuck.pl","herby.bipgmina.pl","bip.kochanowice.pl","www.bip.wreczyca-wielka.akcessnet.net","bip.wreczyca-wielka.akcessnet.net","licytacje.komornik.pl","www.czestochowa-komornik.com.pl","gov.pl","www.gov.pl","krz.ms.gov.pl","amw.com.pl","www.amw.com.pl"}
 MARKET_HOSTS={"morizon.pl","www.morizon.pl","adresowo.pl","www.adresowo.pl","www.olx.pl","olx.pl","www.otodom.pl","otodom.pl","posrednik.pl","www.posrednik.pl","gratka.pl","www.gratka.pl"}
 AMOUNT=r'(?<![\d.,])(?:\d{1,3}(?:[ .\u00a0\u202f]\d{3})+|\d+)(?:[,.]\d{1,2})?(?![\d.,])'
 AREA=r'(?<![\d.,])(?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:[,.]\d{1,4})?(?![\d.,])'
@@ -210,7 +210,7 @@ def analyze_offer(o,deadline,ocr_budget):
  url=o["url"];host=urllib.parse.urlsplit(url).hostname
  official=host in OFFICIAL_HOSTS
  now=datetime.now(timezone.utc).isoformat()
- result={"version":1,"checked_at":now,"status":"unreadable","fields":{},"documents":[],"conflicts":[]}
+ result={"version":2,"checked_at":now,"status":"unreadable","fields":{},"documents":[],"conflicts":[]}
  all_fields=defaultdict(list)
  try:
   data,actual,ctype=download(url,deadline,host)
@@ -226,7 +226,7 @@ def analyze_offer(o,deadline,ocr_budget):
      href=urllib.parse.urljoin(actual,a["href"]);label=a.get_text(" ",strip=True)
      path=urllib.parse.urlsplit(href).path.lower()
      if safe_url(href,host) and (path.endswith(".pdf") or re.search(r'\bpdf\b|ogłoszenie|obwieszczenie|warunki przetargu',label,re.I) and re.search(r'zalacznik|załącznik|attachment|download|/plik|/file|pobierz',path,re.I)):
-      if href not in links:links.append(href)
+      if not re.search(r"instrukcj|pomoc|polityk|regulamin.serwisu|dostepnosc",path+" "+label.lower()) and href not in links:links.append(href)
     for el in soup.select("script,style,nav,header,footer,aside"):el.decompose()
     article=soup.select_one("article,main,[role=main],#content,.content")
     if article is not None:merge(all_fields,extract_text(article.get_text(" ",strip=True),actual))
@@ -282,6 +282,12 @@ def apply_fields(o,now):
  if official:
   end=trusted_value(a,"end_date")
   if end:o["document_end_date"]=end
+  event=trusted_value(a,"event_date")
+  if event and not o.get("auction_start"):o["auction_start"]=event
+  deposit=trusted_value(a,"deposit")
+  if deposit:o["deposit_pln"]=deposit
+  deposit_due=trusted_value(a,"deposit_deadline")
+  if deposit_due:o["deposit_deadline"]=deposit_due
 
 def process_batch(offers,now,budget_seconds=145,limit=30,blocked_hosts=None):
  deadline=time.monotonic()+budget_seconds;ocr=[3]
@@ -296,7 +302,7 @@ def process_batch(offers,now,budget_seconds=145,limit=30,blocked_hosts=None):
   stamp=a.get("checked_at")
   try:
    age=now-datetime.fromisoformat(stamp)
-   if a.get("version")==1 and age<timedelta(days=1 if a.get("status") in ("unavailable","unreadable") or not (o.get("price_pln") and o.get("area_m2")) else 3 if a.get("status")=="review" else 7):continue
+   if a.get("version")==2 and age<timedelta(days=1 if a.get("status") in ("unavailable","unreadable") or not (o.get("price_pln") and o.get("area_m2")) else 3 if a.get("status")=="review" else 7):continue
   except (TypeError,ValueError):pass
   (official if urllib.parse.urlsplit(o["url"]).hostname in OFFICIAL_HOSTS else market).append(o)
  def priority(o):return (bool(o.get("price_pln") and o.get("area_m2")),(o.get("document_analysis") or {}).get("checked_at") or "",not bool(o.get("deadline")),o.get("discovered_at",""))

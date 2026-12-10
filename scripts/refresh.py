@@ -325,8 +325,8 @@ def rate_opportunities(offers,now):
     op.update({"score":round(min(100,max(0,50+discount*1.25))),"basis":"auction","confidence":"ograniczona","reference_price_pln":estimate})
     op["reasons"].append(f"Cena wywoławcza {discount:g}% poniżej oszacowania (nie ceny rynkowej).")
     op["checks"].append("Cena końcowa może wzrosnąć; sprawdź datę operatu, wadium i warunki licytacji.")
-  elif o.get("price_kind")=="asking" and isinstance(rel,(int,float)) and n>=5 and p and o.get("area_m2") and not risks:
-   op.update({"score":round(min(100,max(0,50-rel*1.25))),"basis":"comparable","confidence":"umiarkowana" if n>=10 else "ograniczona"})
+  elif o.get("price_kind")=="asking" and isinstance(rel,(int,float)) and n>=5 and p and o.get("area_m2") and not risks and not (o.get("quality") or {}).get("blocking"):
+   op.update({"score":round(min(100,max(0,50-rel*1.25))),"basis":"comparable","confidence":(o.get("market_comparison") or {}).get("confidence","ograniczona")})
    op["reasons"].append("Grupa porównawcza: "+o.get("comparable_basis","podobne oferty")+".")
    op["reasons"].append(f"Cena za m² {'poniżej' if rel<0 else 'powyżej'} mediany o {abs(rel):g}% (n={n}, ceny ofertowe).")
    op["checks"].append("Brak pełnej korekty za stan, standard, mikrolokalizację i warunki sprzedaży.")
@@ -336,27 +336,7 @@ def rate_opportunities(offers,now):
   if op["basis"]=="insufficient":op["reasons"].append("Za mało porównywalnych danych do punktowej oceny.")
   o["opportunity"]=op
 
-def comparables(offers):
- groups={}
- for o in offers:
-  o.pop("relative_price_pct",None);o.pop("comparable_count",None);o.pop("comparable_basis",None)
-  if o.get("archived") or (o.get("verification") or {}).get("status") in ("missing_signal","closed_signal","sold_signal","closed","redirected","blocked","unavailable") or o.get("price_kind")!="asking" or not o.get("location") or not o.get("price_pln") or not o.get("area_m2"):continue
-  t=o.get("title","")+" "+o.get("description","")
-  if re.search(r'udział|\bpokój\b|licytac|przetarg|syndyk|\bprojekt\b|w budowie|deweloper|\bdo remontu\b|\bROD\b|\blokatorem\b|do rozbiórki|służebnoś',t,re.I):continue
-  category=o.get("category")
-  if category=="mieszkania":basis="mieszkania"
-  elif category=="dzialki" and re.search(r'\bbudowlan\w*',o.get("title",""),re.I) and not re.search(r'\broln\w*|\bleśn\w*|\brekreacyjn\w*|\binwestycyjn\w*|\busługow\w*|\bprzemysłow\w*',t,re.I):basis="działki budowlane"
-  else:continue
-  key=(o["location"],basis)
-  if o.get("duplicate_group") and any(x.get("duplicate_group")==o["duplicate_group"] for x in groups.get(key,[])):continue
-  groups.setdefault(key,[]).append(o)
- for key,group in groups.items():
-  for o in group:
-   peers=[x["price_pln"]/x["area_m2"] for x in group if x is not o and .75*o["area_m2"]<=x["area_m2"]<=1.25*o["area_m2"]]
-   if len(peers)>=5:
-    o["relative_price_pct"]=round(100*((o["price_pln"]/o["area_m2"])/median(peers)-1),1)
-    o["comparable_count"]=len(peers)
-    o["comparable_basis"]=key[1]
+from market_intelligence import comparables, quality_summary
 
 def public_bip_wreczyca():
  url="https://www.bip.wreczyca-wielka.akcessnet.net/index.php?id=227&idg=5&x=4&y=4"
@@ -804,7 +784,7 @@ def main(mode="all"):
  if discovery:
   known={o["url"] for o in original}
   health.update({"diagnostics":source_diagnostics,"additional_sources":extra_report,"new":sum(o["url"] not in known for o in final),"direct_sources":source_counts,"scan_completed_at":now.isoformat(),"source_errors":sorted(set(SOURCE_ERRORS))[:16],"coverage":{"radius_km":50,"localities_in_radius":sum(g.get("distance_km",999)<=50 for g in geo.get("places",{}).values()),"named_priority":len(PRIORITY_PLACES),"olx_extra":extra_places if market else (health.get("coverage") or {}).get("olx_extra",[]),"otodom_counties":[c[1] for c in counties] if market else (health.get("coverage") or {}).get("otodom_counties",[]),"village_queries":village_names,"geography_schema":geo.get("schema")}})
- health.update({"pipeline":pipeline,"document_analysis":document_health,"verification":verification_health})
+ health.update({"pipeline":pipeline,"document_analysis":document_health,"verification":verification_health,"data_quality":quality_summary(final)})
  data.update({"updated_at":now.isoformat(),"offers":final,"status":f"Katalog: {len(final)} pozycji w promieniu 50 km. Ostatni proces: {mode}. Nowe zaakceptowane w ostatnim wyszukiwaniu: {health.get('new',0)}. Weryfikuj u źródła.","source_health":health})
  OUT.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  print(data["status"],"Total",len(final))

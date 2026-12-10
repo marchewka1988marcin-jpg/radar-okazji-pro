@@ -12,6 +12,8 @@ on:
       - 'app.py'
       - 'offer_values.py'
       - 'property_groups.py'
+      - 'market_intelligence.py'
+      - 'tests/test_market_intelligence.py'
       - 'tests/test_property_groups.py'
       - 'tests/test_offer_values.py'
       - 'radius_policy.py'
