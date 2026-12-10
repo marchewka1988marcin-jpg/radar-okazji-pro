@@ -709,7 +709,7 @@ def main(mode="all"):
  def due(key,hours):
   try:return now-datetime.fromisoformat(pipeline[key])>=timedelta(hours=hours)
   except (KeyError,ValueError,TypeError):return True
- if mode=="scheduled":mode="discovery" if due("market_at",2) else "public"
+ if mode=="scheduled":mode="discovery" if due("market_at",2) or pipeline.get("card_values_version")!=2 else "public"
  discovery=mode in ("all","discovery","public")
  market=mode in ("all","discovery")
  maintenance=mode in ("all","maintenance")
@@ -769,7 +769,9 @@ def main(mode="all"):
    pipeline["rss_at"]=now.isoformat();pipeline["rss_empty_streak"]=0 if worked else rss_streak+1
   pipeline["rss_deferred"]=not rss_due
   pipeline["public_at"]=now.isoformat()
-  if market:pipeline["market_at"]=now.isoformat()
+  if market:
+   pipeline["market_at"]=now.isoformat()
+   if source_counts.get("olx",0)>0 and source_counts.get("gratka",0)>0:pipeline["card_values_version"]=2
  # Preserve history, flag old leads without claiming they are sold.
  final=[]
  rejected_radius={}
