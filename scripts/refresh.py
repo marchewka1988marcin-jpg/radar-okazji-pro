@@ -349,7 +349,7 @@ def comparables(offers):
  groups={}
  for o in offers:
   o.pop("relative_price_pct",None);o.pop("comparable_count",None);o.pop("comparable_basis",None)
-  if o.get("archived") or o.get("price_kind")!="asking" or not o.get("location") or not o.get("price_pln") or not o.get("area_m2"):continue
+  if o.get("archived") or (o.get("verification") or {}).get("status") in ("missing_signal","closed_signal","sold_signal","closed","redirected","blocked","unavailable") or o.get("price_kind")!="asking" or not o.get("location") or not o.get("price_pln") or not o.get("area_m2"):continue
   t=o.get("title","")+" "+o.get("description","")
   if re.search(r'udział|\bpokój\b|licytac|przetarg|syndyk|\bprojekt\b|w budowie|deweloper|\bdo remontu\b|\bROD\b|\blokatorem\b|do rozbiórki|służebnoś',t,re.I):continue
   category=o.get("category")
@@ -384,6 +384,14 @@ def public_bip_wreczyca():
  except requests.RequestException as exc:
   record_error("BIP Wręczyca Wielka: "+str(exc)[:85])
 
+def trusted_search_url(link):
+ try:
+  parts=urllib.parse.urlsplit(link)
+  host=(parts.hostname or "").lower().rstrip(".")
+  domains=("olx.pl","otodom.pl","gratka.pl","posrednik.pl","licytacje.komornik.pl","listaprzetargow.pl","licytor.pl","adradar.pl","aukcjeskarbowe.pl","amw.com.pl","powiatklobucki.pl","gminaklobuck.pl","gov.pl","nieruchomosci-online.pl","morizon.pl","adresowo.pl")
+  return parts.scheme=="https" and not parts.username and not parts.password and (any(host==d or host.endswith("."+d) for d in domains) or host.startswith("bip.") or ".bip." in host or host.endswith(".bip.net.pl"))
+ except ValueError:return False
+
 def get_items(url):
  r=requests.get(url,headers=HEAD,timeout=(5,12))
  r.raise_for_status()
@@ -393,7 +401,7 @@ def get_items(url):
   summary=re.sub(r"<[^>]+>"," ",item.findtext("description") or "")
   summary=" ".join(summary.split())[:500]
   link=(item.findtext("link") or "").strip()
-  if title and link.startswith("https://") and TRUSTED.search(urllib.parse.urlparse(link).netloc) and PROPERTY.search(title+" "+summary) and locality_matches(title+" "+summary,free=True):
+  if title and trusted_search_url(link) and PROPERTY.search(title+" "+summary) and locality_matches(title+" "+summary,free=True):
    yield {"title":title[:180],"url":link,"description":"Trop z wyszukiwarki — wymaga sprawdzenia u źródła. "+summary[:250],"query":"Automatyczne wyszukiwanie — wymaga weryfikacji","verified_at":None,"discovered_at":datetime.now(timezone.utc).isoformat()}
 def search(q):
  encoded=urllib.parse.quote(q)
@@ -401,7 +409,10 @@ def search(q):
   try:
    items=list(get_items(url))
    if items: return items
-  except (requests.RequestException, ET.ParseError) as e: print("source unavailable",type(e).__name__,file=sys.stderr)
+  except (requests.RequestException, ET.ParseError) as e:
+   provider=urllib.parse.urlsplit(url).hostname or "RSS"
+   record_error("RSS "+provider+": "+type(e).__name__)
+   print("source unavailable",provider,type(e).__name__,file=sys.stderr)
  return []
 def regional_auctions():
  """Public KRK regional real-estate lists, match locality after postal code."""
@@ -707,19 +718,25 @@ def main(mode="all"):
    [("bip_blachownia",bip_blachownia),("bip_wreczyca",public_bip_wreczyca),("bip_czestochowa",bip_czestochowa)],
    [("bip_lubliniec",bip_lubliniec),("bip_klobuck",bip_klobuck),("bip_herby",bip_herby),("bip_kochanowice",bip_kochanowice)]
   ]
-  if market:groups += [[("olx",lambda:olx_listings(extra_places))],[("otodom",lambda:otodom_listings(county_urls))],[("gratka",gratka_listings)],[("posrednik",posrednik_listings)]]
+  if market:groups += [[("olx",lambda:olx_listings(extra_places))],[("otodom",lambda:otodom_listings(county_urls))],[("gratka",lambda:gratka_listings(extra_places))],[("posrednik",posrednik_listings)]]
   for name,hits,errors,duration in collect_groups(groups):
    source_counts[name]=len(hits);SOURCE_ERRORS.extend(errors)
    source_diagnostics[name]={"count":len(hits),"status":"partial" if hits and errors else "error" if errors else "hits" if hits else "empty","errors":errors[:8],"duration_seconds":duration,"checked_at":now.isoformat()}
    for o in hits:merge_hit(o)
-  additional,report=extra.scan_sources(geo,resolve_locality,slot,now,market=market)
-  for o in additional:merge_hit(o)
-  names={x["name"] for x in report}
-  extra_report=[x for x in extra_report if x["name"] not in names and x["name"]!="BIP Konopiska"]+report
+  try:
+   additional,report=extra.scan_sources(geo,resolve_locality,slot,now,market=market)
+   for o in additional:merge_hit(o)
+   names={x["name"] for x in report}
+   extra_report=[x for x in extra_report if x["name"] not in names and x["name"]!="BIP Konopiska"]+report
+   source_diagnostics["additional_sources"]={"count":len(additional),"status":"partial" if any(x.get("status")=="error" for x in report) else "hits" if additional else "empty","checked_at":now.isoformat()}
+  except Exception as exc:
+   record_error("Dodatkowe źródła: "+type(exc).__name__)
+   source_diagnostics["additional_sources"]={"count":0,"status":"error","errors":[type(exc).__name__],"checked_at":now.isoformat()}
   rss_streak=int(pipeline.get("rss_empty_streak",2 if health.get("queries") and health.get("responding")==0 else 0) or 0)
   rss_due=due("rss_at",6 if rss_streak>=2 else 2)
   if rss_due:
-   selected=queries if rss_streak<2 else queries[:6]
+   selected=queries if rss_streak<2 else rotate(queries,slot,6)
+   rss_error_start=len(SOURCE_ERRORS)
    for q in selected:
     hits=search(q)
     if hits:worked+=1
@@ -728,6 +745,8 @@ def main(mode="all"):
      else:offers[o["url"]]["last_seen_at"]=now.isoformat()
     time.sleep(.4)
    health["queries"]=len(selected);health["responding"]=worked
+   rss_errors=SOURCE_ERRORS[rss_error_start:]
+   source_diagnostics["rss_discovery"]={"count":worked,"status":"partial" if worked and rss_errors else "error" if rss_errors else "hits" if worked else "empty","errors":sorted(set(rss_errors))[:8],"checked_at":now.isoformat()}
    pipeline["rss_at"]=now.isoformat();pipeline["rss_empty_streak"]=0 if worked else rss_streak+1
   pipeline["rss_deferred"]=not rss_due
   pipeline["public_at"]=now.isoformat()
