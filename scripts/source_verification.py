@@ -124,7 +124,7 @@ def classify(soup):
 
 def verify_one(o,now,deadline,fetch=None):
  fetch=fetch or docs.download
- old=o.get("verification") or {};status="unknown";http=None;price=None
+ old=o.get("verification") or {};status="unknown";http=None;price=None;observed={}
  try:
   data,actual,_=fetch(o["url"],deadline)
   if urllib.parse.urlsplit(actual).path.rstrip("/")!=urllib.parse.urlsplit(o["url"]).path.rstrip("/"):status="redirected"
@@ -133,7 +133,11 @@ def verify_one(o,now,deadline,fetch=None):
    if len(data)>docs.MAX_HTML:raise ValueError("HTML too large")
    soup=BeautifulSoup(data,"html.parser");status=classify(soup)
    if status=="reachable":
-    values={r["value"] for r in docs.structured_market(soup,actual).get("asking_price",[])}
+    fields=docs.structured_market(soup,actual)
+    values={r["value"] for r in fields.get("asking_price",[])}
+    for key in ("unit_area_m2","land_area_m2","building_area_m2"):
+     sizes={r["value"] for r in fields.get(key,[])}
+     if len(sizes)==1:observed["observed_"+key]=next(iter(sizes))
     if len(values)==1:price=next(iter(values))
  except requests.HTTPError as e:
   http=e.response.status_code if e.response is not None else None
@@ -157,6 +161,7 @@ def verify_one(o,now,deadline,fetch=None):
   v["observed_asking_price"]=price
   prev=old.get("observed_asking_price")
   if prev and price<prev:v["price_drop_pct"]=round(100*(prev-price)/prev,1)
+ v.update(observed)
  o["verification"]=v
  if status=="closed":o["archived"]=True;o["archive_reason"]="source_closed"
  elif status=="reachable" and o.get("archive_reason")=="source_closed":o["archived"]=False;o.pop("archive_reason",None)

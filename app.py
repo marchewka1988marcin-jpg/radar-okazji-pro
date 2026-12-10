@@ -11,12 +11,18 @@ from urllib.parse import urlsplit
 import requests
 from flask import Flask, jsonify, Response
 from radius_policy import filter_catalog
+from offer_values import recover
 
 BASE = Path(__file__).resolve().parent
 app = Flask(__name__, static_folder=str(BASE / "static"))
 DATA_URL = "https://raw.githubusercontent.com/marchewka1988marcin-jpg/radar-okazji-pro/main/data/verified.json"
 cache = {"value": None, "checked": 0, "last_error": None, "source": "unknown"}
 lock = threading.Lock()
+
+def recover_catalog(data):
+    data = filter_catalog(data)
+    for o in data.get('offers', []): recover(o)
+    return data
 
 def read_offers():
     with lock:
@@ -29,7 +35,7 @@ def read_offers():
             data = r.json()
             if not isinstance(data, dict) or not isinstance(data.get("offers"), list):
                 raise ValueError("Invalid JSON catalog")
-            data = filter_catalog(data)
+            data = recover_catalog(data)
             cache.update({"value": data, "checked": time.monotonic(),
                           "last_error": None, "source": "github_raw"})
             return data
@@ -44,7 +50,7 @@ def read_offers():
                 data = json.loads((BASE / "data/verified.json").read_text(encoding="utf-8"))
             except (OSError, ValueError):
                 data = {"offers": [], "updated_at": None, "status": "Dane chwilowo niedostępne"}
-            data = filter_catalog(data)
+            data = recover_catalog(data)
             cache.update({"value": data, "source": "local_backup"})
             return dict(data, warning="Wyświetlana jest kopia awaryjna, nie najnowszy katalog.")
 

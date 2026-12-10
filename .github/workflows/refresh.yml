@@ -10,6 +10,8 @@ on:
       - 'tests/test_document_analysis.py'
       - '.github/workflows/refresh.yml'
       - 'app.py'
+      - 'offer_values.py'
+      - 'tests/test_offer_values.py'
       - 'radius_policy.py'
       - 'market_history.py'
       - 'tests/test_market_history.py'

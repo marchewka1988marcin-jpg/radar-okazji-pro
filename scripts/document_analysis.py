@@ -76,10 +76,12 @@ def extract_text(text,url,method="html",page=None):
   for m in re.finditer(r'\b(?:'+label+r')\s*(?:wynosi|w\s+wysokości|ustalona\s+na\s+kwotę)?\s*[:–-]?\s*('+AMOUNT+r')\s*(?:zł(?:otych)?|PLN)\b(?!\s*/)',text,re.I):
    # Do not treat quoted previous starting prices, rates, VAT, or sums of multiple lots as certain.
    record(out,key,amount(m[1]),url,method,page)
- for m in re.finditer(r'\b(?:powierzchnia\s+(?:użytkowa\s+(?:lokalu|mieszkania)|lokalu|mieszkania)|pow\.\s*użytkowa\s+(?:lokalu|mieszkania))\s*[:–-]?\s*('+AREA+r')\s*(m²|m2)\b',text,re.I):
+ for m in re.finditer(r'\b(?:powierzchnia\s+(?:użytkowa\s+(?:lokalu|mieszkania)|lokalu|mieszkania)|pow\.\s*użytkowa\s+(?:lokalu|mieszkania))\s*[:–-]?\s*('+AREA+r')\s*(m²|m2)(?!\w)',text,re.I):
   record(out,"unit_area_m2",float(re.sub(r"\s","",m[1]).replace(",",".")),url,method,page)
- for m in re.finditer(r'\b(?:powierzchnia\s+(?:działki|gruntu|nieruchomości\s+gruntowej)|pow\.\s+działki)\s*[:–-]?\s*('+AREA+r')\s*(m²|m2|ha)\b',text,re.I):
+ for m in re.finditer(r'\b(?:powierzchnia\s+(?:działki|gruntu|nieruchomości\s+gruntowej)|pow\.\s+działki)\s*[:–-]?\s*('+AREA+r')\s*(m²|m2|ha)(?!\w)',text,re.I):
   n=float(re.sub(r"\s","",m[1]).replace(",","."));record(out,"land_area_m2",round(n*(10000 if m[2].lower()=="ha" else 1),2) if n else None,url,method,page)
+ for m in re.finditer(r'\b(?:powierzchnia\s+(?:użytkowa\s+)?(?:domu|budynku)|pow\.\s+użytkowa\s+domu)\s*[:–-]?\s*('+AREA+r')s*(m²|m2)(?!w)',text,re.I):
+  record(out,"building_area_m2",float(re.sub(r"\s","",m[1]).replace(",",".")),url,method,page)
  for m in re.finditer(r'\b(?:działk(?:a|i|ę|ek|ami)|dz\.)\s*(?:ewidencyjn\w*\s*)?(?:nr|numer(?:y)?)\.?\s*[: ]?\s*(\d{1,7}(?:/\d{1,5})?(?:\s*(?:,|i|oraz)\s*\d{1,7}(?:/\d{1,5})?){0,12})',text,re.I):
   for p in re.findall(r'\d+(?:/\d+)?',m[1]):record(out,"parcels",p,url,method,page)
  for m in re.finditer(r'\b[A-Z]{2}\d[A-Z]/\d{8}/\d\b',text):record(out,"land_register",m[0],url,method,page)
@@ -137,15 +139,20 @@ def structured_market(soup,url):
    for y in x:visit(y)
   elif isinstance(x,dict):
    typ=x.get("@type","");typ=typ if isinstance(typ,list) else [typ]
-   if any(t in ("Apartment","House","SingleFamilyResidence","Residence","RealEstateListing","Product") for t in typ):
+   if any(t in ("Apartment","House","SingleFamilyResidence","Residence","RealEstateListing","Product","Land","Plot","Accommodation") for t in typ):
     items.append(x)
    for k in ("@graph","mainEntity","itemOffered"):
     if k in x:visit(x[k])
  for el in soup.select('script[type="application/ld+json"]'):
   try:visit(json.loads(el.string or el.get_text()))
   except (ValueError,TypeError):pass
- if len(items)!=1:return out
- item=items[0];offer=item.get("offers")
+ # RealEstateListing may wrap its one property. Prefer a unique leaf.
+ leaves=[x for x in items if not any(k in x for k in ("mainEntity","itemOffered"))]
+ if len(leaves)!=1:return out
+ item=leaves[0];offer=item.get("offers")
+ if not offer:
+  parents=[x.get("offers") for x in items if x is not item and isinstance(x.get("offers"),dict)]
+  if len(parents)==1:offer=parents[0]
  if isinstance(offer,dict) and offer.get("@type")!="AggregateOffer" and offer.get("priceCurrency")=="PLN":
   try:
    p=float(offer.get("price"))
@@ -155,7 +162,9 @@ def structured_market(soup,url):
  if isinstance(size,dict) and size.get("unitCode") in ("MTK","m2","m²"):
   try:
    n=float(size.get("value"))
-   if 1<=n<10000:record(out,"unit_area_m2",n,url,"structured")
+   types=item.get("@type","");types=types if isinstance(types,list) else [types]
+   key="building_area_m2" if any(t in ("House","SingleFamilyResidence") for t in types) else "land_area_m2" if any(t in ("Land","Plot") for t in types) else "unit_area_m2"
+   if 1<=n<(1e8 if key=="land_area_m2" else 10000):record(out,key,n,url,"structured")
   except (ValueError,TypeError):pass
  return out
 
@@ -195,6 +204,15 @@ def analyze_offer(o,deadline,ocr_budget):
     if len(links)>3:result["limited"]=True
    else:
     merge(all_fields,structured_market(soup,actual))
+    # Exact detail page: site-specific primary price and labelled parameters, never recommendation cards.
+    if urllib.parse.urlsplit(actual).hostname in ("olx.pl","www.olx.pl"):
+     p=soup.select_one('[data-testid="ad-price-container"],[data-testid="ad-price"]')
+     if p:
+      txt=p.get_text(" ",strip=True)
+      m=re.fullmatch(r'\s*('+AMOUNT+r')\s*(?:zł|PLN)(?:\s*do negocjacji)?\s*',txt,re.I)
+      if m:record(all_fields,"asking_price",amount(m[1]),actual,"html")
+     for p in soup.select('[data-testid="ad-parameters"] p,[data-testid="ad-parameters"] li,[data-testid="ad-params"] p,[data-testid="ad-params"] li'):
+      merge(all_fields,extract_text(p.get_text(" ",strip=True),actual))
     # Do not scrape generic prices from suggested ads or surrounding site content.
   result["status"]="read" if all_fields else "no_fields"
   if any(d.get("status")!="text" for d in result["documents"]):result["status"]="review"
@@ -227,7 +245,7 @@ def apply_fields(o,now):
  if price and price>=1000 and not o.get("price_pln"):
   o["price_pln"]=price;o["price_kind"]="starting" if official else "asking";o["price_from_document"]=True
   # Only a single comparable price observation, no false change due to parsing.
- area=trusted_value(a,"unit_area_m2" if o.get("category")=="mieszkania" else "land_area_m2" if o.get("category")=="dzialki" else "_none")
+ area=trusted_value(a,"unit_area_m2" if o.get("category")=="mieszkania" else "land_area_m2" if o.get("category")=="dzialki" else "building_area_m2" if o.get("category")=="domy" else "_none")
  if area and not o.get("area_m2"):o["area_m2"]=area;o["area_from_document"]=True
  estimate=trusted_value(a,"estimate")
  if official and estimate:o["document_estimate"]=estimate
@@ -252,7 +270,7 @@ def process_batch(offers,now,budget_seconds=145,limit=30,blocked_hosts=None):
    if a.get("version")==1 and age<timedelta(days=1 if a.get("status") in ("unavailable","unreadable") else 3 if a.get("status")=="review" else 7):continue
   except (TypeError,ValueError):pass
   (official if urllib.parse.urlsplit(o["url"]).hostname in OFFICIAL_HOSTS else market).append(o)
- def priority(o):return ((o.get("document_analysis") or {}).get("checked_at") or "",not bool(o.get("deadline")),o.get("discovered_at",""))
+ def priority(o):return (bool(o.get("price_pln") and o.get("area_m2")),(o.get("document_analysis") or {}).get("checked_at") or "",not bool(o.get("deadline")),o.get("discovered_at",""))
  official.sort(key=priority);market.sort(key=priority)
  # Reserve some capacity for commercial cards and prioritise public notices.
  queue=[]
