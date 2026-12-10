@@ -80,7 +80,7 @@ def extract_text(text,url,method="html",page=None):
   record(out,"unit_area_m2",float(re.sub(r"\s","",m[1]).replace(",",".")),url,method,page)
  for m in re.finditer(r'\b(?:powierzchnia\s+(?:działki|gruntu|nieruchomości\s+gruntowej)|pow\.\s+działki)\s*[:–-]?\s*('+AREA+r')\s*(m²|m2|ha)(?!\w)',text,re.I):
   n=float(re.sub(r"\s","",m[1]).replace(",","."));record(out,"land_area_m2",round(n*(10000 if m[2].lower()=="ha" else 1),2) if n else None,url,method,page)
- for m in re.finditer(r'\b(?:powierzchnia\s+(?:użytkowa\s+)?(?:domu|budynku)|pow\.\s+użytkowa\s+domu)\s*[:–-]?\s*('+AREA+r')s*(m²|m2)(?!w)',text,re.I):
+ for m in re.finditer(r'\b(?:powierzchnia\s+(?:użytkowa\s+)?(?:domu|budynku)|pow\.\s+użytkowa\s+domu)\s*[:–-]?\s*('+AREA+r')\s*(m²|m2)(?!\w)',text,re.I):
   record(out,"building_area_m2",float(re.sub(r"\s","",m[1]).replace(",",".")),url,method,page)
  for m in re.finditer(r'\b(?:działk(?:a|i|ę|ek|ami)|dz\.)\s*(?:ewidencyjn\w*\s*)?(?:nr|numer(?:y)?)\.?\s*[: ]?\s*(\d{1,7}(?:/\d{1,5})?(?:\s*(?:,|i|oraz)\s*\d{1,7}(?:/\d{1,5})?){0,12})',text,re.I):
   for p in re.findall(r'\d+(?:/\d+)?',m[1]):record(out,"parcels",p,url,method,page)

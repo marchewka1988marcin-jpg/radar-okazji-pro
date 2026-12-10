@@ -27,3 +27,7 @@ class OfferValuesTest(unittest.TestCase):
  def test_structured_house(self):
   s=BeautifulSoup('<script type="application/ld+json">{"@type":"House","floorSize":{"value":120,"unitCode":"MTK"},"offers":{"priceCurrency":"PLN","price":500000}}</script>',"html.parser")
   self.assertEqual(docs.structured_market(s,"https://www.olx.pl/test")["building_area_m2"][0]["value"],120)
+
+ def test_explicit_building_area(self):
+  f=docs.extract_text("Powierzchnia użytkowa domu 150 m².","https://blachownia.bip.net.pl/test")
+  self.assertEqual(f["building_area_m2"][0]["value"],150)

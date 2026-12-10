@@ -38,7 +38,7 @@ def extract_price(o):
  if market(o):
   # Compact market result card or explicit label; not the entire detail page.
   if re.search(r'\b(?:od|do)\s+'+AMT,d,re.I) or re.search(r'\d\s*[-–]\s*\d[\d ]*\s*zł',d,re.I):return None,None
-  vals=[number(m[1]) for m in re.finditer(AMT,d,re.I)]
+  vals=[number(m[1]) for m in re.finditer(AMT,d,re.I) if not re.search(r'(?:czynsz|wadium|kaucja|opłaty|oszacowanie|prowizja|rata)\s*[:–-]?\s*$',d[max(0,m.start()-40):m.start()],re.I)]
   # Some portal cards contain both total and unit price, which is excluded by AMT.
   p=single(v for v in vals if v and v>=1000)
   if p:return p,'asking'
