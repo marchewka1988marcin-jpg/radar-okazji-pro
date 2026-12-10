@@ -11,6 +11,8 @@ on:
       - '.github/workflows/refresh.yml'
       - 'app.py'
       - 'offer_values.py'
+      - 'property_groups.py'
+      - 'tests/test_property_groups.py'
       - 'tests/test_offer_values.py'
       - 'radius_policy.py'
       - 'market_history.py'

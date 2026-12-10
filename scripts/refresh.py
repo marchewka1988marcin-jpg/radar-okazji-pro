@@ -211,22 +211,7 @@ def resolve_locality(o):
  return None
 
 configure_localities({})
-def mark_duplicates(offers):
- # Cross-portal duplicate candidates; never delete an ad or claim identity.
- groups={}
- for o in offers:
-  o.pop("duplicate_group",None);o.pop("duplicate_count",None)
-  title=norm(o.get("title",""))
-  title=re.sub(r'[^a-z0-9]+',' ',title).strip()
-  if o.get("archived") or o.get("price_kind")!="asking" or len(title)<24 or len(title.split())<4:continue
-  if not all(o.get(k) for k in ("location","category","price_pln","area_m2")):continue
-  k=(o["location"],o["category"],round(o["price_pln"]),round(o["area_m2"],1),title)
-  groups.setdefault(k,[]).append(o)
- for k,group in groups.items():
-  hosts={urllib.parse.urlsplit(o["url"]).hostname.removeprefix("www.") for o in group}
-  if len(hosts)<2:continue
-  ident=hashlib.sha256(repr(k).encode()).hexdigest()[:16]
-  for o in group:o["duplicate_group"]=ident;o["duplicate_count"]=len(group)
+from property_groups import mark_duplicates
 
 def bip_klobuck():
  return municipal_bip("https://gminaklobuck.pl/ogloszenia","Kłobuck",r'/ogloszenie/[^/?#]+')

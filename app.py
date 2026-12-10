@@ -12,6 +12,7 @@ import requests
 from flask import Flask, jsonify, Response
 from radius_policy import filter_catalog
 from offer_values import recover
+from property_groups import mark_duplicates
 
 BASE = Path(__file__).resolve().parent
 app = Flask(__name__, static_folder=str(BASE / "static"))
@@ -22,6 +23,7 @@ lock = threading.Lock()
 def recover_catalog(data):
     data = filter_catalog(data)
     for o in data.get('offers', []): recover(o)
+    mark_duplicates(data.get('offers', []))
     return data
 
 def read_offers():
