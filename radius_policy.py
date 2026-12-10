@@ -44,13 +44,22 @@ def eligible(o,geo):
  aliases=o.get("location_aliases",[])
  spellings={exact(name),*(exact(x) for x in aliases)}
  if raw and o.get("source")=="Komornik KRK" and exact(re.split(r'\s+[-–]\s+|,',raw,maxsplit=1)[0]) not in spellings:return None,"address_mismatch"
+ # Never accept a known explicit locality under a different, nearer name.
+ # The first address component is the locality for OLX and many public cards.
+ # Other structured addresses may begin with a street; reject only an exact
+ # match against the national locality index, not an arbitrary text substring.
+ if raw:
+  first=exact(re.split(r'\s+[-–]\s+|,',raw,maxsplit=1)[0])
+  known=geo.get("national_matches",{}) if geo.get("schema")==3 else {exact(k):v for k,v in geo.get("places",{}).items()}
+  if first in known and first not in spellings:return None,"address_mismatch"
+
  if region:candidates=[g for g in candidates if str(g.get("admin2","")).startswith(region)]
  if not candidates:return None,"region_mismatch"
  g=candidates[0]
  if any(abs(float(x["lat"])-float(g["lat"]))>.015 or abs(float(x["lon"])-float(g["lon"]))>.02 for x in candidates[1:]):return None,"ambiguous"
  if not valid_geo(g):return None,"outside_radius"
  if not raw and not any(re.search(r'(?<!\w)'+re.escape(x)+r'(?!\w)',title,re.I) for x in [str(name)]+aliases):return None,"unconfirmed_address"
- return dict(g,precision="locality",distance_km=round(km(g["lat"],g["lon"]),2),radius_checked=True),"accepted"
+ return dict(g,precision="locality",distance_km=km(g["lat"],g["lon"]),radius_checked=True),"accepted"
 def filter_catalog(data):
  geo=data.get("geography") or {};kept=[];counts=Counter()
  for o in data.get("offers",[]):

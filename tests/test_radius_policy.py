@@ -22,3 +22,10 @@ class RadiusTests(unittest.TestCase):
  def test_outside_even_when_claimed_nearby(self):
   g={"schema":3,"national_matches":{"test":[dict(self.far,distance_km=1)]}}
   self.assertIsNone(eligible({"location":"Test","location_raw":"Test","title":"Dom"},g)[0])
+
+ def test_explicit_locality_mismatch(self):
+  self.geo["national_matches"]["bytom"]=[self.far]
+  self.assertEqual(eligible({"location":"Łojki","location_raw":"Bytom - dzisiaj","title":"Dom"},self.geo)[1],"address_mismatch")
+ def test_distance_is_not_rounded_before_filtering(self):
+  g,r=eligible({"location":"Łojki","location_raw":"Łojki","title":"Działka"},self.geo)
+  self.assertEqual(g["distance_km"],km(self.local["lat"],self.local["lon"]))
