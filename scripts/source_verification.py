@@ -32,6 +32,7 @@ LISTS=[
  ("Adresowo","https://adresowo.pl/nieruchomosci/gmina-konopiska/"),
  ("AMW","https://amw.com.pl/pl/nieruchomosci/przetargi-nieruchomosci/wyniki-wyszukiwania"),
  ("Otoprzetargi","https://otoprzetargi.pl/nieruchomosci"),
+ ("Otoprzetargi","https://alertyprzetargowe.pl/nieruchomosci"),
  ("IAS Katowice — archiwum","https://www.gov.pl/web/ias-katowice/obwieszczenia-o-licytacjach"),
  ("Gmina Konopiska","https://www.konopiska.pl/aktualnosci"),
  ("SM Nasza Praca","https://csmnp.com.pl/"),
@@ -44,7 +45,7 @@ def detail(source,link):
  if source=="Nieruchomosci-online":return h.endswith(".nieruchomosci-online.pl") and bool(re.search(r'/\d+\.html$',v))
  if source=="Morizon":return h in ("morizon.pl","www.morizon.pl") and v.startswith("/oferta/sprzedaz-")
  if source=="Adresowo":return h in ("adresowo.pl","www.adresowo.pl") and v.startswith("/o/")
- if source=="Otoprzetargi":return h in ("otoprzetargi.pl","www.otoprzetargi.pl") and bool(re.fullmatch(r"/nieruchomosci/[^/]+",v))
+ if source=="Otoprzetargi":return h in ("otoprzetargi.pl","www.otoprzetargi.pl","alertyprzetargowe.pl","www.alertyprzetargowe.pl") and bool(re.fullmatch(r"/nieruchomosci/[^/]+",v))
  if source=="AMW":return h in ("amw.com.pl","www.amw.com.pl") and bool(re.search(r'/przetargi-nieruchomosci/[^/]+-\d+$',v))
  if source.startswith("IAS"):return h=="www.gov.pl" and v.startswith("/web/ias-katowice/") and v!="/web/ias-katowice/obwieszczenia-o-licytacjach"
  if source=="SM Nasza Praca":return h in ("csmnp.com.pl","www.csmnp.com.pl") and bool(re.fullmatch(r"/[^/]*przetarg[^/]*/",v))
@@ -73,10 +74,10 @@ def cards(soup,source,url,resolve,geo,now):
   # Prefer explicit region and locality evidence from a compact public card.
   address=None
   if source=="Otoprzetargi":
-   m=re.search(r"(?:Sprzedaż|Zbycie)\s+(?:Działka|Grunt|Mieszkanie|Dom|Lokal użytkowy|garaż|Inne)\s+([^,]{2,45}),\s*(śląskie|opolskie|łódzkie)\b",text,re.I)
+   m=re.search(r"(?:Sprzedaż|Zbycie)\s+(?:Działka|Grunt|Mieszkanie|Dom|Lokal użytkowy|garaż|Inne)\s+([^,]{2,45}),\s*(śląskie|slaskie|opolskie|łódzkie|lodzkie)\b",text,re.I)
    if m:address=m[1].strip()+", "+m[2];location=resolve({"location_raw":address,"title":title})
   elif source=="AMW":
-   m=re.search(r"\bWoj\.?\s*:\s*(śląskie|opolskie|łódzkie)\b",text,re.I)
+   m=re.search(r"\bWoj\.?\s*:\s*(śląskie|slaskie|opolskie|łódzkie|lodzkie)\b",text,re.I)
    if m:address=title+", "+m[1];location=resolve({"location_raw":address,"title":title})
    else:continue
   if not location:
@@ -138,13 +139,22 @@ def kas_cards(soup,resolve,now):
   if not place:continue
   yield {"title":place+" — licytacja skarbowa nieruchomości","url":url,"description":text[:700],"source":"eLicytacje KAS","query":"KAS — publiczne ogłoszenie","location":place,"location_raw":place+", "+loc[2],"discovered_at":now.isoformat(),"verified_at":None}
 
-def scan_sources(geo,resolve,slot,now,budget=65,market=True):
+def download_source(url,end):
+ # Bounded retry only for transient timeouts or server errors; never retry access blocks.
+ try:return docs.download(url,end)
+ except (requests.Timeout,requests.HTTPError) as exc:
+  if isinstance(exc,requests.HTTPError) and (exc.response is None or exc.response.status_code not in (502,503,504)):raise
+  if time.monotonic()+2>=end:raise
+  time.sleep(1)
+  return docs.download(url,end)
+
+def scan_sources(geo,resolve,slot,now,budget=85,market=True):
  end=time.monotonic()+budget;hits=[];report=[]
  selected=[x for x in LISTS if x[0] not in ("Nieruchomosci-online","Morizon","Adresowo")]
  # Bounded regional KOWR search, and public KAS page without bypassing restrictions.
  for name,url,parser in [("KOWR",KOWR_URL,kowr_cards),("KOWR",KOWR_URL+"&page=2",kowr_cards),("eLicytacje KAS","https://elicytacje.mf.gov.pl/auction/",kas_cards)]:
   try:
-   data,actual,_=docs.download(url,end);soup=BeautifulSoup(data,"html.parser");found=list(parser(soup,resolve,now));hits+=found
+   data,actual,_=download_source(url,end);soup=BeautifulSoup(data,"html.parser");found=list(parser(soup,resolve,now));hits+=found
    recognizable=bool(soup.select("ul.offers-list") if name=="KOWR" else soup.select('a[href*="/auction/announcements/"]'))
    report.append({"name":name,"url":url,"status":"hits" if found else "empty" if recognizable else "review","count":len(found),"note":"Publiczna lista; brak trafień nie oznacza braku ofert w całym portalu." if recognizable else "Brak rozpoznanej listy — możliwa strona dynamiczna."})
   except (requests.RequestException,ValueError,OSError) as exc:report.append({"name":name,"url":url,"status":"error","count":0,"note":type(exc).__name__})
@@ -155,7 +165,7 @@ def scan_sources(geo,resolve,slot,now,budget=65,market=True):
   if time.monotonic()>end:
    report.append({"name":name,"url":url,"status":"deferred","count":0});continue
   try:
-   data,actual,_=docs.download(url,end)
+   data,actual,_=download_source(url,end)
    if len(data)>docs.MAX_HTML:raise ValueError("HTML too large")
    found=list(cards(BeautifulSoup(data,"html.parser"),name,actual,resolve,geo,now))
    hits+=found;report.append({"name":name,"url":url,"status":"hits" if found else "empty","count":len(found)})
