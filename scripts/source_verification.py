@@ -21,9 +21,11 @@ LISTS=[
  ("Nieruchomosci-online","https://blachownia.nieruchomosci-online.pl/sprzedaz/"),
  ("Nieruchomosci-online","https://czestochowa.nieruchomosci-online.pl/sprzedaz/"),
  ("Nieruchomosci-online","https://lubliniec.nieruchomosci-online.pl/sprzedaz/"),
+ ("Nieruchomosci-online","https://konopiska.nieruchomosci-online.pl/sprzedaz/"),
  ("Morizon","https://www.morizon.pl/nieruchomosci/czestochowski/gmina-blachownia/"),
  ("Morizon","https://www.morizon.pl/nieruchomosci/czestochowski/"),
  ("Morizon","https://www.morizon.pl/nieruchomosci/lubliniecki/"),
+ ("Morizon","https://www.morizon.pl/nieruchomosci/czestochowski/gmina-konopiska/konopiska/"),
  ("Adresowo","https://adresowo.pl/nieruchomosci/gmina-blachownia/"),
  ("Adresowo","https://adresowo.pl/nieruchomosci/gmina-herby/"),
  ("Adresowo","https://adresowo.pl/nieruchomosci/gmina-kochanowice/"),
@@ -32,6 +34,7 @@ LISTS=[
  ("Otoprzetargi","https://otoprzetargi.pl/nieruchomosci"),
  ("IAS Katowice — archiwum","https://www.gov.pl/web/ias-katowice/obwieszczenia-o-licytacjach"),
  ("Gmina Konopiska","https://www.konopiska.pl/aktualnosci"),
+ ("SM Nasza Praca","https://csmnp.com.pl/"),
 ]
 MANUAL=[
  {"name":"KRZ","url":"https://krz.ms.gov.pl/","status":"manual","note":"Brak potwierdzonego odczytu automatycznego."},
@@ -44,6 +47,7 @@ def detail(source,link):
  if source=="Otoprzetargi":return h in ("otoprzetargi.pl","www.otoprzetargi.pl") and bool(re.fullmatch(r"/nieruchomosci/[^/]+",v))
  if source=="AMW":return h in ("amw.com.pl","www.amw.com.pl") and bool(re.search(r'/przetargi-nieruchomosci/[^/]+-\d+$',v))
  if source.startswith("IAS"):return h=="www.gov.pl" and v.startswith("/web/ias-katowice/") and v!="/web/ias-katowice/obwieszczenia-o-licytacjach"
+ if source=="SM Nasza Praca":return h in ("csmnp.com.pl","www.csmnp.com.pl") and bool(re.fullmatch(r"/[^/]*przetarg[^/]*/",v))
  if source=="Gmina Konopiska":return h in ("konopiska.pl","www.konopiska.pl") and bool(re.search(r'/aktualnosci/[^/]+/\d+$',v))
  return False
 
@@ -64,7 +68,7 @@ def cards(soup,source,url,resolve,geo,now):
   text=" ".join(card.stripped_strings)
   if source in ("Adresowo","Otoprzetargi","AMW") and not re.search(r'sprzedaż|sprzedam|syndyk',text,re.I):continue
   if re.search(r'\b(?:wynajem|na wynajem|najem|dzierżawa|odwołanie|unieważnienie|wynik przetargu)\b',title,re.I):continue
-  if source.startswith(("IAS","BIP","Gmina")) and not (re.search(r'licytac|przetarg|sprzedaż|zbyci',title,re.I) and re.search(r'nieruchom|działk|grunt|lokal',title,re.I)):continue
+  if source.startswith(("IAS","BIP","Gmina","SM ")) and not (re.search(r'licytac|przetarg|sprzedaż|zbyci',title,re.I) and re.search(r'nieruchom|działk|grunt|lokal',title,re.I)):continue
   location=resolve({"title":title})
   # Prefer explicit region and locality evidence from a compact public card.
   address=None
@@ -86,6 +90,7 @@ def cards(soup,source,url,resolve,geo,now):
   # A municipality heading alone does not establish a specific property address.
   if source=="AMW" and not re.search(r"\bSprzedaż\b",text,re.I):continue
   if source=="Gmina Konopiska" and (not re.search(r"przetarg|wykaz nieruchomości",title,re.I) or re.search(r"sesj|uchwał|projekt|wynik|odwoł|unieważ",title,re.I)):continue
+  if not location and source=="SM Nasza Praca" and re.search(r"lokal mieszkalny",title,re.I) and re.search(r"Częstochow",text,re.I):location=resolve({"title":"Częstochowa","location_raw":"Częstochowa"})
   if not location:continue
   g=geo.get("places",{}).get(location)
   if g and g.get("distance_km",999)>50:continue
@@ -135,7 +140,7 @@ def kas_cards(soup,resolve,now):
 
 def scan_sources(geo,resolve,slot,now,budget=65,market=True):
  end=time.monotonic()+budget;hits=[];report=[]
- selected=list(LISTS[-4:])
+ selected=[x for x in LISTS if x[0] not in ("Nieruchomosci-online","Morizon","Adresowo")]
  # Bounded regional KOWR search, and public KAS page without bypassing restrictions.
  for name,url,parser in [("KOWR",KOWR_URL,kowr_cards),("KOWR",KOWR_URL+"&page=2",kowr_cards),("eLicytacje KAS","https://elicytacje.mf.gov.pl/auction/",kas_cards)]:
   try:
@@ -145,7 +150,7 @@ def scan_sources(geo,resolve,slot,now,budget=65,market=True):
   except (requests.RequestException,ValueError,OSError) as exc:report.append({"name":name,"url":url,"status":"error","count":0,"note":type(exc).__name__})
  for name in (("Nieruchomosci-online","Morizon","Adresowo") if market else ()):
   family=[x for x in LISTS if x[0]==name]
-  selected+=[family[0],family[1+slot%(len(family)-1)]]
+  selected+=list(dict.fromkeys([family[0],family[1+slot%(len(family)-1)]]+[x for x in family if "konopiska" in x[1]]))
  for name,url in selected:
   if time.monotonic()>end:
    report.append({"name":name,"url":url,"status":"deferred","count":0});continue

@@ -36,6 +36,8 @@ def recover_catalog(data):
 def read_offers():
     with lock:
         if cache["value"] is not None and time.monotonic() - cache["checked"] < 60:
+            if cache["last_error"]:
+                return dict(cache["value"], warning="Wyświetlana jest kopia awaryjna; ponowienie pobrania po upływie czasu cache.")
             return cache["value"]
         try:
             headers={"User-Agent":"RadarOkazji/2.0"}
