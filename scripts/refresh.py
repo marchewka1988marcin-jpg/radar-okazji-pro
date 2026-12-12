@@ -388,7 +388,37 @@ def search(q):
 KRK_BASE="https://licytacje.komornik.pl"
 KRK_REGIONS=("śląskie","opolskie","łódzkie")
 
+KRK_COURT="https://licytacje.komornik.pl/wyszukiwarka-licytacji?mainCategory=REAL_ESTATE&regionalCourtId=39f0f786-3140-4c20-b8d1-48cbf4eb4b4f&appealCourtId=0dcbc63a-87e8-48c3-a59c-88c8e51966d6"
+
 def krk_pages(url,selector,max_pages=40):
+ """Follow the public search's offset pagination, checking for ignored offsets."""
+ if "/wyszukiwarka-licytacji?" not in url:
+  yield from krk_browser_pages(url,selector,max_pages)
+  return
+ seen=set()
+ offset=0
+ for index in range(max_pages):
+  target=url+("&offset="+str(offset) if offset else "")
+  try:
+   response=requests.get(target,headers=HEAD,timeout=(5,15))
+   response.raise_for_status()
+   soup=BeautifulSoup(response.text,"html.parser")
+   cards=soup.select(selector)
+   signature=tuple(a["href"] for a in cards)
+   if not signature or signature in seen:raise ValueError("empty or repeated results")
+  except (requests.RequestException,ValueError) as exc:
+   record_error("KRK offset "+str(offset)+": "+type(exc).__name__)
+   yield from krk_browser_pages(target,selector,max_pages-index)
+   return
+  seen.add(signature)
+  yield soup
+  nxt=soup.select_one(".v-pagination__next button")
+  if not nxt or nxt.has_attr("disabled") or nxt.get("aria-disabled")=="true":return
+  offset+=len(cards)
+  time.sleep(0.65)
+ record_error("KRK: limit stron, niepełne pokrycie")
+
+def krk_browser_pages(url,selector,max_pages=40):
  """Read the actual public pagination UI; never guess internal API or credentials."""
  import os
  if os.environ.get("RADAR_KRK_BROWSER")=="1":
@@ -401,7 +431,11 @@ def krk_pages(url,selector,max_pages=40):
      page=browser.new_page(locale="pl-PL")
      page.route("**/*",lambda route:route.abort() if route.request.resource_type in ("image","font","media") else route.continue_())
      page.goto(url,wait_until="domcontentloaded",timeout=25000)
-     page.wait_for_selector(selector,timeout=25000)
+     page.wait_for_selector(selector,state="attached",timeout=17000)
+     def cookies():
+      necessary=page.get_by_role("button",name="Zaakceptuj niezbędne",exact=True).first
+      if necessary.is_visible():necessary.click(timeout=3500)
+     cookies()
      signatures=set()
      for idx in range(max_pages):
       cards=page.locator(selector)
@@ -416,7 +450,11 @@ def krk_pages(url,selector,max_pages=40):
       if idx==max_pages-1:
        record_error("KRK: limit stron, niepełne pokrycie");break
       first=signature[0]
-      nxt.click(timeout=10000)
+      cookies()
+      try:nxt.click(timeout=6000)
+      except Exception:
+       cookies()
+       nxt.click(timeout=6000)
       page.wait_for_function("(x) => {const a=document.querySelector(x.selector);return a && a.getAttribute('href') !== x.first}",arg={"selector":selector,"first":first},timeout=15000)
       page.wait_for_timeout(350)
     finally:browser.close()
@@ -454,8 +492,11 @@ def krk_scan(kind="auctions"):
  selector='a[href*="/licytacje/"]' if is_auction else 'a[href*="/wyszukiwarka/'+kind+'/"]'
  seen=set()
  pending=[]
+ searches=[("SO Częstochowa",KRK_COURT)] if is_auction else []
  for province in KRK_REGIONS:
   url=base+"?"+urllib.parse.urlencode({"mainCategory":"REAL_ESTATE","province":province})
+  searches.append((province,url))
+ for province,url in searches:
   count=0
   try:
    for soup in krk_pages(url,selector):
@@ -473,7 +514,7 @@ def krk_scan(kind="auctions"):
      region_matches=list(re.finditer(r'(?<![\w-])('+"|".join(re.escape(p) for p in KRK_REGIONS)+r')(?![\w-])',text,re.I))
      if not region_matches:continue
      displayed=region_matches[-1][0].lower()
-     if displayed!=province:continue
+     if url!=KRK_COURT and displayed!=province:continue
      seen.add(link)
      place,raw=krk_card_location(text)
      finish=re.search(r'(?:Zakończenie|Termin licytacji)\s*:\s*(\d{1,2}\.\d{1,2}\.20\d{2})',text)
@@ -825,7 +866,7 @@ def main(mode="all"):
   enrich(offers[o["url"]],now)
  if discovery:
   groups=[
-   [("komornik_portal",official_notices),("komornik_regionalny",regional_auctions),("kancelaria_czestochowa",bailiff_office)],
+   [("komornik_regionalny",regional_auctions),("komornik_portal",official_notices),("kancelaria_czestochowa",bailiff_office)],
    [("sad_czestochowa",court_czestochowa)],
    [("bip_blachownia",bip_blachownia),("bip_wreczyca",public_bip_wreczyca),("bip_czestochowa",bip_czestochowa)],
    [("bip_lubliniec",bip_lubliniec),("bip_klobuck",bip_klobuck),("bip_herby",bip_herby),("bip_kochanowice",bip_kochanowice)]

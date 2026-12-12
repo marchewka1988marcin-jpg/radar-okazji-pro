@@ -189,6 +189,22 @@ class ScraperTest(unittest.TestCase):
         refresh.enrich(results[0],datetime.now(timezone.utc))
         self.assertEqual(results[0]["price_pln"],120000)
 
+    @patch("scripts.refresh.time.sleep")
+    @patch("scripts.refresh.requests.get")
+    def test_court_offset_and_duplicates(self,get,sleep):
+        def card(n):
+            return f'<a href="/licytacje/{n}/grunt">grunty śląskie 42-221 Częstochowa Początek: 30.12.2099 11:00 Cena wywołania 15 888,89 zł</a>'
+        def listing(url,**kwargs):
+            if url==refresh.KRK_COURT:
+                return FakeResponse(''.join(card(i) for i in range(20))+'<li class="v-pagination__next"><button aria-disabled="false"></button></li>')
+            if url==refresh.KRK_COURT+"&offset=20":return FakeResponse(card(94049))
+            return FakeResponse(card(1))
+        get.side_effect=listing
+        hits=list(refresh.regional_auctions())
+        self.assertEqual(len(hits),21)
+        self.assertEqual(hits[-1]["location_raw"],"Częstochowa")
+        self.assertIn("/94049/",hits[-1]["url"])
+
     def test_krk_does_not_confuse_court_with_property(self):
         self.assertEqual(refresh.krk_card_location("Sąd Częstochowa śląskie 42-290 Łojki Początek: 10.01.2099"),("Łojki","Łojki"))
         self.assertEqual(refresh.krk_card_location("Sąd Częstochowa śląskie 43-300 Bielsko-Biała Cena wywołania"),(None,"Bielsko-Biała"))
