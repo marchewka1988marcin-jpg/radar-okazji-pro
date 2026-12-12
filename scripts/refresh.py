@@ -388,7 +388,7 @@ def search(q):
 KRK_BASE="https://licytacje.komornik.pl"
 KRK_REGIONS=("śląskie","opolskie","łódzkie")
 
-def krk_pages(url,selector,max_pages=25):
+def krk_pages(url,selector,max_pages=40):
  """Read the actual public pagination UI; never guess internal API or credentials."""
  import os
  if os.environ.get("RADAR_KRK_BROWSER")=="1":
@@ -401,7 +401,7 @@ def krk_pages(url,selector,max_pages=25):
      page=browser.new_page(locale="pl-PL")
      page.route("**/*",lambda route:route.abort() if route.request.resource_type in ("image","font","media") else route.continue_())
      page.goto(url,wait_until="domcontentloaded",timeout=25000)
-     page.wait_for_selector(selector,timeout=15000)
+     page.wait_for_selector(selector,timeout=25000)
      signatures=set()
      for idx in range(max_pages):
       cards=page.locator(selector)
@@ -411,7 +411,7 @@ def krk_pages(url,selector,max_pages=25):
       signatures.add(signature)
       emitted=True
       yield BeautifulSoup(page.content(),"html.parser")
-      nxt=page.locator(".v-pagination__next button").first
+      nxt=page.locator('button[aria-label="Następna strona"], .v-pagination__next button').first
       if not nxt.count() or not nxt.is_enabled():break
       if idx==max_pages-1:
        record_error("KRK: limit stron, niepełne pokrycie");break
@@ -540,6 +540,56 @@ def bailiff_office():
  except requests.RequestException as exc:
   record_error("Kancelaria: "+str(exc)[:90])
   print("bailiff office error",str(exc)[:120],file=sys.stderr)
+
+def court_czestochowa():
+ """Independent official court index; use property-specific evidence, never office locality."""
+ root="https://czestochowa.sr.gov.pl/ogloszenia-komornicze"
+ host="czestochowa.sr.gov.pl"
+ deadline=time.monotonic()+120
+ now=datetime.now(timezone.utc)
+ def links(url,pattern):
+  try:
+   r=requests.get(url,headers=HEAD,timeout=(4,9));r.raise_for_status()
+   soup=BeautifulSoup(r.text,"html.parser")
+   for a in soup.select("a[href]"):
+    u=urllib.parse.urljoin(url,a["href"])
+    if urllib.parse.urlsplit(u).hostname==host and re.search(pattern,urllib.parse.unquote(urllib.parse.urlsplit(u).path)):
+     yield u,a.get_text(" ",strip=True),a.parent.get_text(" ",strip=True)
+  except requests.RequestException as e:record_error("SR Częstochowa: "+type(e).__name__)
+ offices=list(dict.fromkeys(u for u,_,_ in links(root,r',k,\d+$')))
+ if not offices:record_error("SR Częstochowa: brak listy kancelarii");return
+ def office(url):
+  return list(links(url,r',lic,\d+$'))
+ with ThreadPoolExecutor(max_workers=5) as pool:
+  cards=[x for group in pool.map(office,offices) for x in group]
+ candidates={}
+ for url,title,context in cards:
+  if not title or re.search(r'odwołan|ruchomości(?!\s+gruntow)',title,re.I) and not re.search(r'nieruchom',title,re.I):continue
+  # The date in the index is publication, not the auction date.
+  pub=re.search(r'\b(\d{2}-\d{2}-20\d{2})\b',context)
+  if pub:
+   try:
+    if (now.date()-datetime.strptime(pub[1],"%d-%m-%Y").date()).days>100:continue
+   except ValueError:pass
+  candidates[url]=title
+ if not candidates:record_error("SR Częstochowa: brak aktualnych obwieszczeń");return
+ # Bounded hourly rotation prevents old notices starving newly published ones.
+ items=list(candidates.items())
+ offset=(int(now.timestamp()//3600)*30)%len(items)
+ items=items[offset:]+items[:offset]
+ if len(items)>30:record_error("SR Częstochowa: rotacja dokumentów "+str(len(items)))
+ ocr=[3]
+ for url,title in items[:30]:
+  if time.monotonic()>deadline:record_error("SR Częstochowa: limit czasu");break
+  analysis=docs.analyze_offer({"url":url},deadline,ocr)
+  place=krk_document_location(analysis)
+  if not place:continue
+  # Only publish with a property-specific address and an explicit current date.
+  end=docs.trusted_value(analysis,"end_date")
+  start=docs.trusted_value(analysis,"event_date")
+  if not (end or start) or (end or start)<now.date().isoformat():continue
+  o={"title":place+" — licytacja — "+title,"url":url,"description":"Oficjalne obwieszczenie Sądu Rejonowego w Częstochowie.","source":"Komornik KRK","query":"Sąd Rejonowy — obwieszczenia komornicze","location_raw":place,"krk_address_evidence":"document","auction_start":start,"auction_deadline":end or start,"document_analysis":analysis,"discovered_at":now.isoformat(),"verified_at":None}
+  yield o
 
 def posrednik_listings():
  """Public sale cards from Pośrednik Częstochowa, not rental or swaps."""
@@ -776,6 +826,7 @@ def main(mode="all"):
  if discovery:
   groups=[
    [("komornik_portal",official_notices),("komornik_regionalny",regional_auctions),("kancelaria_czestochowa",bailiff_office)],
+   [("sad_czestochowa",court_czestochowa)],
    [("bip_blachownia",bip_blachownia),("bip_wreczyca",public_bip_wreczyca),("bip_czestochowa",bip_czestochowa)],
    [("bip_lubliniec",bip_lubliniec),("bip_klobuck",bip_klobuck),("bip_herby",bip_herby),("bip_kochanowice",bip_kochanowice)]
   ]

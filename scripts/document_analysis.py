@@ -10,7 +10,7 @@ MAX_BYTES=8*1024*1024
 MAX_HTML=2*1024*1024
 MAX_PAGES=16
 HEAD={"User-Agent":"Mozilla/5.0 (compatible; RadarOkazji/4.0; public notices)"}
-OFFICIAL_HOSTS={"alertyprzetargowe.pl","www.alertyprzetargowe.pl","csmnp.com.pl","www.csmnp.com.pl","www.nieruchomoscikowr.gov.pl","nieruchomoscikowr.gov.pl","elicytacje.mf.gov.pl","konopiska.pl","www.konopiska.pl","www.bip.konopiska.akcessnet.net","www.bip.konopiska.pl","bip.konopiska.pl","www.otoprzetargi.pl","otoprzetargi.pl","blachownia.bip.net.pl","bip.czestochowa.pl","lubliniec.bip.info.pl","gminaklobuck.pl","herby.bipgmina.pl","bip.kochanowice.pl","www.bip.wreczyca-wielka.akcessnet.net","bip.wreczyca-wielka.akcessnet.net","licytacje.komornik.pl","www.czestochowa-komornik.com.pl","gov.pl","www.gov.pl","krz.ms.gov.pl","amw.com.pl","www.amw.com.pl"}
+OFFICIAL_HOSTS={"czestochowa.sr.gov.pl","alertyprzetargowe.pl","www.alertyprzetargowe.pl","csmnp.com.pl","www.csmnp.com.pl","www.nieruchomoscikowr.gov.pl","nieruchomoscikowr.gov.pl","elicytacje.mf.gov.pl","konopiska.pl","www.konopiska.pl","www.bip.konopiska.akcessnet.net","www.bip.konopiska.pl","bip.konopiska.pl","www.otoprzetargi.pl","otoprzetargi.pl","blachownia.bip.net.pl","bip.czestochowa.pl","lubliniec.bip.info.pl","gminaklobuck.pl","herby.bipgmina.pl","bip.kochanowice.pl","www.bip.wreczyca-wielka.akcessnet.net","bip.wreczyca-wielka.akcessnet.net","licytacje.komornik.pl","www.czestochowa-komornik.com.pl","gov.pl","www.gov.pl","krz.ms.gov.pl","amw.com.pl","www.amw.com.pl"}
 MARKET_HOSTS={"morizon.pl","www.morizon.pl","adresowo.pl","www.adresowo.pl","www.olx.pl","olx.pl","www.otodom.pl","otodom.pl","posrednik.pl","www.posrednik.pl","gratka.pl","www.gratka.pl"}
 AMOUNT=r'(?<![\d.,])(?:\d{1,3}(?:[ .\u00a0\u202f]\d{3})+|\d+)(?:[,.]\d{1,2})?(?![\d.,])'
 AREA=r'(?<![\d.,])(?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:[,.]\d{1,4})?(?![\d.,])'
@@ -67,8 +67,11 @@ def extract_text(text,url,method="html",page=None):
  text=re.sub(r'\s+',' ',text.replace("\xad","")).strip()
  out=defaultdict(list)
  # Only explicit property location syntax. Do not use the bailiff or court address.
- if urllib.parse.urlsplit(url).hostname=="licytacje.komornik.pl":
+ if urllib.parse.urlsplit(url).hostname in ("licytacje.komornik.pl","czestochowa.sr.gov.pl"):
   for m in re.finditer(r'\b(?:nieruchomoś[ćci]+|działk\w*|lokal\w*)[^.;]{0,100}?\bpołożon\w*\s+(?:w\s+)?miejscowości\s*[:–-]?\s*([A-ZĄĆĘŁŃÓŚŹŻ][\wąęćłńóśźż-]*(?:\s+[A-ZĄĆĘŁŃÓŚŹŻ][\wąęćłńóśźż-]*){0,3})(?=\s*(?:[,;.]|\b(?:przy|gmina|gm|powiat|obręb|o\s+powierzchni)\b|$))',text):
+   record(out,"property_locality",m[1],url,method,page)
+  # Property-specific inflected addresses used in actual notices; never a court or office address.
+  for m in re.finditer(r'\b(?:nieruchomoś[ćci]+|działk\w*|lokal\w*)[^.;]{0,100}?\b(?:położon\w*|zlokalizowan\w*)\s+(?:w\s+(?:miejscowości\s+)?|pod\s+adresem\s*[:–-]?\s*)(?:\d{2}-\d{3}\s+)?([A-ZĄĆĘŁŃÓŚŹŻ][\wąęćłńóśźż-]*(?:\s+[A-ZĄĆĘŁŃÓŚŹŻ][\wąęćłńóśźż-]*){0,3})(?=\s*(?:[,;.]|\b(?:przy|gmina|gm|powiat|obręb|ulica|ul|o\s+powierzchni)\b|$))',text):
    record(out,"property_locality",m[1],url,method,page)
  labels={
   "starting_price":r'cena\s+wywoławcza|cena\s+wywołania',

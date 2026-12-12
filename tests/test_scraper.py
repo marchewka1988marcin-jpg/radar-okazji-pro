@@ -203,5 +203,11 @@ class ScraperTest(unittest.TestCase):
         fields=refresh.docs.extract_text("nieruchomość położona w miejscowości Łojki, gmina Blachownia.",url,"ocr",1)
         self.assertIsNone(refresh.krk_document_location({"status":"read","fields":fields}))
 
+    def test_court_property_address_not_office(self):
+        u="https://czestochowa.sr.gov.pl/example,lic,1"
+        fields=refresh.docs.extract_text("Komornik przy Sądzie Rejonowym w Częstochowie. Nieruchomość położona w Blachowni, przy ul. Testowej.",u)
+        self.assertEqual(fields["property_locality"][0]["value"],"Blachowni")
+        self.assertEqual(refresh.krk_document_location({"fields":fields}),"Blachownia")
+
 if __name__ == "__main__":
     unittest.main()
