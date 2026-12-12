@@ -21,6 +21,8 @@ def address_evidence(o):
  raw=str(o.get("location_raw") or "")
  desc=str(o.get("description") or "")
  if not raw and desc.startswith("Sprzedaż ·"):raw=desc.split("·")[-1].strip()
+ if o.get("source")=="Komornik KRK" and o.get("krk_address_evidence") in ("card","document"):
+  return raw,str(o.get("krk_address_region") or "")
  if o.get("source")=="Komornik KRK":
   postal=list(re.finditer(r'\b(\d{2}-\d{3})\s+(.+?)(?=Początek|Zakończenie|Termin licytacji|Cena wywoławcza|Cena wywołania|$)',desc,re.I))
   if postal:

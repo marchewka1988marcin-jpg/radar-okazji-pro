@@ -66,6 +66,10 @@ def extract_text(text,url,method="html",page=None):
  # Explicitly labelled fields only; no guessing from unlabeled table cells.
  text=re.sub(r'\s+',' ',text.replace("\xad","")).strip()
  out=defaultdict(list)
+ # Only explicit property location syntax. Do not use the bailiff or court address.
+ if urllib.parse.urlsplit(url).hostname=="licytacje.komornik.pl":
+  for m in re.finditer(r'\b(?:nieruchomoś[ćci]+|działk\w*|lokal\w*)[^.;]{0,100}?\bpołożon\w*\s+(?:w\s+)?miejscowości\s*[:–-]?\s*([A-ZĄĆĘŁŃÓŚŹŻ][\wąęćłńóśźż-]*(?:\s+[A-ZĄĆĘŁŃÓŚŹŻ][\wąęćłńóśźż-]*){0,3})(?=\s*(?:[,;.]|\b(?:przy|gmina|gm|powiat|obręb|o\s+powierzchni)\b|$))',text):
+   record(out,"property_locality",m[1],url,method,page)
  labels={
   "starting_price":r'cena\s+wywoławcza|cena\s+wywołania',
   "estimate":r'suma\s+oszacowania|wartość\s+oszacowania|wartość\s+szacunkowa|oszacowanie',
@@ -206,7 +210,7 @@ def detail_market_fields(soup,url,o):
   if key and size:record(out,key,size,url,"html")
  return out
 
-def analyze_offer(o,deadline,ocr_budget):
+def analyze_offer(o,deadline,ocr_budget,follow_notice=True):
  url=o["url"];host=urllib.parse.urlsplit(url).hostname
  official=host in OFFICIAL_HOSTS
  now=datetime.now(timezone.utc).isoformat()
@@ -221,10 +225,12 @@ def analyze_offer(o,deadline,ocr_budget):
    soup=BeautifulSoup(data,"html.parser")
    if official:
     # Collect same-host relevant downloadable links before stripping page chrome.
-    links=[]
+    links=[];notices=[]
     for a in soup.select("a[href]"):
      href=urllib.parse.urljoin(actual,a["href"]);label=a.get_text(" ",strip=True)
      path=urllib.parse.urlsplit(href).path.lower()
+     if follow_notice and host=="licytacje.komornik.pl" and safe_url(href,host) and re.search(r'/wyszukiwarka/obwieszczenia-o-licytacji/\d+/',path) and href!=actual and href not in notices:
+      notices.append(href)
      if safe_url(href,host) and (path.endswith(".pdf") or re.search(r'\bpdf\b|ogłoszenie|obwieszczenie|warunki przetargu',label,re.I) and re.search(r'zalacznik|załącznik|attachment|download|/plik|/file|pobierz',path,re.I)):
       if not re.search(r"instrukcj|pomoc|polityk|regulamin.serwisu|dostepnosc",path+" "+label.lower()) and href not in links:links.append(href)
     for el in soup.select("script,style,nav,header,footer,aside"):el.decompose()
@@ -240,6 +246,12 @@ def analyze_offer(o,deadline,ocr_budget):
       merge(all_fields,fields);result["documents"].append(doc)
      except (requests.RequestException,ValueError,OSError) as exc:result["documents"].append({"url":href,"type":"PDF","status":"unreadable"})
     if len(links)>3:result["limited"]=True
+    if notices and time.monotonic()<deadline:
+     related=analyze_offer({"url":notices[0]},deadline,ocr_budget,follow_notice=False)
+     if related.get("status") in ("unavailable","unreadable"):result["related_notice_status"]=related["status"]
+     merge(all_fields,related.get("fields",{}))
+     result["documents"].extend(related.get("documents",[]))
+     if related.get("limited"):result["limited"]=True
    else:
     merge(all_fields,detail_market_fields(soup,actual,o))
     # Do not scrape generic prices from suggested ads or surrounding site content.

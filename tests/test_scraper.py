@@ -189,5 +189,19 @@ class ScraperTest(unittest.TestCase):
         refresh.enrich(results[0],datetime.now(timezone.utc))
         self.assertEqual(results[0]["price_pln"],120000)
 
+    def test_krk_does_not_confuse_court_with_property(self):
+        self.assertEqual(refresh.krk_card_location("Sąd Częstochowa śląskie 42-290 Łojki Początek: 10.01.2099"),("Łojki","Łojki"))
+        self.assertEqual(refresh.krk_card_location("Sąd Częstochowa śląskie 43-300 Bielsko-Biała Cena wywołania"),(None,"Bielsko-Biała"))
+        self.assertEqual(refresh.krk_card_location("śląskie 42-290 Łojki (działka nr 3) Cena wywołania"),("Łojki","Łojki"))
+
+    def test_krk_pdf_property_location_not_office(self):
+        url="https://licytacje.komornik.pl/plik/123.pdf"
+        fields=refresh.docs.extract_text("Kancelaria w Częstochowie. nieruchomość położona w miejscowości Łojki, gmina Blachownia.",url,"pdf_text",1)
+        self.assertEqual(refresh.krk_document_location({"status":"read","fields":fields}),"Łojki")
+        fields=refresh.docs.extract_text("Sąd Rejonowy w Częstochowie. Kancelaria w Blachowni.",url,"pdf_text",1)
+        self.assertIsNone(refresh.krk_document_location({"status":"read","fields":fields}))
+        fields=refresh.docs.extract_text("nieruchomość położona w miejscowości Łojki, gmina Blachownia.",url,"ocr",1)
+        self.assertIsNone(refresh.krk_document_location({"status":"read","fields":fields}))
+
 if __name__ == "__main__":
     unittest.main()

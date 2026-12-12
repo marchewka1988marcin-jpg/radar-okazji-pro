@@ -48,10 +48,16 @@ jobs:
         run: |
           python -m py_compile app.py radius_policy.py market_history.py scripts/refresh.py scripts/document_analysis.py scripts/source_verification.py
           python -m unittest discover -s tests -v
-      - name: Discover and publish new offers
-        run: bash scripts/publish_phase.sh scheduled "Update public property leads"
       - name: Install public PDF text reader and Polish OCR
         run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-pol tesseract-ocr-eng
+      - name: Install Chromium for public KRK pagination
+        run: |
+          pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Discover and publish new offers
+        env:
+          RADAR_KRK_BROWSER: '1'
+        run: bash scripts/publish_phase.sh scheduled "Update public property leads"
       - name: Verify and enrich existing offers
         run: bash scripts/publish_phase.sh maintenance "Update offer verification and market history"
   frontend-check:

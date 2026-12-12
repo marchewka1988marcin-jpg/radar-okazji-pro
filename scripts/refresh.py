@@ -385,66 +385,143 @@ def search(q):
    record_error("RSS "+provider+": "+type(e).__name__)
    print("source unavailable",provider,type(e).__name__,file=sys.stderr)
  return []
-def regional_auctions():
- """Public KRK regional real-estate lists, match locality after postal code."""
- base="https://licytacje.komornik.pl/wyszukiwarka-licytacji"
- seen=set()
- for province in ("śląskie","opolskie","łódzkie"):
-  url=base+"?"+urllib.parse.urlencode({"mainCategory":"REAL_ESTATE","province":province})
+KRK_BASE="https://licytacje.komornik.pl"
+KRK_REGIONS=("śląskie","opolskie","łódzkie")
+
+def krk_pages(url,selector,max_pages=25):
+ """Read the actual public pagination UI; never guess internal API or credentials."""
+ import os
+ if os.environ.get("RADAR_KRK_BROWSER")=="1":
+  emitted=False
   try:
-   r=requests.get(url,headers=HEAD,timeout=(5,18));r.raise_for_status()
-   soup=BeautifulSoup(r.text,"html.parser")
-   cards=0
-   for a in soup.select('a[href*="/licytacje/"]'):
-    link=urllib.parse.urljoin(base,a["href"])
-    if urllib.parse.urlsplit(link).hostname!="licytacje.komornik.pl" or not re.search(r'/licytacje/\d+/',link):continue
-    text=" ".join(a.stripped_strings)
-    if "Cena wywołania" not in text:continue
-    cards+=1
-    if link in seen:continue
-    seen.add(link)
-    # Address follows province; postal code is immediately before settlement.
-    locs=re.findall(r'\b\d{2}-\d{3}\s+(.+?)(?=Termin licytacji|Początek|Zakończenie|Cena wywołania|$)',text,re.I)
-    place=None
-    for loc in reversed(locs):
-     normalized=norm(loc).replace("-"," ")
-     if NAME_PATTERN:
-      m=NAME_PATTERN.match(normalized)
-      if m:place=NAME_INDEX[m.group()];break
-    if not place:continue
-    finish=re.search(r'(?:Zakończenie|Termin licytacji)\s*:\s*(\d{1,2}\.\d{1,2}\.20\d{2})',text)
-    begin=re.search(r'Początek\s*:\s*(\d{1,2}\.\d{1,2}\.20\d{2})',text)
-    def iso(m):
-     try:return datetime.strptime(m[1],"%d.%m.%Y").date().isoformat() if m else None
-     except ValueError:return None
-    deadline=iso(finish)
-    if deadline and deadline<datetime.now(timezone.utc).date().isoformat():continue
-    desc=text.replace("Cena wywołania","Cena wywoławcza")
-    # Keep useful price/date fields even if a long title precedes them.
-    price_pos=desc.find("Cena wywoławcza")
-    yield {"title":place+" — licytacja nieruchomości","url":link,"description":desc[:400]+" · "+desc[price_pos:price_pos+180],"query":"Komornik — regionalna lista licytacji","source":"Komornik KRK","location_raw":place,"auction_start":iso(begin),"auction_deadline":deadline,"verified_at":None,"discovered_at":datetime.now(timezone.utc).isoformat()}
-   if not cards:record_error("KRK "+province+": brak odczytanych kart (sprawdź format)")
+   from playwright.sync_api import sync_playwright
+   with sync_playwright() as pw:
+    browser=pw.chromium.launch(headless=True)
+    try:
+     page=browser.new_page(locale="pl-PL")
+     page.route("**/*",lambda route:route.abort() if route.request.resource_type in ("image","font","media") else route.continue_())
+     page.goto(url,wait_until="domcontentloaded",timeout=25000)
+     page.wait_for_selector(selector,timeout=15000)
+     signatures=set()
+     for idx in range(max_pages):
+      cards=page.locator(selector)
+      signature=tuple(cards.evaluate_all("(els) => els.map(a => a.getAttribute('href'))"))
+      if not signature or signature in signatures:
+       record_error("KRK: powtórzona strona wyników");break
+      signatures.add(signature)
+      emitted=True
+      yield BeautifulSoup(page.content(),"html.parser")
+      nxt=page.locator(".v-pagination__next button").first
+      if not nxt.count() or not nxt.is_enabled():break
+      if idx==max_pages-1:
+       record_error("KRK: limit stron, niepełne pokrycie");break
+      first=signature[0]
+      nxt.click(timeout=10000)
+      page.wait_for_function("(x) => {const a=document.querySelector(x.selector);return a && a.getAttribute('href') !== x.first}",arg={"selector":selector,"first":first},timeout=15000)
+      page.wait_for_timeout(350)
+    finally:browser.close()
+   return
+  except Exception as exc:
+   record_error("KRK przeglądarka: "+type(exc).__name__)
+   if emitted:return
+ # Fallback is deliberately marked incomplete if more pages are visible.
+ r=requests.get(url,headers=HEAD,timeout=(5,18));r.raise_for_status()
+ soup=BeautifulSoup(r.text,"html.parser")
+ nxt=soup.select_one(".v-pagination__next button")
+ if nxt is not None and not nxt.has_attr("disabled") and nxt.get("aria-disabled")!="true":
+  record_error("KRK: odczyt tylko pierwszej strony (brak przeglądarki)")
+ yield soup
+
+def krk_card_location(text):
+ """Use the property address on the card, not office/court/title matches."""
+ locs=list(re.finditer(r'\b\d{2}-\d{3}\s+(.+?)(?=Termin licytacji|Początek|Zakończenie|Cena wywołania|$)',text,re.I))
+ if not locs:return None,""
+ raw=locs[-1][1].strip(" ,;.")
+ # Strip only explicit cadastral annotations; never choose a nearby name
+ # from an arbitrary address or from a street.
+ raw=re.split(r'\s*\(|\s*,\s*(?:działk|obręb)|\s+nr\s+działk',raw,maxsplit=1,flags=re.I)[0].strip(" ,;.")
+ return NAME_INDEX.get(norm(raw).replace("-"," ")),raw
+
+def krk_document_location(analysis):
+ """Only explicitly labelled, unique, text-based property localities."""
+ raw=docs.trusted_value(analysis,"property_locality")
+ if not raw:return None
+ return NAME_INDEX.get(norm(raw).replace("-"," "))
+
+def krk_scan(kind="auctions"):
+ is_auction=kind=="auctions"
+ base=KRK_BASE+("/wyszukiwarka-licytacji" if is_auction else "/wyszukiwarka/"+kind)
+ selector='a[href*="/licytacje/"]' if is_auction else 'a[href*="/wyszukiwarka/'+kind+'/"]'
+ seen=set()
+ pending=[]
+ for province in KRK_REGIONS:
+  url=base+"?"+urllib.parse.urlencode({"mainCategory":"REAL_ESTATE","province":province})
+  count=0
+  try:
+   for soup in krk_pages(url,selector):
+    for a in soup.select(selector):
+     link=urllib.parse.urljoin(base,a["href"])
+     pattern=r'/licytacje/\d+/' if is_auction else r'/wyszukiwarka/'+re.escape(kind)+r'/\d+/'
+     if urllib.parse.urlsplit(link).hostname!="licytacje.komornik.pl" or not re.search(pattern,link):continue
+     text=" ".join(a.stripped_strings)
+     if is_auction and "Cena wywołania" not in text:continue
+     if not is_auction and not re.search(r'nieruchom',text,re.I):continue
+     count+=1
+     if link in seen:continue
+     # Verify the province actually displayed on the card, even when a server
+     # ignores the query on the notices search.
+     region_matches=list(re.finditer(r'(?<![\w-])('+"|".join(re.escape(p) for p in KRK_REGIONS)+r')(?![\w-])',text,re.I))
+     if not region_matches:continue
+     displayed=region_matches[-1][0].lower()
+     if displayed!=province:continue
+     seen.add(link)
+     place,raw=krk_card_location(text)
+     finish=re.search(r'(?:Zakończenie|Termin licytacji)\s*:\s*(\d{1,2}\.\d{1,2}\.20\d{2})',text)
+     begin=re.search(r'Początek\s*:\s*(\d{1,2}\.\d{1,2}\.20\d{2})',text)
+     def iso(m):
+      try:return datetime.strptime(m[1],"%d.%m.%Y").date().isoformat() if m else None
+      except ValueError:return None
+     deadline=iso(finish)
+     if deadline and deadline<datetime.now(timezone.utc).date().isoformat():continue
+     desc=text.replace("Cena wywołania","Cena wywoławcza")
+     pos=desc.find("Cena wywoławcza")
+     stage="Licytacja nieruchomości" if is_auction or kind=="obwieszczenia-o-licytacji" else "Opis i oszacowanie (przed licytacją)"
+     # Retain original card text for category, share and area detection.
+     category=next((v for k,v in (("mieszkania","mieszkania"),("domy","domy"),("grunty","dzialki"),("lokale użytkowe","lokale")) if re.search(r'\b'+k+r'\b',text[:80],re.I)),None)
+     o={"title":(place+" — " if place else "")+stage+" — "+text[:220],"url":link,"description":desc[:800]+(" · "+desc[pos:pos+180] if pos>=0 else ""),"query":"Komornik — "+("regionalna lista licytacji" if is_auction else "oficjalne obwieszczenie"),"source":"Komornik KRK","location_raw":place or raw,"krk_address_region":{"śląskie":"24","opolskie":"16","łódzkie":"10"}[displayed],"auction_start":iso(begin),"auction_deadline":deadline,"verified_at":None,"discovered_at":datetime.now(timezone.utc).isoformat()}
+     if category:o["category"]=category
+     if place:
+      o["krk_address_evidence"]="card";yield o
+     elif not raw or raw.startswith(("(","działka","działki","nr ")):
+      # Read a missing/blank address BEFORE the global geographic gate. Never
+      # replace an explicit out-of-area address with a local court name.
+      pending.append(o)
+   if not count:record_error("KRK "+province+" "+kind+": brak kart")
   except requests.RequestException as exc:record_error("KRK "+province+": "+str(exc)[:85])
+ # Rotate bounded pre-location document work. Unknown/ambiguous addresses
+ # remain excluded; OCR-only geography is never silently accepted.
+ budget=time.monotonic()+70
+ if pending:
+  offset=int(datetime.now(timezone.utc).timestamp()//3600)*8%len(pending)
+  pending=pending[offset:]+pending[:offset]
+  for o in pending[:8]:
+   if time.monotonic()>budget:
+    record_error("KRK: limit czasu PDF przed geolokalizacją");break
+   analysis=docs.analyze_offer(o,budget,[1])
+   place=krk_document_location(analysis)
+   if not place:continue
+   o["document_analysis"]=analysis
+   o["location_raw"]=place;o["krk_address_evidence"]="document"
+   o["title"]=place+" — "+o["title"]
+   yield o
+  if len(pending)>8:record_error("KRK: oczekujące dokumenty bez adresu: "+str(len(pending)-8))
+
+def regional_auctions():
+ yield from krk_scan()
 
 def official_notices():
- """Read public cards from the National Bailiffs Council website, no paywall."""
- for kind in ["obwieszczenia-o-licytacji","obwieszczenia-o-terminie-opisu-i-oszacowania"]:
-  url="https://licytacje.komornik.pl/wyszukiwarka/"+kind
-  try:
-   r=requests.get(url,headers=HEAD,timeout=(5,18))
-   if r.status_code==404: r=requests.get(url+"?page=1",headers=HEAD,timeout=(5,18))
-   r.raise_for_status()
-   soup=BeautifulSoup(r.text,"html.parser")
-   for a in soup.select("a.notice[href]"):
-    title=" ".join(a.stripped_strings)
-    link=a.get("href","")
-    if not link.startswith("https://licytacje.komornik.pl/"): continue
-    if not locality_matches(title,free=True): continue
-    stage="Licytacja" if kind=="obwieszczenia-o-licytacji" else "Opis i oszacowanie (przed licytacją)"
-    yield {"title":stage+" — "+title[:150],"url":link,"description":"Oficjalny portal komorniczy. "+title[:350],"query":"Komornik — oficjalne obwieszczenie","verified_at":None,"discovered_at":datetime.now(timezone.utc).isoformat()}
-  except requests.RequestException as exc:
-   record_error("Portal komorniczy: "+str(exc)[:90])
-   print("official source error",str(exc)[:120],file=sys.stderr)
+ for kind in ("obwieszczenia-o-licytacji","obwieszczenia-o-terminie-opisu-i-oszacowania"):
+  yield from krk_scan(kind)
 
 def bailiff_office():
  """Official local bailiff's public auction list; excludes cars and finished sales."""
