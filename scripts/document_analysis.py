@@ -68,10 +68,10 @@ def extract_text(text,url,method="html",page=None):
  out=defaultdict(list)
  # Only explicit property location syntax. Do not use the bailiff or court address.
  if urllib.parse.urlsplit(url).hostname in ("licytacje.komornik.pl","czestochowa.sr.gov.pl"):
-  for m in re.finditer(r'\b(?:nieruchomoś[ćci]+|działk\w*|lokal\w*)[^.;]{0,100}?\bpołożon\w*\s+(?:w\s+)?miejscowości\s*[:–-]?\s*([A-ZĄĆĘŁŃÓŚŹŻ][\wąęćłńóśźż-]*(?:\s+[A-ZĄĆĘŁŃÓŚŹŻ][\wąęćłńóśźż-]*){0,3})(?=\s*(?:[,;.]|\b(?:przy|gmina|gm|powiat|obręb|o\s+powierzchni)\b|$))',text):
+  for m in re.finditer(r'(?i:\b(?:nieruchomoś[ćci]+|działk\w*|lokal\w*)[^.;]{0,100}?\bpołożon\w*\s+(?:w\s+)?miejscowości\s*[:–-]?\s*)([A-ZĄĆĘŁŃÓŚŹŻ][\wąęćłńóśźż-]*(?:\s+[A-ZĄĆĘŁŃÓŚŹŻ][\wąęćłńóśźż-]*){0,3})(?=\s*(?:[,;.]|\b(?:przy|gmina|gm|powiat|obręb|o\s+powierzchni)\b|$))',text):
    record(out,"property_locality",m[1],url,method,page)
   # Property-specific inflected addresses used in actual notices; never a court or office address.
-  for m in re.finditer(r'\b(?:nieruchomoś[ćci]+|działk\w*|lokal\w*)[^.;]{0,100}?\b(?:położon\w*|zlokalizowan\w*)\s+(?:w\s+(?:miejscowości\s+)?|pod\s+adresem\s*[:–-]?\s*)(?:\d{2}-\d{3}\s+)?([A-ZĄĆĘŁŃÓŚŹŻ][\wąęćłńóśźż-]*(?:\s+[A-ZĄĆĘŁŃÓŚŹŻ][\wąęćłńóśźż-]*){0,3})(?=\s*(?:[,;.]|\b(?:przy|gmina|gm|powiat|obręb|ulica|ul|o\s+powierzchni)\b|$))',text):
+  for m in re.finditer(r'(?i:\b(?:nieruchomoś[ćci]+|działk\w*|lokal\w*)[^.;]{0,100}?\b(?:położon\w*|zlokalizowan\w*)\s+(?:w\s+(?:miejscowości\s+)?|pod\s+adresem\s*[:–-]?\s*)(?:\d{2}-\d{3}\s+)?)([A-ZĄĆĘŁŃÓŚŹŻ][\wąęćłńóśźż-]*(?:\s+[A-ZĄĆĘŁŃÓŚŹŻ][\wąęćłńóśźż-]*){0,3})(?=\s*(?:[,;.]|\b(?:przy|gmina|gm|powiat|obręb|ulica|ul|o\s+powierzchni)\b|$))',text):
    record(out,"property_locality",m[1],url,method,page)
  labels={
   "starting_price":r'cena\s+wywoławcza|cena\s+wywołania',
