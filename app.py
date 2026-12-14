@@ -14,6 +14,7 @@ from radius_policy import filter_catalog
 from offer_values import recover
 from property_groups import mark_duplicates
 from market_intelligence import comparables, quality_summary
+from local_rank import local_rank
 
 BASE = Path(__file__).resolve().parent
 app = Flask(__name__, static_folder=str(BASE / "static"))
@@ -26,6 +27,7 @@ def recover_catalog(data):
     for o in data.get('offers', []): recover(o)
     mark_duplicates(data.get('offers', []))
     comparables(data.get('offers', []))
+    local_rank(data["offers"])
     for o in data.get('offers', []):
         if o.get('market_comparison') and (o.get('opportunity') or {}).get('basis') not in ('auction',):
             c=o['market_comparison'];old=o.get('opportunity') or {};o['opportunity']={**old,'score':round(min(100,max(0,50-c['relative_pct']*1.25))),'basis':'comparable','confidence':c['confidence'],'reasons':['Porównanie z medianą ofertową: '+o['comparable_basis']],'checks':old.get('checks',[])}
