@@ -27,3 +27,9 @@ class Guard(unittest.TestCase):
   o=self.record(price_pln=40000)
   d=clean_catalog({'offers':[o],'geography':{'places':{}},'market_history':{'records':[o]}})
   self.assertEqual(len(d['market_history']['records']),1)
+ def test_explicit_rental_not_sale(self):
+  rental=dict(self.record(),title='Wynajem mieszkania w formule SIM',url='https://example.com/rent')
+  sale=self.record(price_pln=300000)
+  d=clean_catalog({'offers':[rental,sale],'geography':{'places':{}}})
+  self.assertEqual(len(d['offers']),1)
+  self.assertEqual(d['source_health']['catalog_validation']['non_sale'],1)

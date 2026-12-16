@@ -100,10 +100,10 @@ class ScraperTest(unittest.TestCase):
         self.assertTrue(10<refresh.distance_km(a,b)<12)
 
     def test_duplicate_groups_retain_distinct_sources(self):
-        base={"title":"Przestronne mieszkanie na sprzedaż z balkonem","location":"Częstochowa","category":"mieszkania","price_kind":"asking","price_pln":270000,"area_m2":50}
+        base={"title":"Przestronne mieszkanie na sprzedaż z balkonem ul. Bankowa 10","location":"Częstochowa","category":"mieszkania","price_kind":"asking","price_pln":270000,"area_m2":50}
         a=dict(base,url="https://www.olx.pl/d/oferta/test-IDx.html")
         b=dict(base,url="https://www.otodom.pl/pl/oferta/test-IDx")
-        c=dict(base,url="https://www.gratka.pl/nieruchomosci/test",price_pln=280000)
+        c=dict(base,url="https://www.gratka.pl/nieruchomosci/test",title="Przestronne mieszkanie na sprzedaż z balkonem ul. Wierzbowa 12",price_pln=280000)
         refresh.mark_duplicates([a,b,c])
         self.assertEqual(a["duplicate_group"],b["duplicate_group"])
         self.assertEqual(a["duplicate_count"],2)

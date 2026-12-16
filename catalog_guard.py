@@ -3,6 +3,7 @@ Source JSON is never rewritten by this module; questionable records remain in
 GitHub for inspection, not in the live comparison set.
 """
 import math
+import re
 from datetime import datetime, timezone
 from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 
@@ -110,8 +111,11 @@ def clean_catalog(data):
         raise ValueError('Brak indeksu geograficznego')
     rows,rejected,duplicates=clean_rows(data['offers'])
     if data['offers'] and not rows:raise ValueError('Wszystkie rekordy katalogu są nieprawidłowe')
+    rental=re.compile(r"\b(?:wynajem\s+(?:mieszkania|domu|lokalu)|na\s+wynajem|do\s+wynajęcia|najem\s+instytucjonalny)\b",re.I)
+    non_sale=sum(bool(rental.search(o["title"])) for o in rows)
+    rows=[o for o in rows if not rental.search(o["title"])]
     hist=dict(obj(data.get('market_history')))
     hist['records'],history_rejected,history_duplicates=clean_rows(hist.get('records'))
     health=dict(obj(data.get('source_health')))
-    health['catalog_validation']={'rejected':rejected,'duplicates':duplicates,'history_rejected':history_rejected,'history_duplicates':history_duplicates}
+    health['catalog_validation']={'rejected':rejected,'duplicates':duplicates,'non_sale':non_sale,'history_rejected':history_rejected,'history_duplicates':history_duplicates}
     return dict(data,offers=rows,geography=obj(geo),market_history=hist,source_health=health)
