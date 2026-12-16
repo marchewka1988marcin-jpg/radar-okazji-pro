@@ -64,7 +64,7 @@ def compatible(a,b):
   # Same portal often contains several units of one development; require
   # strong additional evidence, not just an identical price and size.
   return (price_equal and same_title and (same_street or len(ta)>=4)) or (similar_description and (same_street or distinctive) and abs(ap-bp)/max(ap,bp)<=.15)
- if price_equal:return True
+ if price_equal:return (same_street and (distinctive or (ar and br and ar==br) or (x[1] and x[1]==y[1]))) or (similar_description and distinctive) or (same_title and len(ta)>=4)
  # Different prices only with a street and distinctive matching title.
  return ((same_street and distinctive) or (similar_description and (same_street or distinctive))) and abs(ap-bp)/max(ap,bp)<=.15
 
@@ -76,10 +76,11 @@ def mark_duplicates(offers):
  for bucket in buckets.values():
   # Pairwise clique check prevents chain merges. Refuse ambiguous alternatives
   # within one portal unless they are independently compatible with each other.
+  bucket.sort(key=lambda o:o["area_m2"])
   n=len(bucket);adj=[set() for _ in bucket]
   for i in range(n):
    for j in range(i+1,n):
-    if abs(bucket[i]["area_m2"]-bucket[j]["area_m2"])>max(.1,min(bucket[i]["area_m2"],bucket[j]["area_m2"])*.001):continue
+    if bucket[j]["area_m2"]-bucket[i]["area_m2"]>max(.1,bucket[i]["area_m2"]*.001):break
     if compatible(bucket[i],bucket[j]):adj[i].add(j);adj[j].add(i)
   seen=set()
   for i in range(n):

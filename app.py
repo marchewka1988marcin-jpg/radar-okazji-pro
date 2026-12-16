@@ -7,7 +7,6 @@ import threading
 import html
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlsplit
 import requests
 from flask import Flask, jsonify, Response
 from radius_policy import filter_catalog
@@ -15,6 +14,9 @@ from offer_values import recover
 from property_groups import mark_duplicates
 from market_intelligence import comparables, quality_summary
 from local_rank import local_rank
+from catalog_guard import clean_catalog, safe_url, stamp
+
+RELEASE = "2026-12-16-stability-v2"
 
 BASE = Path(__file__).resolve().parent
 app = Flask(__name__, static_folder=str(BASE / "static"))
@@ -23,7 +25,7 @@ cache = {"value": None, "checked": 0, "last_error": None, "source": "unknown", "
 lock = threading.Lock()
 
 def recover_catalog(data):
-    data = filter_catalog(data)
+    data = filter_catalog(clean_catalog(data))
     for o in data.get('offers', []): recover(o)
     mark_duplicates(data.get('offers', []))
     comparables(data.get('offers', []))
@@ -52,6 +54,10 @@ def read_offers():
             data = r.json()
             if not isinstance(data, dict) or not isinstance(data.get("offers"), list):
                 raise ValueError("Invalid JSON catalog")
+            previous=stamp((cache.get("value") or {}).get("updated_at"))
+            incoming=stamp(data.get("updated_at"))
+            if not incoming or (previous and incoming < previous):
+                raise ValueError("Brak aktualnej daty lub starszy katalog")
             data = recover_catalog(data)
             cache.update({"value": data, "checked": time.monotonic(),
                           "last_error": None, "source": "github_raw", "etag":r.headers.get("ETag")})
@@ -64,19 +70,12 @@ def read_offers():
                 cache["source"] = "stale_memory"
                 return dict(cache["value"], warning="Nie można pobrać najnowszego katalogu; ostatnia zapisana kopia.")
             try:
-                data = json.loads((BASE / "data/verified.json").read_text(encoding="utf-8"))
-            except (OSError, ValueError):
+                data = recover_catalog(json.loads((BASE / "data/verified.json").read_text(encoding="utf-8")))
+            except (OSError, ValueError, TypeError, AttributeError, KeyError) as fallback_error:
+                app.logger.warning("Invalid local backup: %s", fallback_error)
                 data = {"offers": [], "updated_at": None, "status": "Dane chwilowo niedostępne"}
-            data = recover_catalog(data)
             cache.update({"value": data, "source": "local_backup"})
             return dict(data, warning="Wyświetlana jest kopia awaryjna, nie najnowszy katalog.")
-
-def safe_url(value):
-    try:
-        p = urlsplit(str(value or ""))
-        return p.scheme == "https" and bool(p.hostname)
-    except ValueError:
-        return False
 
 @app.get("/")
 def index():
@@ -118,6 +117,7 @@ def health():
     fresh = age_hours is not None and -1 <= age_hours < 9
     source_ok = cache["source"] == "github_raw" and not cache["last_error"]
     response = jsonify({
+        "release": RELEASE,
         "ok": fresh and source_ok,
         "fresh": fresh,
         "age_hours": round(age_hours, 1) if age_hours is not None else None,
@@ -133,6 +133,6 @@ def health():
 @app.get("/api/offers")
 def offers():
     data = read_offers()
-    response = jsonify(data)
+    response = jsonify(dict(data, release=RELEASE))
     response.headers["Cache-Control"] = "no-store, max-age=0"
     return response

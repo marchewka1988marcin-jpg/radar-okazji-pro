@@ -15,7 +15,7 @@ def km(lat,lon):
 def valid_geo(g):
  try:
   lat,lon=float(g["lat"]),float(g["lon"])
-  return math.isfinite(lat) and math.isfinite(lon) and km(lat,lon)<=RADIUS
+  return not isinstance(g["lat"],bool) and not isinstance(g["lon"],bool) and math.isfinite(lat) and math.isfinite(lon) and abs(lat)<=90 and abs(lon)<=180 and km(lat,lon)<=RADIUS
  except (KeyError,TypeError,ValueError,OverflowError):return False
 def address_evidence(o):
  raw=str(o.get("location_raw") or "")
@@ -61,13 +61,13 @@ def eligible(o,geo):
  if any(abs(float(x["lat"])-float(g["lat"]))>.015 or abs(float(x["lon"])-float(g["lon"]))>.02 for x in candidates[1:]):return None,"ambiguous"
  if not valid_geo(g):return None,"outside_radius"
  if not raw and not any(re.search(r'(?<!\w)'+re.escape(x)+r'(?!\w)',title,re.I) for x in [str(name)]+aliases):return None,"unconfirmed_address"
- return dict(g,precision="locality",distance_km=km(g["lat"],g["lon"]),radius_checked=True),"accepted"
+ return dict(g,lat=float(g["lat"]),lon=float(g["lon"]),precision="locality",distance_km=km(g["lat"],g["lon"]),radius_checked=True),"accepted"
 def filter_catalog(data):
  geo=data.get("geography") or {};kept=[];counts=Counter()
  for o in data.get("offers",[]):
   if not isinstance(o,dict):continue
   try:g,reason=eligible(o,geo)
-  except (TypeError,ValueError,KeyError):g,reason=None,"invalid_geometry"
+  except (TypeError,ValueError,KeyError,AttributeError,OverflowError):g,reason=None,"invalid_geometry"
   counts[reason]+=1
   if g is not None:kept.append(dict(o,geo=g,outside_radius=False))
  return dict(data,offers=kept,market_history=public_history(data,eligible),radius_policy={"radius_km":50,"strict":True,"rejected":sum(v for k,v in counts.items() if k!="accepted"),"reasons":dict(counts)})
