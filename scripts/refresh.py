@@ -21,6 +21,7 @@ except ModuleNotFoundError:
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from radius_policy import eligible, exact
+from scripts import institutions as inst
 from market_history import update_history, detached_checks
 from offer_values import recover, area_from_text, extract_price, kind as area_kind, card_area, area_label, single
 
@@ -255,6 +256,7 @@ def enrich(o,now):
   elif re.search(r'działk|grunt',t):o["category"]="dzialki"
  recover(o)
  docs.apply_fields(o,now)
+ inst.apply_fields(o,now)
  return o
 
 MONTHS={"stycznia":1,"lutego":2,"marca":3,"kwietnia":4,"maja":5,"czerwca":6,"lipca":7,"sierpnia":8,"września":9,"października":10,"listopada":11,"grudnia":12}
@@ -302,7 +304,7 @@ def rate_opportunities(offers,now):
  """Transparent screening signal, not market valuation or profit forecast."""
  for o in offers:
   o.pop("opportunity",None)
-  if o.get("archived"):continue
+  if o.get("archived") or (o.get("institution") or {}).get("stage") in ("preparing","review","closed"):continue
   t=o.get("title","")+" "+o.get("description","")
   risks=[]
   for pattern,label in [(r'\budzia[łl]|\bwsp[oó][łl]w[łl]as','Udział / współwłasność'),(r'\bdo (?:generalnego )?remontu|\bdo rozbi[oó]rki','Możliwe nakłady remontowe'),(r'\bzaj[eę]t[ay]\b|\blokatorem\b|\bzamieszka[łl]|\bs[łl]u[żz]ebno[śs]','Sprawdź zajęcie lub prawa osób trzecich'),(r'\bROD\b|\b(?:dzia[łl]ka|ogr[oó]d) rekreacyjna\b','Sprawdź przedmiot prawa (np. ROD)'),(r'\bprojekt\b|\bw budowie\b|\bdeweloper','Sprawdź etap inwestycji i zakres ceny')]:
@@ -877,6 +879,15 @@ def main(mode="all"):
    source_diagnostics[name]={"count":len(hits),"status":"partial" if hits and errors else "error" if errors else "hits" if hits else "empty","errors":errors[:8],"duration_seconds":duration,"checked_at":now.isoformat()}
    for o in hits:merge_hit(o)
   try:
+   institutional,ireport=inst.scan_institutions(geo,resolve_locality,int(now.timestamp()//3600),now)
+   for o in institutional:merge_hit(o)
+   names={x["name"] for x in ireport}
+   extra_report=[x for x in extra_report if x["name"] not in names]+ireport
+   source_diagnostics["institutional_sources"]={"count":len(institutional),"status":"partial" if any(x.get("status") in ("error","partial","review","deferred") for x in ireport) else "hits" if institutional else "empty","checked_at":now.isoformat()}
+  except Exception as exc:
+   record_error("Instytucjonalne źródła: "+type(exc).__name__)
+   source_diagnostics["institutional_sources"]={"count":0,"status":"error","errors":[type(exc).__name__],"checked_at":now.isoformat()}
+  try:
    additional,report=extra.scan_sources(geo,resolve_locality,slot,now,market=market)
    for o in additional:merge_hit(o)
    names={x["name"] for x in report}
@@ -925,7 +936,9 @@ def main(mode="all"):
   except (ValueError,TypeError):age=999
   deadline=notice_deadline(o)
   if deadline:o["deadline"]=deadline.isoformat()
-  o["archived"]=bool(o.get("archive_reason")=="source_closed" or ((deadline<now.date()) if deadline else age>=14))
+  elif o.get("institution"):o.pop("deadline",None)
+  stage=(o.get("institution") or {}).get("stage")
+  o["archived"]=bool(stage=="closed" or o.get("archive_reason")=="source_closed" or ((deadline<now.date()) if deadline else age>=14))
   if age<180 or o.get("verified_at"):final.append(o)
  final.sort(key=lambda x:(not x.get("archived"),x.get("last_seen_at") or x.get("discovered_at") or x.get("verified_at") or ""),reverse=True)
  final=final[:2000]
@@ -940,8 +953,10 @@ def main(mode="all"):
  for o in final:
   docs.apply_fields(o,now)
   recover(o)
-  if o.get("document_end_date") and o["document_end_date"]<now.date().isoformat():o["archived"]=True
-  if o.get("document_end_date"):o["deadline"]=o["document_end_date"]
+  inst.apply_fields(o,now)
+  if (o.get("institution") or {}).get("stage") not in ("preparing","review"):
+   if o.get("document_end_date") and o["document_end_date"]<now.date().isoformat():o["archived"]=True
+   if o.get("document_end_date"):o["deadline"]=o["document_end_date"]
  mark_duplicates(final)
  data["market_history"]=update_history(data.get("market_history"),final+detached,now,eligible)
  comparables(final)
@@ -960,3 +975,4 @@ def main(mode="all"):
 if __name__=="__main__":
  parser=argparse.ArgumentParser();parser.add_argument("--mode",choices=("all","scheduled","public","discovery","maintenance"),default="all")
  main(parser.parse_args().mode)
+

@@ -9,7 +9,7 @@ BAD={'missing_signal','closed_signal','sold_signal','closed','redirected','block
 RISK=r'\budzial|wspolwlasn|\bpokoj\b|licytac|przetarg|syndyk|\bprojekt\b|w budowie|deweloper|do remontu|do rozbiorki|\brod\b|lokatorem|sluzebnos|pakiet|dwie dzialki'
 def segment(o):
  t=norm(o.get('title'));k=kind(o)
- if k=='unit':return 'lokale użytkowe' if re.search(r'lokal (?:uzytk|handl|uslug|biur)',t) else 'mieszkania'
+ if k=='unit':return 'lokale użytkowe' if o.get('category')=='lokale_uzytkowe' or re.search(r'lokal (?:uzytk|handl|uslug|biur)',t) else 'mieszkania'
  if k=='building':return 'domy'
  if k=='land':
   tags=[name for pattern,name in [('budowlan','działki budowlane'),('roln|lesn','grunty rolne i leśne'),('rekreac','działki rekreacyjne'),('inwestycyjn|uslugow|przemyslow','działki inwestycyjne')] if re.search(pattern,t)]
@@ -48,7 +48,7 @@ def distance(a,b):
   return 6371*2*math.asin(math.sqrt(min(1,h)))
  except (KeyError,ValueError,TypeError):return math.inf
 def eligible(o):
- return (not o.get('archived') and o.get('price_kind')=='asking' and bool(o.get('location')) and positive(o.get('price_pln')) and comparable_area(o) and not (o.get('quality') or {}).get('blocking') and not re.search(RISK,norm(str(o.get('title') or '')+' '+str(o.get('description') or ''))))
+ return (not o.get('institution') and not o.get('archived') and o.get('price_kind')=='asking' and bool(o.get('location')) and positive(o.get('price_pln')) and comparable_area(o) and not (o.get('quality') or {}).get('blocking') and not re.search(RISK,norm(str(o.get('title') or '')+' '+str(o.get('description') or ''))))
 def comparables(offers):
  buckets=defaultdict(list)
  for o in offers:

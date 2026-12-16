@@ -27,7 +27,7 @@ def kind(o):
  t=o.get('title') or '';k=o.get('category')
  if re.search(r'\budzia[łl]|współwłasnoś|\bROD\b',t,re.I):return 'share'
  if k=='domy' or re.search(r'\bdom(?:u|y)?\b|budynek mieszkalny|bliźniak|szeregowiec',t,re.I):return 'building'
- if k=='mieszkania' or re.search(r'mieszkan|apartament|kawalerka|lokal',t,re.I):return 'unit'
+ if k in ('mieszkania','lokale_uzytkowe') or re.search(r'mieszkan|apartament|kawalerka|lokal',t,re.I):return 'unit'
  if k=='dzialki' or re.search(r'działk|grunt',t,re.I):return 'land'
  return ''
 def extract_price(o):

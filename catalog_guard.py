@@ -59,7 +59,7 @@ def clean_record(raw):
         if key in o:o[key]=number(o[key])
     for key in ('deadline','auction_deadline','discovered_at','verified_at','last_seen_at','first_observed_at','last_observed_at','first_missing_at','disappeared_at','last_returned_at','verification_checked_at'):
         if key in o and not isinstance(o[key],str):o[key]=None
-    if o['price_kind'] not in ('asking','starting','estimate','valuation'):
+    if o['price_kind'] not in ('asking','starting','estimate','valuation','indicative','net'):
         o['price_kind']='unknown'
     o['archived']=o.get('archived') is True
     o['price_history']=clean_history(o.get('price_history'))

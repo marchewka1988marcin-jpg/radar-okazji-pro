@@ -30,7 +30,6 @@ LISTS=[
  ("Adresowo","https://adresowo.pl/nieruchomosci/gmina-herby/"),
  ("Adresowo","https://adresowo.pl/nieruchomosci/gmina-kochanowice/"),
  ("Adresowo","https://adresowo.pl/nieruchomosci/gmina-konopiska/"),
- ("AMW","https://amw.com.pl/pl/nieruchomosci/przetargi-nieruchomosci/wyniki-wyszukiwania"),
  ("Otoprzetargi","https://otoprzetargi.pl/nieruchomosci"),
  ("Otoprzetargi","https://alertyprzetargowe.pl/nieruchomosci"),
  ("IAS Katowice — archiwum","https://www.gov.pl/web/ias-katowice/obwieszczenia-o-licytacjach"),
@@ -186,7 +185,7 @@ def verify_one(o,now,deadline,fetch=None):
  old=o.get("verification") or {};status="unknown";http=None;price=None;observed={}
  try:
   data,actual,_=fetch(o["url"],deadline)
-  if urllib.parse.urlsplit(actual).path.rstrip("/")!=urllib.parse.urlsplit(o["url"]).path.rstrip("/"):status="redirected"
+  if urllib.parse.urlsplit(actual).path.rstrip("/")!=urllib.parse.urlsplit(o["url"]).path.rstrip("/") or any(urllib.parse.parse_qs(urllib.parse.urlsplit(actual).query).get(k)!=v for k,v in urllib.parse.parse_qs(urllib.parse.urlsplit(o["url"]).query).items() if k in ("show","propertyId")):status="redirected"
   elif data.startswith(b"%PDF"):status="reachable"
   else:
    if len(data)>docs.MAX_HTML:raise ValueError("HTML too large")
@@ -279,3 +278,4 @@ def verify_batch(offers,now,budget=150,limit=72,cooldowns=None):
     counts.update(c)
     if blocked:cool[host]=blocked
  return {"checked":sum(counts.values()),"results":dict(counts),"pending":max(0,remaining+deferred-sum(counts.values())),"host_cooldowns":cool,"checked_at":now.isoformat(),"limit":limit}
+
