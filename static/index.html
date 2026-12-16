@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101c2e"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="Radar Okazji PRO — automatyczny przegląd ogłoszeń nieruchomości z Blachowni i okolic.">
 <link rel="manifest" href="/static/manifest.webmanifest">
-<meta name="radar-release" content="2026-12-16-stability-v2-priority-ocr-institutions"><title>Radar Okazji PRO — Blachownia</title>
+<meta name="radar-release" content="2026-12-16-stability-v2-public-assets-5"><title>Radar Okazji PRO — Blachownia</title>
 <style>
 :root{color-scheme:dark;--bg:#0c1523;--card:#18283d;--edge:#34465a;--text:#eef5ff;--muted:#a9bcd1;--blue:#80caff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Arial,sans-serif}
@@ -71,7 +71,7 @@ footer{padding-top:16px}
 <div><label for="source">Źródło</label><select id="source">
 <option value="">Wszystkie</option><option value="olx.pl">OLX</option><option value="otodom.pl">Otodom</option>
 <option value="posrednik.pl">Pośrednik</option><option value="gratka.pl">Gratka</option><option value="licytacje.komornik.pl">Komornik – wszystkie obwieszczenia</option><option value="krk-sales">Licytacje komornicze</option>
-<option value="institution">Instytucje – wszystkie</option><option value="pkp.pl">PKP</option><option value="amw.com.pl">AMW</option><option value="srk.com.pl">SRK</option><option value="nieruchomosci.poczta-polska.pl">Poczta Polska</option><option value="nieruchomosci.tauron.pl">TAURON</option><option value="nieruchomosci.orange.pl">Orange</option><option value="nieruchomosci.pkobp.pl">PKO BP</option><option value="other">Inne / BIP</option></select></div>
+<option value="institution">Instytucje – wszystkie</option><option value="institution:Lasy Państwowe">Lasy Państwowe</option><option value="institution:ZUS">ZUS</option><option value="institution:PGE">PGE</option><option value="institution:PGG">PGG</option><option value="institution:Ministerstwo Aktywów Państwowych">Ministerstwo Aktywów Państwowych</option><option value="pkp.pl">PKP</option><option value="amw.com.pl">AMW</option><option value="srk.com.pl">SRK</option><option value="nieruchomosci.poczta-polska.pl">Poczta Polska</option><option value="nieruchomosci.tauron.pl">TAURON</option><option value="nieruchomosci.orange.pl">Orange</option><option value="nieruchomosci.pkobp.pl">PKO BP</option><option value="other">Inne / BIP</option></select></div>
 <div><label for="kind">Rodzaj nieruchomości</label><select id="kind"><option value="">Wszystkie rodzaje</option><option value="dzialki">Wszystkie działki / grunty</option><option value="licytacje">Licytacje i obwieszczenia</option><option>Działki budowlane</option><option>Działki pozostałe</option><option>Grunty rolne i leśne</option><option>Działki rekreacyjne</option><option>Działki inwestycyjne</option><option>Domy</option><option>Lokale mieszkalne</option><option>Lokale użytkowe</option><option>Udziały</option><option>Pozostałe</option><option>Nieustalone</option></select></div><div><label for="promode">Tryb wyszukiwania</label><select id="promode"><option value="offers" selected>Wszystkie ogłoszenia</option><option value="top">TOP ceny ofertowe</option><option value="market">Mediany lokalne</option><option value="auction">Licytacje</option><option value="upcoming">Nadchodzące – wykryte wzmianki</option><option value="drops">Radar obniżek cen</option><option value="negotiation">Potencjał negocjacji</option><option value="stats">Statystyki rynku</option><option value="notices">Przetargi – dokumenty i wadium</option><option value="risks">Sygnały ryzyka</option><option value="calculator">Kalkulator inwestora</option></select></div>
 <div><label for="order">Sortowanie</label><select id="order">
 <option value="local" selected>Okazje lokalne · pozostałe poniżej</option><option value="best">Najniższe zł/m², potem cena całkowita</option><option value="dealrank">Ranking okazji wg mediany i rabatu</option><option value="allscore">Najwyższa ocena (0–100)</option><option value="newest">Najnowsze znalezione</option><option value="oldest">Najstarsze znalezione</option><option value="title">Alfabetycznie</option><option value="price">Najniższa cena całkowita, potem zł/m²</option><option value="unit">Najniższa cena/m² (bez priorytetu dostępności)</option><option value="deal">Najniższa względem mediany</option><option value="drop">Największa obniżka</option><option value="distance">Najbliżej wybranego centrum</option><option value="opportunity">Ocena okazji (oferty rynkowe)</option><option value="auctionscore">Rabat względem oszacowania</option>
@@ -219,6 +219,7 @@ function bailiffSale(o){return bailiffSource(o)&&!/(?:opisu-i-oszacowania|opis i
 function sourceMatch(o,src){
  if(!src)return true;
  if(src==='institution')return !!o.institution;
+ if(src.startsWith('institution:'))return !!o.institution&&o.source===src.slice(12);
  if(src==='krk-sales')return bailiffSale(o);
  if(src==='licytacje.komornik.pl')return bailiffSource(o);
  if(src==='other')return !o.institution&&!bailiffSource(o)&&!['olx.pl','otodom.pl','posrednik.pl','gratka.pl'].includes(host(o));

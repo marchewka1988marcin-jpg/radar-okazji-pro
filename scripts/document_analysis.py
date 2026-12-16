@@ -17,6 +17,7 @@ HEAD={"User-Agent":"Mozilla/5.0 (compatible; RadarOkazji/4.0; public notices)"}
 OFFICIAL_HOSTS={"czestochowa.sr.gov.pl","alertyprzetargowe.pl","www.alertyprzetargowe.pl","csmnp.com.pl","www.csmnp.com.pl","www.nieruchomoscikowr.gov.pl","nieruchomoscikowr.gov.pl","elicytacje.mf.gov.pl","konopiska.pl","www.konopiska.pl","www.bip.konopiska.akcessnet.net","www.bip.konopiska.pl","bip.konopiska.pl","www.otoprzetargi.pl","otoprzetargi.pl","blachownia.bip.net.pl","bip.czestochowa.pl","lubliniec.bip.info.pl","gminaklobuck.pl","herby.bipgmina.pl","bip.kochanowice.pl","www.bip.wreczyca-wielka.akcessnet.net","bip.wreczyca-wielka.akcessnet.net","licytacje.komornik.pl","www.czestochowa-komornik.com.pl","gov.pl","www.gov.pl","krz.ms.gov.pl","amw.com.pl","www.amw.com.pl"}
 OFFICIAL_HOSTS.update({"pkp.pl","www.pkp.pl","www.poczta-polska.pl","poczta-polska.pl","www.srk.com.pl","srk.com.pl","www.tauron.pl","tauron.pl","www.nieruchomosci.orange.pl","nieruchomosci.orange.pl","nieruchomosci.pkobp.pl","www.zus.pl","zus.pl","www.pgg.pl","pgg.pl","www.gkpge.pl","gkpge.pl","pgegiek.pl","www.pgegiek.pl"})
 OFFICIAL_HOSTS.update({"nieruchomosci.poczta-polska.pl","nieruchomosci.tauron.pl"})
+OFFICIAL_HOSTS.update({"psz.zus.pl","bip.zus.pl","bip.pgg.pl","nieruchomosci.gkpge.pl","pgedystrybucja.pl","www.pgedystrybucja.pl"})
 MARKET_HOSTS={"morizon.pl","www.morizon.pl","adresowo.pl","www.adresowo.pl","www.olx.pl","olx.pl","www.otodom.pl","otodom.pl","posrednik.pl","www.posrednik.pl","gratka.pl","www.gratka.pl"}
 AMOUNT=r'(?<![\d.,])(?:\d{1,3}(?:[ .\u00a0\u202f]\d{3})+|\d+)(?:[,.]\d{1,2})?(?![\d.,])'
 AREA=r'(?<![\d.,])(?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:[,.]\d{1,4})?(?![\d.,])'
@@ -76,6 +77,13 @@ def extract_text(text,url,method="html",page=None):
  if urllib.parse.urlsplit(url).hostname in OFFICIAL_HOSTS:
   for m in re.finditer(r'(?i:\b(?:nieruchomoś[ćci]+|działk\w*|lokal\w*)[^.;]{0,100}?\bpołożon\w*\s+(?:w\s+)?miejscowości\s*[:–-]?\s*)([A-ZĄĆĘŁŃÓŚŹŻ][\wąęćłńóśźż-]*(?:\s+[A-ZĄĆĘŁŃÓŚŹŻ][\wąęćłńóśźż-]*){0,3})(?=\s*(?:[,;.]|\b(?:przy|gmina|gm|powiat|obręb|o\s+powierzchni)\b|$))',text):
    record(out,"property_locality",m[1],url,method,page)
+  # Public asset notice classification. These flags are evidence, not prices.
+  if re.search(r"(?:sprzeda[żżyą]|zbyci[aeu])[^.;]{0,180}(?:nieruchomoś|działk|grunt|lokal|mieszkan|budyn)|(?:nieruchomoś|działk|grunt|lokal|mieszkan|budyn)[^.;]{0,100}(?:na sprzedaż|przeznaczon\w* do sprzedaży)",text,re.I):
+   record(out,"property_sale_notice","sale",url,method,page)
+  if re.search(r"art\.?\s*40\s*a\b|(?:wyłącznie|jedynie|tylko)\s+(?:dla\s+)?(?:pracownik|był\w*\s+pracownik|najemc|uprawnion)",text,re.I):
+   record(out,"sale_restricted","restricted",url,method,page)
+  if re.search(r"przetarg\w*\s+(?:(?:ustn|pisemn)\w*\s+)?nieograniczon|nieograniczon\w*\s+przetarg",text,re.I):
+   record(out,"public_property_tender","open",url,method,page)
   # Property-specific inflected addresses used in actual notices; never a court or office address.
   for m in re.finditer(r'(?i:\b(?:nieruchomoś[ćci]+|działk\w*|lokal\w*)[^.;]{0,100}?\b(?:położon\w*|zlokalizowan\w*)\s+(?:w\s+(?:miejscowości\s+)?|pod\s+adresem\s*[:–-]?\s*)(?:\d{2}-\d{3}\s+)?)([A-ZĄĆĘŁŃÓŚŹŻ][\wąęćłńóśźż-]*(?:\s+[A-ZĄĆĘŁŃÓŚŹŻ][\wąęćłńóśźż-]*){0,3})(?=\s*(?:[,;.]|\b(?:przy|gmina|gm|powiat|obręb|ulica|ul|o\s+powierzchni)\b|$))',text):
    record(out,"property_locality",m[1],url,method,page)
@@ -107,6 +115,7 @@ def extract_text(text,url,method="html",page=None):
  for key,pattern in {
   "event_date":r'(?:termin\s+(?:licytacji|przetargu|rokowań)|(?:licytacja|przetarg|rokowania)\s+(?:odbędzie\s+się|odbędą\s+się|rozpocznie\s+się)(?:\s+w\s+dniu)?|przetarg\s+w\s+dniu)\s*[:–-]?\s*',
   "deposit_deadline":r'(?:termin\s+(?:wpłaty|wniesienia)\s+(?:wadium|rękojmi)|(?:wadium|rękojmię)\s+(?:należy\s+)?(?:wpłacić|wnieść)(?:\s+najpóźniej)?\s+do(?:\s+dnia)?)\s*[:–-]?\s*',
+  "submission_deadline":r'(?:termin\s+składania\s+ofert|oferty\s+(?:należy\s+)?składać\s+do(?:\s+dnia)?|termin\s+ składania\s+ofert)(?:\s+upływa)?\s*[:–-]?\s*(?:w\s+dniu\s+|do\s+dnia\s+)?',
   "end_date":r'(?:termin\s+zakończenia\s+licytacji|zakończenie\s+licytacji|licytacja\s+zakończy\s+się(?:\s+w\s+dniu)?)\s*[:–-]?\s*'
  }.items():
   for m in re.finditer(pattern+"("+DATE+")"+r"(?:\s*[,;]?\s*(?:o\s+)?godz(?:ina|inie|\.)?\s*[:–-]?\s*(\d{1,2})[:.](\d{2}))?",text,re.I):

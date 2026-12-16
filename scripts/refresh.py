@@ -22,6 +22,7 @@ except ModuleNotFoundError:
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from radius_policy import eligible, exact
 from scripts import institutions as inst
+from scripts import public_assets
 from market_history import update_history, detached_checks
 from offer_values import recover, area_from_text, extract_price, kind as area_kind, card_area, area_label, single
 
@@ -887,6 +888,15 @@ def main(mode="all"):
   except Exception as exc:
    record_error("Instytucjonalne źródła: "+type(exc).__name__)
    source_diagnostics["institutional_sources"]={"count":0,"status":"error","errors":[type(exc).__name__],"checked_at":now.isoformat()}
+  try:
+   assets,areport=public_assets.scan_public_assets(geo,resolve_locality,int(now.timestamp()//3600),now)
+   for o in assets:merge_hit(o)
+   names={x["name"] for x in areport}
+   extra_report=[x for x in extra_report if x["name"] not in names]+areport
+   source_diagnostics["public_asset_sources"]={"count":len(assets),"status":"partial" if any(x["status"] in ("error","partial","review") for x in areport) else "hits" if assets else "empty","checked_at":now.isoformat()}
+  except Exception as exc:
+   record_error("Źródła aktywów publicznych: "+type(exc).__name__)
+   source_diagnostics["public_asset_sources"]={"count":0,"status":"error","errors":[type(exc).__name__],"checked_at":now.isoformat()}
   try:
    additional,report=extra.scan_sources(geo,resolve_locality,slot,now,market=market)
    for o in additional:merge_hit(o)
