@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101c2e"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="Radar Okazji PRO — automatyczny przegląd ogłoszeń nieruchomości z Blachowni i okolic.">
 <link rel="manifest" href="/static/manifest.webmanifest">
-<meta name="radar-release" content="2026-12-16-stability-v2-public-assets-5"><title>Radar Okazji PRO — Blachownia</title>
+<meta name="radar-release" content="2026-12-18-compact-offers"><title>Radar Okazji PRO — Blachownia</title>
 <style>
 :root{color-scheme:dark;--bg:#0c1523;--card:#18283d;--edge:#34465a;--text:#eef5ff;--muted:#a9bcd1;--blue:#80caff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Arial,sans-serif}
@@ -44,7 +44,26 @@ footer{padding-top:16px}
 
 .tabs{display:flex;gap:8px;margin:12px 0}.tabs button{flex:1;min-width:0;padding:10px 5px;line-height:1.3;white-space:normal}.tabs #tabnew[aria-pressed=true]{background:#175345;border-color:#59bda0;color:white}@media(max-width:420px){.tabs{gap:4px}.tabs button{font-size:13px}}.tabs button[aria-pressed=true]{background:#31638e;border-color:#80caff;font-weight:700}
 [hidden]{display:none!important}.table-scroll{overflow-x:auto}.market-table{border-collapse:collapse;width:100%;font-size:13px;text-align:left}.market-table th,.market-table td{padding:10px 8px;border-bottom:1px solid var(--edge);vertical-align:top;white-space:nowrap}.market-table td:first-child{white-space:normal}.history-item{padding:14px 0;border-bottom:1px solid var(--edge)}.history-item:last-child{border-bottom:0}.history-item h3{margin:0;font-size:16px;overflow-wrap:anywhere}.history-item p{margin:4px 0}.history-item a{color:var(--blue)}.history-item .price{font-size:19px;font-weight:700}.market-table .sample{color:var(--muted);font-size:11px}
-.proquick{display:flex;gap:7px;overflow-x:auto;padding:6px 0 12px;scrollbar-width:thin}.proquick button{white-space:nowrap;flex-shrink:0;min-height:44px}.proquick button[aria-pressed=true]{border-color:#59bda0;background:#234b49;color:#e8fff5}.offer .opportunity summary{padding:8px 0;cursor:pointer}.offer .chip.warn{margin:3px}.offer .price-panel{font-variant-numeric:tabular-nums}@media(max-width:600px){.proquick{margin:0 -4px;padding-left:4px;padding-right:4px}.card{padding:12px}.price-panel{padding:10px}.proquick button{font-size:13px}} </style>
+.proquick{display:flex;gap:7px;overflow-x:auto;padding:6px 0 12px;scrollbar-width:thin}.proquick button{white-space:nowrap;flex-shrink:0;min-height:44px}.proquick button[aria-pressed=true]{border-color:#59bda0;background:#234b49;color:#e8fff5}.offer .opportunity summary{padding:8px 0;cursor:pointer}.offer .chip.warn{margin:3px}.offer .price-panel{font-variant-numeric:tabular-nums}@media(max-width:600px){.proquick{margin:0 -4px;padding-left:4px;padding-right:4px}.card{padding:12px}.price-panel{padding:10px}.proquick button{font-size:13px}} 
+#results{align-items:start;gap:10px}
+#results>p,#results>button{grid-column:1/-1;margin:0}
+#results .compact{padding:9px 13px 11px;gap:6px;border-radius:13px;overflow-wrap:anywhere}
+.compact .origin,.compact .bar{display:flex;align-items:center;gap:8px;font-size:13px}
+.origin strong{color:#abd9ff}.origin .place{color:var(--muted)}
+.origin .heart{margin-left:auto;background:transparent;border:none;padding:0;min-width:32px}
+.origin small{color:#abf8de;font-size:10px;letter-spacing:.06em;font-weight:800}
+.compact h3{font-size:16px}
+.compact:not(.expanded) h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.compact>.price-panel{margin:2px 0;padding:8px 10px;border:none;border-radius:8px}
+.compact .price-value{font-size:clamp(17px,4.7vw,22px)}
+.compact .unknown{font-size:13px;color:#ffdaa4;font-weight:550}
+.bar button,.bar a{display:flex;align-items:center;justify-content:center;min-height:40px;padding:5px 9px;border-radius:8px;font-size:13px;font-weight:650}
+.bar button{background:transparent;border:none;padding-left:0;color:#c5d9ef}
+.bar button:hover{color:white}
+.bar a{margin-left:auto;background:#254b6e;color:#eff8ff}
+.offer-body:not([hidden]){display:flex;flex-direction:column;gap:8px;padding-top:8px;border-top:1px solid var(--edge)}
+@media(max-width:360px){#results .compact{padding:7px 9px}.compact>.price-panel{grid-template-columns:repeat(2,minmax(0,1fr))}.compact .price-cell+.price-cell{border-top:none;border-left:1px solid #48627d;padding:0 0 0 7px}.compact .price-value:not(.unknown){font-size:15px}}
+</style>
 </head>
 <body>
 <header><div class="inner">
@@ -276,6 +295,7 @@ function syncOfferTabs(){
  el('tabnew').setAttribute('aria-pressed',String(active&&fresh));
  el('taboffers').setAttribute('aria-pressed',String(active&&!fresh));
 }
+const expandedOffers=new Set();
 function draw(){
  syncOfferTabs();
  var sales=el('source').value==='krk-sales';
@@ -307,21 +327,41 @@ function draw(){
  showAll.type='button';showAll.onclick=()=>showOfferList('');root.appendChild(showAll);return
  }
  if(!filtered.length){root.appendChild(make('p','muted','Nie znaleziono ofert spełniających filtry. Spróbuj zmienić źródło lub frazę.'));return}
- filtered.slice(0,limit).forEach(function(o){var article=make('article','card offer'+(!isRead(o)&&!o.archived?' unread':''));article.appendChild(make('h3','',o.title));if(order==='local'){
+ filtered.slice(0,limit).forEach(function(o,index){
+ var fresh=!isRead(o)&&!o.archived,card=make('article','card offer compact'+(fresh?' unread':''));
+ var origin=make('div','origin'),source=o.source||labelSource(o);
+ origin.appendChild(make('strong','',source==='Inne / BIP'?host(o):source));
+ if(o.location)origin.appendChild(make('span','place',o.location));
+ if(fresh||o.archived)origin.appendChild(make('small','',fresh?'NOWE':'ARCHIWUM'));
+ card.appendChild(origin);card.appendChild(make('h3','',o.title));
+ var prices=offerPricePanel(o),values=prices.querySelectorAll('.price-value');
+ if(!price(o))values[0].classList.add('unknown');
+ if(!unit(o)){values[1].classList.add('unknown');values[1].textContent='Brak potwierdzenia'}
+ card.appendChild(prices);
+ var article=make('div','offer-body'),key=o.url;
+ article.id='offer-body-'+index;
+ var toggle=make('button');toggle.type='button';toggle.setAttribute('aria-controls',article.id);
+ function displayDetails(open){
+  article.hidden=!open;card.classList.toggle('expanded',open);
+  toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'Zwiń ↑':'Szczegóły ↓';
+ }
+ toggle.onclick=function(){if(article.hidden)expandedOffers.add(key);else expandedOffers.delete(key);displayDetails(article.hidden)};
+ displayDetails(expandedOffers.has(key));
+ if(order==='local'){
  const x=o.local_rank;
  article.appendChild(make('div',x?'chip good':'muted small',x?
  x.discount.toFixed(1)+'% poniżej mediany · '+x.segment+' · '+o.location+' · '+moneyUnit(x.median)+' · próba '+x.sample:
  (o.price_kind==='starting'?'Cena wywoławcza · poza rankingiem':'Poza rankingiem lokalnym')));
 }
-article.appendChild(offerPricePanel(o));
- var row=make('div','chips');if(order!=='local'&&marketDeal(o))row.appendChild(make('span','chip good','OKAZJA CENOWA · '+Math.abs(o.relative_price_pct).toLocaleString('pl-PL')+'% poniżej mediany'));else if(auctionDeal(o))row.appendChild(make('span','chip good','LICYTACJA · rabat od oszacowania'));row.appendChild(make('span','chip',o.source||labelSource(o)));if(o.institution){row.appendChild(make('span','chip '+(o.institution.stage==='announced'?'good':'warn'),({preparing:'W PRZYGOTOWANIU / WYKAZ',announced:'OGŁOSZONO SPRZEDAŻ / PRZETARG',review:'KATALOG — TERMIN DO SPRAWDZENIA',closed:'ZAKOŃCZONA'}[o.institution.stage]||'Status do sprawdzenia')));if(o.institution.status_label)row.appendChild(make('span','chip',o.institution.status_label));}if(!isRead(o)&&!o.archived)row.appendChild(make('span','chip good','NOWE'));if(o.duplicate_group)row.appendChild(make('span','chip','Powiązane oferty ×'+o.duplicate_count));if(o.archived)row.appendChild(make('span','chip warn','Archiwalne / nieodnalezione'));if(drop(o)>0)row.appendChild(make('span','chip good','Obniżka '+Math.round(drop(o))+'%'));if(o.verified_at)row.appendChild(make('span','chip good','Sprawdzono '+o.verified_at));
+if(!unit(o))article.appendChild(make('div','meta','Metraż lub cena niepotwierdzone'));
+ var row=make('div','chips');if(order!=='local'&&marketDeal(o))row.appendChild(make('span','chip good','OKAZJA CENOWA · '+Math.abs(o.relative_price_pct).toLocaleString('pl-PL')+'% poniżej mediany'));else if(auctionDeal(o))row.appendChild(make('span','chip good','LICYTACJA · rabat od oszacowania'));if(o.institution){row.appendChild(make('span','chip '+(o.institution.stage==='announced'?'good':'warn'),({preparing:'W PRZYGOTOWANIU / WYKAZ',announced:'OGŁOSZONO SPRZEDAŻ / PRZETARG',review:'KATALOG — TERMIN DO SPRAWDZENIA',closed:'ZAKOŃCZONA'}[o.institution.stage]||'Status do sprawdzenia')));if(o.institution.status_label)row.appendChild(make('span','chip',o.institution.status_label));}if(o.duplicate_group)row.appendChild(make('span','chip','Powiązane oferty ×'+o.duplicate_count));if(drop(o)>0)row.appendChild(make('span','chip good','Obniżka '+Math.round(drop(o))+'%'));if(o.verified_at)row.appendChild(make('span','chip good','Sprawdzono '+o.verified_at));
  else row.appendChild(make('span','chip warn','Do weryfikacji'));if(o.verification){var vs=o.verification.status;row.appendChild(make('span','chip '+(vs==='reachable'?'good':'warn'),({reachable:'Strona dostępna',closed:'Zakończona / usunięta',missing_signal:'Brak strony — sprawdzenie ponowne',closed_signal:'Sygnał zakończenia',blocked:'Dostęp zablokowany',redirected:'Adres przekierowany',unavailable:'Źródło chwilowo niedostępne'}[vs]||'Status nieustalony')))}article.appendChild(row);if(o.verification){article.appendChild(make('div','meta','Sprawdzenie adresu: '+safeDate(o.verification.checked_at)+' · dostępność strony ≠ potwierdzenie sprzedaży'));if(o.verification.price_drop_pct>0)article.appendChild(make('div','meta','Cena w danych strony spadła o '+o.verification.price_drop_pct+'% od poprzedniego sprawdzenia'))}
  if(o.deadline)article.appendChild(make('div','meta','Termin licytacji / przetargu: '+safeDate(o.deadline)+' (sprawdź u źródła)'));if(geo(o))article.appendChild(make('div','meta','~ '+distance(o).toLocaleString('pl-PL',{maximumFractionDigits:2})+' km od '+radiusCenters[selectedCenter].genitive+' (centrum miejscowości)'));else article.appendChild(make('span','chip warn',o.location?'Miejscowość rozpoznana — odległość niepotwierdzona':'Lokalizacja nieustalona'));if(area(o)||o.location)article.appendChild(make('div','meta',[o.location,propertyType(o),area(o)?area(o).toLocaleString('pl-PL')+' m²':null].filter(Boolean).join(' · ')));if(!unitAreaCorrected(o)&&Number.isFinite(o.relative_price_pct))article.appendChild(make('div','meta','Cena/m² '+Math.abs(Math.round(o.relative_price_pct))+'% '+(o.relative_price_pct<0?'poniżej':'powyżej')+' mediany ofert (n='+o.comparable_count+')'));if(o.quality?.flags?.length){var quality=make('details','opportunity');quality.appendChild(make('summary','','Kontrola jakości — '+o.quality.flags.length+' uwag'));o.quality.flags.forEach(t=>quality.appendChild(make('div','small',t)));article.appendChild(quality)}var assessment=opportunityCard(o);if(assessment)article.appendChild(assessment);article.appendChild(proExtraCard(o));var docpanel=documentCard(o);if(docpanel)article.appendChild(docpanel);if((o.price_history||[]).length>1){var details=make('details');details.appendChild(make('summary','','Historia cen'));o.price_history.slice().reverse().forEach(function(h){details.appendChild(make('div','meta',safeDate(h.at)+' · '+money(h.price_pln)))});article.appendChild(details)}article.appendChild(make('p','muted',o.description||'Opis u źródła'));var linked=linkedSources(o);if(linked)article.appendChild(linked);
  article.appendChild(make('div','meta','Znaleziono: '+safeDate(o.discovered_at||o.verified_at)));
- var foot=make('div','foot');var a=make('a','','Otwórz ofertę ↗');a.href=o.url;a.target='_blank';a.rel='noopener noreferrer';a.addEventListener('click',function(){setRead(o,true);persist();draw();proPanel()});foot.appendChild(a);
+ var foot=make('div','bar');foot.appendChild(toggle);var a=make('a','','Otwórz ofertę ↗︎');a.href=o.url;a.target='_blank';a.rel='noopener noreferrer';a.addEventListener('click',function(){setRead(o,true);persist();draw();proPanel()});foot.appendChild(a);
  var b=make('button','heart',isFavorite(o)?'★':'☆');b.type='button';b.setAttribute('aria-label',isFavorite(o)?'Usuń z zapisanych':'Zapisz ofertę');
  b.onclick=function(){setPref(o,'favorite',!isFavorite(o));draw()};
- foot.appendChild(b);article.appendChild(foot);var actions=make('div','actions');var read=make('button','',isRead(o)?'Oznacz jako nowe':'Oznacz jako przeczytane');read.onclick=function(){setRead(o,!isRead(o));persist();draw();proPanel()};actions.appendChild(read);var hide=make('button','',isHidden(o)?'Przywróć':'Ukryj');hide.onclick=function(){var value=!isHidden(o);setPref(o,'hidden',value);if(value)setRead(o,true);persist();draw()};actions.appendChild(hide);article.appendChild(actions);root.appendChild(article)});if(filtered.length>limit){var more=make('button','','Pokaż kolejne '+Math.min(100,filtered.length-limit)+' ofert');more.onclick=function(){limit+=100;draw()};root.appendChild(more)}}
+ origin.appendChild(b);card.appendChild(foot);var actions=make('div','actions');var read=make('button','',isRead(o)?'Oznacz jako nowe':'Oznacz jako przeczytane');read.onclick=function(){setRead(o,!isRead(o));persist();draw();proPanel()};actions.appendChild(read);var hide=make('button','',isHidden(o)?'Przywróć':'Ukryj');hide.onclick=function(){var value=!isHidden(o);setPref(o,'hidden',value);if(value)setRead(o,true);persist();draw()};actions.appendChild(hide);article.prepend(actions);card.appendChild(article);root.appendChild(card)});if(filtered.length>limit){var more=make('button','','Pokaż kolejne '+Math.min(100,filtered.length-limit)+' ofert');more.onclick=function(){limit+=100;draw()};root.appendChild(more)}}
 function scanStatus(d){
  var last=Date.parse(d.updated_at||''),h=(Date.now()-last)/3600000;
  el('status').textContent=(d.warning?'⚠️ '+d.warning+' · ':'')+'Ostatnia aktualizacja katalogu: '+safeDate(d.updated_at)+(d.status?' · '+d.status:'');
