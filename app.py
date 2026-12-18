@@ -16,10 +16,12 @@ from market_intelligence import comparables, quality_summary
 from local_rank import local_rank
 from catalog_guard import clean_catalog, safe_url, stamp
 
-RELEASE = "2026-12-16-stability-v2"
+RELEASE = "2026-12-18-sync-v1"
 
 BASE = Path(__file__).resolve().parent
 app = Flask(__name__, static_folder=str(BASE / "static"))
+from radar_sync import install
+install(app)
 DATA_URL = "https://raw.githubusercontent.com/marchewka1988marcin-jpg/radar-okazji-pro/main/data/verified.json"
 cache = {"value": None, "checked": 0, "last_error": None, "source": "unknown", "etag": None}
 lock = threading.Lock()
@@ -77,10 +79,28 @@ def read_offers():
             cache.update({"value": data, "source": "local_backup"})
             return dict(data, warning="Wyświetlana jest kopia awaryjna, nie najnowszy katalog.")
 
+# Keep the synchronous web worker responsive even on cold starts.
+refreshing = threading.Lock()
+
+def available_catalog():
+    if (cache["value"] is None or time.monotonic() - cache["checked"] >= 60) and refreshing.acquire(False):
+        def refresh():
+            try:
+                read_offers()
+            except Exception:
+                app.logger.exception("Catalog refresh failed")
+            finally:
+                refreshing.release()
+        threading.Thread(target=refresh, daemon=True).start()
+    data = cache["value"]
+    if data and cache["last_error"]:
+        return dict(data, warning="Wyświetlana jest kopia awaryjna.")
+    return data
+
 @app.get("/")
 def index():
     """Server-side fallback cards remain readable without JavaScript."""
-    data = read_offers()
+    data = available_catalog() or {'offers': []}
     template = (BASE / "static/index.html").read_text(encoding="utf-8")
     cards = []
     for o in data.get("offers", [])[:250]:
@@ -107,7 +127,7 @@ def index():
 
 @app.get("/health")
 def health():
-    data = read_offers()
+    data = available_catalog() or {'offers': []}
     ts = data.get("updated_at")
     try:
         age_hours = (datetime.now(timezone.utc) -
@@ -132,7 +152,9 @@ def health():
 
 @app.get("/api/offers")
 def offers():
-    data = read_offers()
+    data = available_catalog() or {'offers': []}
+    if not data.get("updated_at"):
+        return jsonify({"preparing": True}), 202, {"Cache-Control": "no-store"}
     response = jsonify(dict(data, release=RELEASE))
     response.headers["Cache-Control"] = "no-store, max-age=0"
     return response
