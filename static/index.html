@@ -63,6 +63,11 @@ footer{padding-top:16px}
 .bar a{margin-left:auto;background:#254b6e;color:#eff8ff}
 .offer-body:not([hidden]){display:flex;flex-direction:column;gap:8px;padding-top:8px;border-top:1px solid var(--edge)}
 @media(max-width:360px){#results .compact{padding:7px 9px}.compact>.price-panel{grid-template-columns:repeat(2,minmax(0,1fr))}.compact .price-cell+.price-cell{border-top:none;border-left:1px solid #48627d;padding:0 0 0 7px}.compact .price-value:not(.unknown){font-size:15px}}
+.origin .quick-read{margin-left:auto;flex:none;min-height:40px;padding:5px 9px;background:#163e3a;border-color:#408775;color:#bdffe7;font-size:13px;font-weight:650}
+.origin .quick-read:hover{background:#21574d}
+.origin .quick-read+.heart{margin-left:0}
+.origin:has(.quick-read){flex-wrap:wrap;gap:4px 7px}
+@media(max-width:480px){.compact .origin .place{order:5;flex-basis:100%}.origin .quick-read{font-size:12px;padding:4px 7px}}
 </style>
 </head>
 <body>
@@ -361,7 +366,11 @@ if(!unit(o))article.appendChild(make('div','meta','Metraż lub cena niepotwierdz
  var foot=make('div','bar');foot.appendChild(toggle);var a=make('a','','Otwórz ofertę ↗︎');a.href=o.url;a.target='_blank';a.rel='noopener noreferrer';a.addEventListener('click',function(){setRead(o,true);persist();draw();proPanel()});foot.appendChild(a);
  var b=make('button','heart',isFavorite(o)?'★':'☆');b.type='button';b.setAttribute('aria-label',isFavorite(o)?'Usuń z zapisanych':'Zapisz ofertę');
  b.onclick=function(){setPref(o,'favorite',!isFavorite(o));draw()};
- origin.appendChild(b);card.appendChild(foot);var actions=make('div','actions');var read=make('button','',isRead(o)?'Oznacz jako nowe':'Oznacz jako przeczytane');read.onclick=function(){setRead(o,!isRead(o));persist();draw();proPanel()};actions.appendChild(read);var hide=make('button','',isHidden(o)?'Przywróć':'Ukryj');hide.onclick=function(){var value=!isHidden(o);setPref(o,'hidden',value);if(value)setRead(o,true);persist();draw()};actions.appendChild(hide);article.prepend(actions);card.appendChild(article);root.appendChild(card)});if(filtered.length>limit){var more=make('button','','Pokaż kolejne '+Math.min(100,filtered.length-limit)+' ofert');more.onclick=function(){limit+=100;draw()};root.appendChild(more)}}
+ origin.appendChild(b);card.appendChild(foot);var actions=make('div','actions');var read=make('button','',isRead(o)?'Oznacz jako nowe':'Oznacz jako przeczytane');read.onclick=function(){setRead(o,!isRead(o));persist();draw();proPanel()};if(fresh){
+ read.type='button';read.className='quick-read';read.textContent='✓ Przeczytane';
+ read.setAttribute('aria-label','Oznacz jako przeczytane');read.title='Oznacz jako przeczytane';
+ origin.insertBefore(read,b);
+}else actions.appendChild(read);var hide=make('button','',isHidden(o)?'Przywróć':'Ukryj');hide.onclick=function(){var value=!isHidden(o);setPref(o,'hidden',value);if(value)setRead(o,true);persist();draw()};actions.appendChild(hide);article.prepend(actions);card.appendChild(article);root.appendChild(card)});if(filtered.length>limit){var more=make('button','','Pokaż kolejne '+Math.min(100,filtered.length-limit)+' ofert');more.onclick=function(){limit+=100;draw()};root.appendChild(more)}}
 function scanStatus(d){
  var last=Date.parse(d.updated_at||''),h=(Date.now()-last)/3600000;
  el('status').textContent=(d.warning?'⚠️ '+d.warning+' · ':'')+'Ostatnia aktualizacja katalogu: '+safeDate(d.updated_at)+(d.status?' · '+d.status:'');
