@@ -1,4 +1,5 @@
 import pathlib, re, shutil, subprocess, unittest
+from datetime import date
 class FrontendStability(unittest.TestCase):
  @unittest.skipUnless(shutil.which('node'),'Node required')
  def test_frontend_rules(self):
@@ -18,7 +19,10 @@ class FrontendStability(unittest.TestCase):
   s=(pathlib.Path(__file__).resolve().parents[1]/'static/index.html').read_text(encoding='utf-8')
   for ident in ('proresults','historypane','mapsection','krksales','diagnostics','backupExport','maxunit','globalradius'):
    self.assertIn('id="'+ident+'"',s)
-  self.assertIn('2026-12-16-stability-v2',s)
+  # A release marker must exist and be valid, but must not pin a previous release.
+  release=re.search(r'<meta\s+name="radar-release"\s+content="(\d{4}-\d{2}-\d{2})-[a-zA-Z0-9][a-zA-Z0-9._-]*"\s*/?>',s)
+  self.assertIsNotNone(release, 'Missing or invalid radar-release metadata')
+  date.fromisoformat(release.group(1))
 
  def test_incomplete_priority_default_and_grouping(self):
   s=(pathlib.Path(__file__).resolve().parents[1]/'static/index.html').read_text(encoding='utf-8')
