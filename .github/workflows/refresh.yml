@@ -4,6 +4,7 @@ on:
     paths:
       - 'scripts/refresh.py'
       - 'scripts/publish_phase.sh'
+      - 'scripts/refresh_request.json'
       - 'scripts/document_analysis.py'
       - 'scripts/source_verification.py'
       - 'scripts/institutions.py'
@@ -34,7 +35,8 @@ on:
       - 'tests/test_pipeline.py'
   workflow_dispatch:
   schedule:
-    - cron: '23 * * * *'
+    # Staggered attempts: GitHub may delay or drop scheduled events.
+    - cron: '13,43 * * * *'
 permissions:
   contents: write
 concurrency:
@@ -48,28 +50,57 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Check whether scheduled scan is due
+        id: due
+        env:
+          RADAR_EVENT: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          due = True
+          if os.environ["RADAR_EVENT"] == "schedule":
+              try:
+                  with open("data/verified.json", encoding="utf-8") as file:
+                      pipeline = json.load(file)["source_health"]["pipeline"]
+                  age = lambda key: (datetime.now(timezone.utc) - datetime.fromisoformat(pipeline[key].replace("Z", "+00:00"))).total_seconds()
+                  due = not (0 <= age("public_at") < 50*60 and 0 <= age("market_at") < 2*60*60)
+              except (OSError, ValueError, TypeError, KeyError, AttributeError):
+                  pass
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("run=" + str(due).lower(), file=out)
+          print("Scan due:", due)
+          PY
       - uses: actions/setup-python@v5
+        if: steps.due.outputs.run == 'true'
         with:
           python-version: '3.12'
-      - run: pip install requests==2.32.3 beautifulsoup4==4.12.3
+      - if: steps.due.outputs.run == 'true'
+        run: pip install requests==2.32.3 beautifulsoup4==4.12.3
       - name: Verify scraper and backend code
+        if: steps.due.outputs.run == 'true'
         run: |
           python -m py_compile app.py radius_policy.py market_history.py scripts/refresh.py scripts/document_analysis.py scripts/source_verification.py scripts/institutions.py scripts/public_assets.py
           python -m unittest discover -s tests -v
       - name: Install public PDF text reader and Polish OCR
+        if: steps.due.outputs.run == 'true'
         run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-pol tesseract-ocr-eng
       - name: Verify real PDF and Polish OCR integration
+        if: steps.due.outputs.run == 'true'
         run: python -m unittest discover -s tests -p test_document_analysis.py -v
       - name: Install Chromium for public KRK pagination
+        if: steps.due.outputs.run == 'true'
         continue-on-error: true
         run: |
           pip install playwright==1.51.0
           python -m playwright install --with-deps chromium
       - name: Discover and publish new offers
+        if: steps.due.outputs.run == 'true'
         env:
           RADAR_KRK_BROWSER: '1'
         run: bash scripts/publish_phase.sh scheduled "Update public property leads"
       - name: Verify and enrich existing offers
+        if: steps.due.outputs.run == 'true'
         run: bash scripts/publish_phase.sh maintenance "Update offer verification and market history"
   frontend-check:
     runs-on: ubuntu-latest
