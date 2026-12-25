@@ -836,6 +836,17 @@ def scan_plan(geo,slot):
  dynamic=rotate([slug(p) for p in nearby if len(p)>=4],slot,2)
  return list(dict.fromkeys(priority+extra+dynamic)),urls,queries,village_names,counties
 
+def scan_mode(mode):
+ # The workflow has already checked whether a scheduled run is due.
+ # Never turn an eligible scheduled discovery into a public-only scan.
+ return "discovery" if mode=="scheduled" else mode
+
+def scan_slot(pipeline,now):
+ # Step through locality groups once per published market discovery.
+ # Wall-clock slots may skip groups after a delayed or dropped trigger.
+ cursor=pipeline.get("next_market_slot")
+ return cursor if type(cursor) is int and cursor>=0 else int(now.timestamp()//3600)
+
 def main(mode="all"):
  started=time.monotonic()
  data=json.loads(OUT.read_text(encoding="utf-8"))
@@ -845,13 +856,13 @@ def main(mode="all"):
  def due(key,hours):
   try:return now-datetime.fromisoformat(pipeline[key])>=timedelta(hours=hours)
   except (KeyError,ValueError,TypeError):return True
- if mode=="scheduled":mode="discovery" if due("market_at",2) or pipeline.get("card_values_version")!=2 else "public"
+ mode=scan_mode(mode)
  discovery=mode in ("all","discovery","public")
  market=mode in ("all","discovery")
  maintenance=mode in ("all","maintenance")
  geo=locality_data(data.get("geography"),now)
  configure_localities(geo)
- slot=int(now.timestamp()//7200)
+ slot=scan_slot(pipeline,now)
  extra_places,county_urls,queries,village_names,counties=scan_plan(geo,slot)
  original=data.get("offers",[])
  offers={o["url"]:o for o in original if o.get("url") and (o.get("verified_at") or o.get("discovered_at")) and not ("/hpr/pl/oferta/" in o["url"])}
@@ -926,6 +937,7 @@ def main(mode="all"):
   pipeline["public_at"]=now.isoformat()
   if market:
    pipeline["market_at"]=now.isoformat()
+   pipeline["next_market_slot"]=slot+1
    if source_counts.get("olx",0)>0 and source_counts.get("gratka",0)>0:pipeline["card_values_version"]=2
  # Preserve history, flag old leads without claiming they are sold.
  final=[]

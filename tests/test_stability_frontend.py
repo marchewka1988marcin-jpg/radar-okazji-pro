@@ -27,4 +27,29 @@ class FrontendStability(unittest.TestCase):
  def test_incomplete_priority_default_and_grouping(self):
   s=(pathlib.Path(__file__).resolve().parents[1]/'static/index.html').read_text(encoding='utf-8')
   self.assertNotIn('checked',re.search(r'<input[^>]*id="completeprice"[^>]*>',s).group())
-  self.assertIn('filtered=uniqueProperties(filtered);filtered=prioritizeIncomplete(filtered);lastFiltered=filtered;',s)
+  self.assertIn('filtered=uniqueProperties(filtered);if(groupIncomplete(order))filtered=prioritizeIncomplete(filtered);lastFiltered=filtered;',s)
+
+ @unittest.skipUnless(shutil.which('node'),'Node required')
+ def test_newest_survives_missing_area_and_read_group(self):
+  s=(pathlib.Path(__file__).resolve().parents[1]/'static/index.html').read_text(encoding='utf-8')
+  self.assertIn('<option value="newest" selected>',s)
+  js="const assert=require('node:assert/strict');"
+  js+=s[s.index('function price(o)'):s.index('var unitLimitKey')]
+  js+=s[s.index('function normalizeSearch('):s.index('function matchesKind(')]
+  js+=re.search(r'^function date\(o.*$',s,re.M)[0]
+  js+=re.search(r'^function uniqueProperties\(items\).*$',s,re.M)[0]
+  js+='''\nconst el=()=>({checked:true});
+  const first={discovered_at:'2026-12-25T08:03:35Z',price_pln:219000,price_kind:'asking',category:'mieszkania',area_m2:30,title:'Mieszkanie',duplicate_group:'1'};
+  const second={...first,discovered_at:'2026-12-25T08:01:31Z',duplicate_group:'2',area_m2:null};
+  const third={...first,discovered_at:'2026-12-24T11:00:00Z',duplicate_group:'3'};
+  const duplicate={...third,duplicate_group:'1'};
+  function ordered(order){var offers=[second,third,first,duplicate],filtered=offers.slice(),lastFiltered;
+  '''
+  js+=re.search(r" filtered.sort\(function\(a,b\)\{if\(order==='local'.*",s)[0]
+  js+=re.search(r"^ var rawCount=filtered.length;.*?lastFiltered=filtered;",s,re.M)[0]
+  js+='''return lastFiltered}
+  assert.deepEqual(ordered('newest'),[first,second,third]);
+  assert.deepEqual(ordered('oldest'),[third,duplicate,second]);
+  assert.equal(groupIncomplete('local'),true);
+  '''
+  subprocess.run(['node','-e',js],check=True,text=True)

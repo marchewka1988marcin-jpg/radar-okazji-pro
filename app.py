@@ -15,8 +15,9 @@ from property_groups import mark_duplicates
 from market_intelligence import comparables, quality_summary
 from local_rank import local_rank
 from catalog_guard import clean_catalog, safe_url, stamp
+from freshness import catalog_age_minutes, discovery_freshness
 
-RELEASE = "2026-12-18-sync-v1"
+RELEASE = "2026-12-25-newest-first"
 
 BASE = Path(__file__).resolve().parent
 app = Flask(__name__, static_folder=str(BASE / "static"))
@@ -129,18 +130,18 @@ def index():
 def health():
     data = available_catalog() or {'offers': []}
     ts = data.get("updated_at")
-    try:
-        age_hours = (datetime.now(timezone.utc) -
-                     datetime.fromisoformat(ts.replace("Z", "+00:00"))).total_seconds() / 3600
-    except (ValueError, TypeError, AttributeError):
-        age_hours = None
-    fresh = age_hours is not None and -1 <= age_hours < 9
-    source_ok = cache["source"] == "github_raw" and not cache["last_error"]
+    now = datetime.now(timezone.utc)
+    age_minutes = catalog_age_minutes(ts, now)
+    freshness = discovery_freshness(data, cache["source"], cache["last_error"], now)
     response = jsonify({
         "release": RELEASE,
-        "ok": fresh and source_ok,
-        "fresh": fresh,
-        "age_hours": round(age_hours, 1) if age_hours is not None else None,
+        "ok": freshness["fresh"],
+        "fresh": freshness["fresh"],
+        "state": freshness["state"],
+        "discovery": freshness["phases"],
+        "incomplete_sources": freshness["incomplete_sources"],
+        # Compatibility: this is publication age, not discovery freshness.
+        "age_hours": round(age_minutes / 60, 1) if age_minutes is not None else None,
         "updated_at": ts,
         "count": len(data.get("offers", [])),
         "source": cache["source"],

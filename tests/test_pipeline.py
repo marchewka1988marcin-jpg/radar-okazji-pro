@@ -59,3 +59,17 @@ class PipelineTests(unittest.TestCase):
   self.assertTrue(offers)
   self.assertTrue(all(o["url"].endswith("/ob/49901733") for o in offers))
   self.assertEqual(offers[0]["category"],"dzialki")
+
+ def test_every_due_scheduled_run_searches_market(self):
+  self.assertEqual(refresh.scan_mode("scheduled"),"discovery")
+  for mode in ("public","maintenance","discovery","all"):
+   self.assertEqual(refresh.scan_mode(mode),mode)
+
+ def test_portal_rotation_not_lost_after_delayed_trigger(self):
+  now=datetime(2026,12,25,11,tzinfo=timezone.utc)
+  slot=refresh.scan_slot({},now)
+  later=now.replace(hour=17)
+  following=refresh.scan_slot({"next_market_slot":slot+1},later)
+  self.assertEqual(following,slot+1)
+  places=set(refresh.scan_plan({},slot)[0]+refresh.scan_plan({},following)[0])
+  self.assertTrue(set(refresh.OLX_PRIORITY).issubset(places))
